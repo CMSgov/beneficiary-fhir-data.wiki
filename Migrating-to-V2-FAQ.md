@@ -7,7 +7,7 @@ Blue Button 2.0 API (BB2.0)
 Beneficiary Claims Data API (BCDA)
 
 Data at the Point of Care (DPC)
-s
+
 Medicare Claims Data to Part D Sponsors API (AB2D)
 
 
