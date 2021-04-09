@@ -47,7 +47,7 @@ Although we will maintain V1 and V2 in parallel for the foreseeable future, afte
 The first step is to test the V2 data load to make sure it works with your existing application by replacing your existing URL endpoints with the new V2 endpoints when they are available in the sandbox. Send us any feedback about your experience, especially if any breaking changes cause issues in your application. You can provide feedback by emailing <BFD@cms.hhs.gov> or by posting in the BB2.0, BCDA, DPC, or AB2D Google Groups.
 
 ## When will V2 be available?
-V2 of the API will be implemented in production no later than July 1, 2021. We are aiming to make V2 available for testing in Sandbox at least two months prior to our production release. Each API will make an announcement in their Google Group when V2 is available to test in the Sandbox.
+V2 of the API will be implemented in production on July 1, 2021. We are aiming to make V2 available for testing in Sandbox at least two months prior to our production release. Each API will make an announcement in their Google Group when V2 is available to test in the Sandbox.
 
 ## Will your V1 access tokens work in V2?
 Yes.
@@ -66,9 +66,7 @@ No, you will not need to revise your privacy policy or terms of service when you
 As a reminder, if you’re using the Blue Button 2.0 API, any changes you make to your application’s privacy policy or terms of service must be reviewed by the CMS team so you can continue to access the API.
 
 ## Are there any breaking changes?
-Yes, V2 is not backwards compatible with V1. 
-
-> We are currently working on a list of breaking changes. Please check the Google Group for future updates.
+Yes, V2 (FHIR R4) is not backwards compatible with V1 (FHIR R3). A list of technical differences between R3 and R4 of FHIR can be found [here](https://hl7.org/fhir/diff.html).
 
 ## Is CMS planning to add any new FHIR resources in V2?
 Not at this time. V2 will provide FHIR R4 compatible and CARIN Blue Button CPCDS IG conformant endpoints for our existing resources: Patient, Coverage, and ExplanationofBenefit (EOB).
