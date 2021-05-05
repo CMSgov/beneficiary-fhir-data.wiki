@@ -9,7 +9,7 @@ Data at the Point of Care (DPC)
 Medicare Claims Data to Part D Sponsors API (AB2D)
 
 # What will happen to the old synthetic data? Is it being replaced?
-The previously released set of synthetic data will persist indefinitely. This synthetic data is for additional beneficiaries. Either set can be used going forward.
+The previously released set of synthetic data will persist indefinitely. It is not being replaced. This new set of synthetic data is for additional beneficiaries. Either set can be used going forward.
 
 
 # Where can you find the latest information?
