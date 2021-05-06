@@ -13,10 +13,10 @@ The previously released set of synthetic data will persist indefinitely. It is n
 
 # What are the differences between this set of synthetic data and the old set?
 This data will contain: 
-1. more recent dates
-1. more realistic values for NPIs and ZIP Codes (e.g. not all "99999") 
-1. more realistic patient information (e.g. dates of birth that are in line with most Medicare beneficiaries)
-1. more realistic clinical scenarios (e.g. prescriptions and procedures that make sense with given diagnoses)
+1. More recent dates
+1. More realistic values for NPIs and ZIP Codes (e.g. not all "99999") 
+1. More realistic patient information (e.g. dates of birth that are in line with most Medicare beneficiaries)
+1. More realistic clinical scenarios (e.g. prescriptions and procedures that make sense with given diagnoses)
 
 # Where can you find the latest information?
 Join the Google Groups for any APIs you access for the most up to date information:
