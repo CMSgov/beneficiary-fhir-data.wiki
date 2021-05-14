@@ -1,4 +1,4 @@
-**Note: this is in early draft state - don't consult this for official use yet.**
+**Note: this is in early draft state - don't consult this for official use or publicize widely yet.**
 
 # Use cases for synthetic data
 What can people do with this?
