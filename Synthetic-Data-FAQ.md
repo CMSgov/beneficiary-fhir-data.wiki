@@ -26,6 +26,8 @@ This data will contain:
 
 # How often are the data updated?
 
+# Are field values in the synthetic data consistent with real values and expected formats?
+
 # Does the synthetic data contain at least one record with each possible code set for all coded values?
 
 # Does the synthetic data contain all fields? Meaning if I write a parser for the ndjson files produced by Sandbox and that parser works, will my parser also work in production?
