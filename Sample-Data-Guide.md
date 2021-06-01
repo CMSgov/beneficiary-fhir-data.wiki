@@ -105,7 +105,4 @@ This data set was produced using [Synthea](https://synthetichealth.github.io/syn
 
 Details on these sample beneficiaries IDs and other characteristics can be found here: TBD.
 
-
-## Questions?
-
-See the [FAQ](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Synthetic-Data-FAQ).
+For further questions on this Synthea-produced synthetic data, please see the [FAQ](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Synthetic-Data-FAQ).
