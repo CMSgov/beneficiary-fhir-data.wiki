@@ -17,7 +17,7 @@ While BFD itself stores the sample data, it is generally exposed to end users vi
 * [CMS Blue Button 2.0 (BB2)](https://bluebutton.cms.gov/).
 * [Beneficiary Claims Data API (BCDA)](https://bcda.cms.gov/).
 * [Data at the Point of Care (DPC)](https://dpc.cms.gov/).
-* [AB2D](https://ab2d.cms.gov/).
+* [Medicare Claims Data to Part D Sponsors API (AB2D)](https://ab2d.cms.gov/).
 
 The full set of sample data should be available in each API's sandbox environment.
 
