@@ -14,7 +14,7 @@ This data is intended for use in development and testing activities, e.g. buildi
 
 While BFD itself stores the sample data, it is generally exposed to end users via a downstream API that uses BFD, such as:
 
-* [CMS Blue Button 2.0 (BB2)](https://bluebutton.cms.gov/).
+* [CMS Blue Button 2.0 (BB2.0)](https://bluebutton.cms.gov/).
 * [Beneficiary Claims Data API (BCDA)](https://bcda.cms.gov/).
 * [Data at the Point of Care (DPC)](https://dpc.cms.gov/).
 * [Medicare Claims Data to Part D Sponsors API (AB2D)](https://ab2d.cms.gov/).
