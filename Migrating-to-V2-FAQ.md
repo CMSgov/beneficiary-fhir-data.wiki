@@ -47,7 +47,9 @@ Although we will maintain V1 and V2 in parallel for the foreseeable future, afte
 The first step is to test the V2 data load to make sure it works with your existing application by replacing your existing URL endpoints with the new V2 endpoints when they are available in the sandbox. Send us any feedback about your experience, especially if any breaking changes cause issues in your application. You can provide feedback by emailing <BFD@cms.hhs.gov> or by posting in the BB2.0, BCDA, DPC, or AB2D Google Groups.
 
 ## When will V2 be available?
-V2 of the API will be implemented in production on June 23, 2021. We are aiming to make V2 available for testing in Sandbox at least two months prior to our production release. Each API will make an announcement in their Google Group when V2 is available to test in the Sandbox.
+V2 of the APIs will be implemented in summer, 2021. Exact release dates will vary by API. Check your API's Google Group (linked at the bottom of this document) for details. 
+
+We are aiming to make V2 available for testing in Sandbox at least two months prior to our production release. Each API will make an announcement in their Google Group when V2 is available to test in the Sandbox.
 
 ## Will your V1 access tokens work in V2?
 Yes.
