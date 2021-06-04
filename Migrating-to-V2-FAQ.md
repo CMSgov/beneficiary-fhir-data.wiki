@@ -74,7 +74,7 @@ Yes, V2 (FHIR R4) is not backwards compatible with V1 (FHIR R3). A list of techn
 Not at this time. V2 will provide FHIR R4 compatible and CARIN Blue Button CPCDS IG conformant endpoints for our existing resources: Patient, Coverage, and ExplanationofBenefit (EOB).
 
 ## Where can you find the latest information?
-Join the Google Groups for any APIs you access for the most up to date information:
+Join the Google Group for any APIs you access for the most up to date information:
 * [Blue Button 2.0 (BB2.0)](https://groups.google.com/g/developer-group-for-cms-blue-button-api)
 * [Beneficiary Claims Data API (BCDA)](https://groups.google.com/forum/#!forum/bc-api)
 * [Data at the Point of Care (DPC)](https://groups.google.com/forum/#!forum/dpc-api)
