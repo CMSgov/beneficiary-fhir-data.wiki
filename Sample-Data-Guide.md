@@ -1,14 +1,19 @@
 **Note: this is in early draft state - don't consult this for official use or publicize widely yet.**
 
-For development and testing purposes, the Beneficiary FHIR Data Server (BFD) provides a set of public synthetic beneficiary and claims data, captured in sample `Patient`, `Coverage`, and `ExplanationOfBenefit` (EOB) resources.  This data set is a resource that you can use as you explore and develop against the API for your organization's use, in our sandbox environments. The sample data contains no personally-identifiable information (PII) or personal health information (PHI).
+For development and testing purposes, the following claims data APIs: 
+
+* [CMS Blue Button 2.0 (BB2.0)](https://bluebutton.cms.gov/)
+* [Beneficiary Claims Data API (BCDA) - Sandbox Environment](https://bcda.cms.gov/)
+* [Data at the Point of Care (DPC)](https://dpc.cms.gov/)
+* [Medicare Claims Data to Part D Sponsors API (AB2D)](https://ab2d.cms.gov/)
+
+provide a set of public sample beneficiary and claims data, captured in sample `Patient`, `Coverage`, and `ExplanationOfBenefit` (EOB) resources.  This is a resource that you can use as you explore and develop against the APIs for your organization's use, in our sandbox environments. The sample data contains no personally-identifiable information (PII) or personal health information (PHI).
 
 Our sample data will persist unchanged so that you can rely on it for ongoing use. That is, you can write tests, demos, etc. against this data, and the underlying data should not change later and produce unexpected results.
-
 
 ## Use Cases for Sample Data
 
 This data is intended for use in development and testing activities, e.g. building out an application prior to getting production access and having a safe set of data to use for ongoing development activities. It's also a great resource when demoing your application, giving you a safe way to do that without exposing any beneficiary PII or PHI.
-
 
 ## How to Access the Sample Data
 
@@ -20,15 +25,15 @@ The sample data will be available in each API's sandbox environment. Refer to sp
 * [Medicare Claims Data to Part D Sponsors API (AB2D)](https://ab2d.cms.gov/)
 
 
-## Sample Data vs. Production Data
+## Distinguishing Sample Data from Production Data
 
-It's easy to disambiguate BFD's sample and production data: all sample records have `Patient.id` and `ExplanationOfBenefit.id` values that are negative, and all production records have positive values for those fields.
+It's easy to distinguish the sample data from production data: all sample records have `Patient.id` and `ExplanationOfBenefit.id` values that are negative. All production records have positive values for those fields.
 
-Please note that, while we are working to improve the coverage and quality of our sample data, there are absolutely still differences between it and our production data. Those differences are not easy to summarize, but in general, you should expect that:
+Please note that, while we are working to improve the coverage and quality of our sample data, there are absolutely still differences between it and our production data. In general, you should expect that:
 
 * Not all fields will be present in the sample data.
 * Some of the fields that are present may not have realistic values.
-* The various iterations/generations of sample data (see below) will have differences with each other.
+* The various releases of sample data (see below) will have differences from each other.
 
 ## Release History
 | Time | Description | Details |
@@ -39,4 +44,4 @@ Please note that, while we are working to improve the coverage and quality of ou
 | 2017 | Initial 30,000 Sample Beneficiaries | 30,000 sample beneficiaries and about 1,000,000 sample claims that covered the following Explanation of Benefits (EOB) profiles: <br> <ul> <li>Carrier</li> <li>Inpatient</li> <li>Part D Events (PDE)</li> </ul> |
 
 
-For further questions on this Synthea-produced synthetic data, please see the [FAQ](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Sample-Data-FAQ).
+For further questions on this sample data, please see the [FAQ](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Sample-Data-FAQ).
