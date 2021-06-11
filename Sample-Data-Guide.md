@@ -7,7 +7,7 @@ For development and testing purposes, the following claims data APIs:
 * [Data at the Point of Care (DPC)](https://dpc.cms.gov/)
 * [Medicare Claims Data to Part D Sponsors API (AB2D)](https://ab2d.cms.gov/)
 
-provide a set of public sample beneficiary and claims data, captured in sample `Patient`, `Coverage`, and `ExplanationOfBenefit` (EOB) resources.  This is a resource that you can use as you explore and develop against the APIs for your organization's use, in our sandbox environments. The sample data contains no personally-identifiable information (PII) or personal health information (PHI).
+provide a set of public sample beneficiary and claims data, captured in sample `Patient`, `Coverage`, and `ExplanationOfBenefit` (EOB) resources.  This is a resource that you can use as you explore and develop against the APIs in the sandbox environments. The sample data contains no personally-identifiable information (PII) or personal health information (PHI).
 
 Our sample data will persist unchanged so that you can rely on it for ongoing use. That is, you can write tests, demos, etc. against this data, and the underlying data should not change later and produce unexpected results.
 
