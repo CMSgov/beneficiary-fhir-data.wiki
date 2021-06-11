@@ -24,25 +24,7 @@ The previously released sets of sample data will persist indefinitely; they are 
 
 # What are the differences between this set of sample data and the old set?
 
-**NEED TO REFACTOR WITH GUIDE**
-
-The most important advantage that this data set provides comes from its use of [Synthea](https://synthetichealth.github.io/synthea/) to produce the data. Synthea models dozens of different diseases and conditions and uses those models to run a simulation of patients' longitudinal health history. For BFD, the output of that simulation is the set of Part A, B, and D Medicare claims that each simulated patient/beneficiary had, resulting in realistic health histories / claims for the sample beneficiaries.
-
-For example, this set of sample data will contain:
-
-* More recent dates.
-* More realistic values for NPIs and ZIP Codes (e.g. not all "99999").
-* More realistic patient information (e.g. dates of birth that are in line with most Medicare beneficiaries).
-* More realistic clinical scenarios (e.g. prescriptions and procedures that make sense with given diagnoses).
-* All of the same EOB profiles that production data can include, which are:
-    * Carrier.
-    * Durable Medical Equipment (DME).
-    * Home Health Aide (HHA).
-    * Hospice.
-    * Inpatient.
-    * Outpatient.
-    * Skilled Nursing Facility (SNF).
-    * Part D Events (PDE).
+See the [Release History section of our Guide](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Sample-Data-Guide#release-history)
 
 
 # How often are the data updated?
