@@ -30,6 +30,11 @@ Please note that, while we are working to improve the coverage and quality of ou
 * Some of the fields that are present may not have realistic values.
 * The various iterations/generations of sample data (see below) will have differences with each other.
 
+## Release History
+| Time | Description | Details |
+| --- | --- | --- |
+| 2017 | Initial 30,000 Sample Beneficiaries | 30,000 sample beneficiaries and about 1,000,000 sample claims that covered the following Explanation of Benefits (EOB) profiles: <br> * Carrier * Inpatient * Part D Events (PDE) |
+
 
 ## 2021 Synthetic Data Updates
 
