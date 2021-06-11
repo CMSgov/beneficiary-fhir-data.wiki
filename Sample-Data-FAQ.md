@@ -1,30 +1,34 @@
-This document attempts to answer frequently asked questions regarding the new [Synthea](https://synthetichealth.github.io/synthea/)-produced synthetic beneficiaries that the Beneficiary FHIR Data Server (BFD) began providing in 2021. This synthetic data is being supplied in addition to the various other types of sample data provided by BFD.
+This document attempts to answer frequently asked questions regarding sample data released in 2021 for the following APIs that provide access to Medicare claims data:
 
-This data set was produced using [Synthea](https://synthetichealth.github.io/synthea/), an open-source, synthetic patient generator that models the medical history of synthetic patients. Accordingly, each sample beneficiary will have a more realistic health history, as told through the Medicare claims.
+* [CMS Blue Button 2.0 (BB2.0)](https://bluebutton.cms.gov/).
+* [Beneficiary Claims Data API (BCDA)](https://bcda.cms.gov/).
+* [Data at the Point of Care (DPC)](https://dpc.cms.gov/).
+* [Medicare Claims Data to Part D Sponsors API (AB2D)](https://ab2d.cms.gov/).
 
 Please see the [Sample Data Guide](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Sample-Data-Guide) for more information.
 
-
-# How do I access the synthetic data? How are the data useful to my organization? What exactly do the data contain?
+# How do I access the sample data? How are the data useful to my organization? What exactly do the data contain?
 
 See the [Sample Data Guide](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Sample-Data-Guide).
 
 
-# What is synthetic data, and how does it differ from other types of sample data?
+# Is there any risk of this data exposing PII or PHI?
 
-Synthetic data such as this is computer-generated, so there is absolutely no risk to any beneficiary's personally-identifiable information (PII) or personal health information (PHI). De-identified data is based on real people's data but with any identifying information changed, and is sometimes susceptible to re-identification techniques that put PII and PHI at risk.
+This data is entirely computer-generated using an open-source tool called [Synthea](https://github.com/synthetichealth/synthea), so there is absolutely no risk to exposing any beneficiary's personally-identifiable information (PII) or personal health information (PHI).
 
 
 # What will happen to the other types of sample data? Is it being replaced?
 
-The previously released sets of sample data will persist indefinitely; they are not being replaced. This new set of synthetic data will instead provide additional sample beneficiaries. Either or both sets of sample data can be used going forward.
+The previously released sets of sample data will persist indefinitely; they are not being replaced. This new set of sample data will instead provide additional sample beneficiaries. Either or both sets of sample data can be used going forward.
 
 
-# What are the differences between this set of synthetic data and the old set?
+# What are the differences between this set of sample data and the old set?
 
-The most important advantage that this data set provides comes from its use of [Synthea](https://synthetichealth.github.io/synthea/) to produce the data. Synthea models dozens of different diseases and conditions and uses those models to run a simulation of patients' longitudinal health history. For BFD, the output of that simulation is the set of Part A, B, and D Medicare claims that each simulated patient/beneficiary had, resulting in realistic health histories / claims for the synthetic beneficiaries.
+**NEED TO REFACTOR WITH GUIDE**
 
-For example, this set of synthetic data will contain:
+The most important advantage that this data set provides comes from its use of [Synthea](https://synthetichealth.github.io/synthea/) to produce the data. Synthea models dozens of different diseases and conditions and uses those models to run a simulation of patients' longitudinal health history. For BFD, the output of that simulation is the set of Part A, B, and D Medicare claims that each simulated patient/beneficiary had, resulting in realistic health histories / claims for the sample beneficiaries.
+
+For example, this set of sample data will contain:
 
 * More recent dates.
 * More realistic values for NPIs and ZIP Codes (e.g. not all "99999").
@@ -43,30 +47,30 @@ For example, this set of synthetic data will contain:
 
 # How often are the data updated?
 
-That is still TBD. However, the current goal is to continue enhancing the synthetic data generation and regularly add new sets of synthetic beneficiaries and claims, to take advantage of those enhancements.
+That is still TBD. However, the current goal is to continue enhancing the way we generate sample data and regularly add new sets of sample beneficiaries and claims, to take advantage of those enhancements.
 
 
-# Are field values in the synthetic data consistent with real values and expected formats?
+# Are field values in the sample data consistent with real values and expected formats?
 
-Yes, they are consistent with expected formats and we're working hard to ensure that they are consistent with real records and values, as much as is resaonable.
+Yes, they are consistent with expected formats and we're working hard to ensure that they are consistent with real records and values, as much as is reasonable.
 
 
-# Does the synthetic data contain at least one record with each possible code set for all coded values?
+# Does the sample data contain at least one record with each possible code set for all coded values?
 
 Yes.
 
 
-# Does the synthetic data contain all fields? Meaning if I write a parser for the ndjson files produced by Sandbox and that parser works, will my parser also work in production?
+# Does the sample data contain all fields? Meaning if I write a parser for the ndjson files produced by the sandbox environment and that parser works, will my parser also work in production?
 
-Not yet, no, though we're working in that direction. As of TBD, the synthetic data includes TBD% of the possible fields (including standard fields, extensions, etc.).
+Not yet, no, though we're working in that direction. As of TBD, the sample data includes **TBD%** of the possible fields (including standard fields, extensions, etc.).
 
 
-# Do the data types for fields in the synthetic data always match the data types in the production data (string, bool, integer)?
+# Do the data types for fields in the sample data always match the data types in the production data (string, bool, integer)?
 
 Yes, it should.
 
 
-# Does the size distribution of each EOB in synthetic data generally match the size of production EOBs?
+# Does the size distribution of each EOB in sample data generally match the size of production EOBs?
 
 TBD (though the answer is likely no for the time being)
 
