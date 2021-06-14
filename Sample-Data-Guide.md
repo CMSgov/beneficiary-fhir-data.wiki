@@ -3,7 +3,7 @@
 For development and testing purposes, the following claims data APIs: 
 
 * [CMS Blue Button 2.0 (BB2.0)](https://bluebutton.cms.gov/)
-* [Beneficiary Claims Data API (BCDA) - Sandbox Environment](https://bcda.cms.gov/)
+* [Beneficiary Claims Data API (BCDA)](https://bcda.cms.gov/)
 * [Data at the Point of Care (DPC)](https://dpc.cms.gov/)
 * [Medicare Claims Data to Part D Sponsors API (AB2D)](https://ab2d.cms.gov/)
 
@@ -20,7 +20,7 @@ This data is intended for use in development and testing activities, e.g. buildi
 The sample data will be available in each API's sandbox environment. Refer to specific API documentation for details.
 
 * [CMS Blue Button 2.0 (BB2.0)](https://bluebutton.cms.gov/)
-* [Beneficiary Claims Data API (BCDA) - Sandbox Environment](https://bcda.cms.gov/guide.html#sandbox-environment)
+* [Beneficiary Claims Data API (BCDA) - Guide](https://bcda.cms.gov/guide.html#sandbox-environment)
 * [Data at the Point of Care (DPC)](https://dpc.cms.gov/)
 * [Medicare Claims Data to Part D Sponsors API (AB2D)](https://ab2d.cms.gov/)
 
