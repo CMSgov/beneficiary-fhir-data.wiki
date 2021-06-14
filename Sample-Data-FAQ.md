@@ -39,7 +39,7 @@ Yes, they are consistent with expected formats and we're working hard to ensure 
 
 # Does the sample data contain at least one record with each possible code set for all coded values?
 
-Yes.
+Yes. See the [Available Sample Beneficiaries section of our Guide](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Sample-Data-Guide#available-sample-beneficiaries)
 
 
 # Does the sample data contain all fields? Meaning if I write a parser for the ndjson files produced by the sandbox environment and that parser works, will my parser also work in production?
