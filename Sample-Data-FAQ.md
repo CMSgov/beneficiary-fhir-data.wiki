@@ -22,7 +22,7 @@ This data is entirely computer-generated using an open-source tool called [Synth
 The previously released sets of sample data will persist indefinitely; they are not being replaced. This new set of sample data will instead provide additional sample beneficiaries. Either or both sets of sample data can be used going forward.
 
 
-# What are the differences between this set of sample data and the old set?
+# What are the differences between this most recent set of sample data and the old set?
 
 See the [Release History section of our Guide](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Sample-Data-Guide#release-history)
 
