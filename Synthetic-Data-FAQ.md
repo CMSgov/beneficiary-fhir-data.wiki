@@ -12,11 +12,6 @@ Please see the [Synthetic Data Guide](https://github.com/CMSgov/beneficiary-fhir
 See the [Synthetic Data Guide](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Synthetic-Data-Guide).
 
 
-# Is there any risk of this data exposing PII or PHI?
-
-This data is entirely computer-generated using an open-source tool called [Synthea](https://github.com/synthetichealth/synthea), so there is absolutely no risk to exposing any beneficiary's personally-identifiable information (PII) or personal health information (PHI).
-
-
 # What will happen to the other types of synthetic data? Is it being replaced?
 
 The previously released sets of synthetic data will persist indefinitely; they are not being replaced. This new set of synthetic data will instead provide additional synthetic beneficiaries. Either or both sets of synthetic data can be used going forward.
