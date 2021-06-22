@@ -39,8 +39,8 @@ Please note that, while we are working to improve the coverage and quality of ou
 | Title | Beneficiary ID Ranges | Characteristics |
 | :--- | :--- | :--- |
 | **Sample A**? | `-88888888888888` | A single synthetic beneficiary with exactly one claim for each of the following EOB profiles: <br> <ul> <li>Carrier</li> <li>Durable Medical Equipment (DME)</li> <li>Home Health Aide (HHA)</li> <li>Hospice</li> <li>Inpatient</li> <li>Outpatient</li> <li>Skilled Nursing Facility (SNF)</li> <li>Part D Events (PDE)</li> </ul> |
-| **tbd** | **tbd** | **tbd** |
-| **tbd** | **tbd** | **tbd** |
+| **tbd - Karl** | **tbd - Karl** | **tbd - Karl** |
+| **tbd - Karl** | **tbd - Karl** | **tbd - Karl** |
 
 ## Release History
 | Time | Description | Details |
