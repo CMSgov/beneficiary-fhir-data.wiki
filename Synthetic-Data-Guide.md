@@ -1,4 +1,4 @@
-**Note: this is in early draft state - don't consult this for official use or publicize widely yet.**
+**Note: this is in draft state - don't consult this for official use or publicize widely yet.**
 
 For development and testing purposes, the following claims data APIs: 
 
