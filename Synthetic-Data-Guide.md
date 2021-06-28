@@ -22,7 +22,7 @@ The synthetic data will be available in each API's sandbox environment. Refer to
 * [CMS Blue Button 2.0 (BB2.0)](https://bluebutton.cms.gov/)
 * [Beneficiary Claims Data API (BCDA) - Guide](https://bcda.cms.gov/guide.html#sandbox-environment)
 * [Data at the Point of Care (DPC)](https://dpc.cms.gov/)
-* [Medicare Claims Data to Part D Sponsors API (AB2D)](https://ab2d.cms.gov/)
+* [Medicare Claims Data to Part D Sponsors API (AB2D) - Understanding AB2D Data](https://ab2d.cms.gov/understanding-ab2d-data.html)
 
 
 ## Distinguishing Synthetic Data from Production Data
