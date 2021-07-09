@@ -7,7 +7,7 @@ For development and testing purposes, the following claims data APIs:
 
 provide a set of public synthetic beneficiary and claims data, captured in synthetic `Patient`, `Coverage`, and `ExplanationOfBenefit` (EOB) resources.  This is a resource that you can use as you explore and develop against the APIs in the sandbox environments. The synthetic data contains no personally-identifiable information (PII) or personal health information (PHI).
 
-Our synthetic data will persist unchanged so that you can rely on it for ongoing use. That is, you can write tests, demos, etc. against this data, and the underlying data should not change later and produce unexpected results.
+Our synthetic data will remain unchanged so that you can rely on it for ongoing use. That is, you can write tests, demos, etc. against this data, and the underlying data should not change later and produce unexpected results.
 
 ## Use Cases for Synthetic Data
 
