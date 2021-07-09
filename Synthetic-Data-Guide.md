@@ -1,5 +1,3 @@
-**Note: this is in draft state - don't consult this for official use or publicize widely yet.**
-
 For development and testing purposes, the following claims data APIs: 
 
 * [CMS Blue Button 2.0 (BB2.0)](https://bluebutton.cms.gov/)
