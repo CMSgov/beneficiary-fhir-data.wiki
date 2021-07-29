@@ -32,9 +32,9 @@ That is still TBD. However, the current goal is to continue enhancing the way we
 Yes, they are consistent with expected formats and we're working hard to ensure that they are consistent with real records and values, as much as is reasonable.
 
 
-# Does the synthetic data contain at least one record with each possible code set for all coded values?
+# Does the synthetic data contain at least one record with each possible code for all coded values?
 
-Yes. See the [Available Synthetic Beneficiaries section of our Guide](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Synthetic-Data-Guide#available-synthetic-beneficiaries)
+Not yet, though we plan to have one in future releases.
 
 
 # Does the synthetic data contain all fields? Meaning if I write a parser for the ndjson files produced by the sandbox environment and that parser works, will my parser also work in production?
