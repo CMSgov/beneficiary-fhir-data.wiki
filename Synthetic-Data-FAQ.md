@@ -49,10 +49,10 @@ Not yet, though we're planning to increase coverage of fields in future releases
 |Outpatient |75% |
 |Carrier |79% |
 |Prescription |93% |
-|DME |84% |
-|HHA |63% |
+|Durable Medical Equipment (DME) |84% |
+|Home Health Aide (HHA) |63% |
 |Hospice |66% |
-|SNF |73% |
+|Skilled Nursing Facility (SNF) |73% |
 
 # Do the data types for fields in the synthetic data always match the data types in the production data (string, bool, integer)?
 
