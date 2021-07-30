@@ -41,18 +41,18 @@ Not yet, though we plan to have one in future releases.
 
 Not yet, though we're planning to increase coverage of fields in future releases. As of August, 2021, the synthetic data includes the following maximum percentages of possible fields (any given record may contain less):
 
-|Field type |Maximum percentage covered |
+|Field type |Maximum percentage of fields included |
 |---|---|
-|Beneficiary fields |27% |
-|Beneficiary History fields |70% |
-|Inpatient fields |83% |
-|Outpatient fields |75% |
-|Carrier fields |79% |
-|Prescription fields |93% |
-|DME fields |84% |
-|HHA fields |63% |
-|Hospice fields |66% |
-|SNF fields |73% |
+|Beneficiary |27% |
+|Beneficiary History |70% |
+|Inpatient |83% |
+|Outpatient |75% |
+|Carrier |79% |
+|Prescription |93% |
+|DME |84% |
+|HHA |63% |
+|Hospice |66% |
+|SNF |73% |
 
 # Do the data types for fields in the synthetic data always match the data types in the production data (string, bool, integer)?
 
