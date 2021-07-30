@@ -39,8 +39,18 @@ Not yet, though we plan to have one in future releases.
 
 # Does the synthetic data contain all fields? Meaning if I write a parser for the ndjson files produced by the sandbox environment and that parser works, will my parser also work in production?
 
-Not yet, no, though we're working in that direction. As of TBD, the synthetic data includes **TBD%** of the possible fields (including standard fields, extensions, etc.).
+Not yet, though we're planning to increase coverage of fields in future releases. As of August, 2021, the synthetic data includes the following maximum percentages of possible fields (any given record may contain less):
 
+|Beneficiary fields |27% |
+|Beneficiary History fields |70% |
+|Inpatient fields |83% |
+|Outpatient fields |75% |
+|Carrier fields |79% |
+|Prescription fields |93% |
+|DME fields |84% |
+|HHA fields |63% |
+|Hospice fields |66% |
+|SNF fields |73% |
 
 # Do the data types for fields in the synthetic data always match the data types in the production data (string, bool, integer)?
 
