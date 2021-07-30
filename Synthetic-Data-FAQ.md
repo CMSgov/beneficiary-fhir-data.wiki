@@ -41,6 +41,8 @@ Not yet, though we plan to have one in future releases.
 
 Not yet, though we're planning to increase coverage of fields in future releases. As of August, 2021, the synthetic data includes the following maximum percentages of possible fields (any given record may contain less):
 
+|Field type |Maximum percentage covered |
+|---|---|
 |Beneficiary fields |27% |
 |Beneficiary History fields |70% |
 |Inpatient fields |83% |
