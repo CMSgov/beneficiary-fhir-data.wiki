@@ -51,7 +51,7 @@ Not yet, though we're planning to increase coverage of fields in future releases
 |Hospice |66% |
 |Inpatient |83% |
 |Outpatient |75% |
-|Prescription |93% |
+|Part D Events |93% |
 |Skilled Nursing Facility (SNF) |73% |
 
 # Do the data types for fields in the synthetic data always match the data types in the production data (string, bool, integer)?
