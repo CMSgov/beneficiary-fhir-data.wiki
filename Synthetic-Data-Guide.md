@@ -34,6 +34,9 @@ Please note that, while we are working to improve the coverage and quality of ou
 * The various releases of synthetic data (see below) will have differences from each other.
 
 ## Available Synthetic Beneficiaries
+
+*To be completed after BFD loads synthetic data*
+
 | Title | Beneficiary ID Ranges | Characteristics |
 | :--- | :--- | :--- |
 | **tbd - Karl** | **tbd - Karl** | **tbd - Karl** |
