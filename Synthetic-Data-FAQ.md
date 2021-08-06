@@ -66,7 +66,7 @@ TBD (though the answer is likely no for the time being)
 
 # Where can I ask questions not answered here?
 
-Join the Google Groups for any APIs you access and ask there:
+You can send an email to BFD@cms.hhs.gov or join the Google Groups for any APIs you access and ask there:
 
 * Blue Button 2.0 (BB2.0): <https://groups.google.com/g/developer-group-for-cms-blue-button-api>
 * Beneficiary Claims Data API (BCDA): <https://groups.google.com/forum/#!forum/bc-api>
