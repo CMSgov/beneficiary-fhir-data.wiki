@@ -35,11 +35,9 @@ Please note that, while we are working to improve the coverage and quality of ou
 
 ## Available Synthetic Beneficiaries
 
-*To be replaced with link to Synthea-Release-1-Characteristic-File*
-
 | Title | Beneficiary ID Ranges | Characteristics |
 | :--- | :--- | :--- |
-| Initial Beneficiary Synthea 10,000 |-10000000000000 to -10000000009999 ||
+| Initial Beneficiary Synthea 10,000 |-10000000000000 to -10000000009999 |*Insert link to Synthea-Release-1-Characteristic-File*|
 
 ## Release History
 | Time | Description | Details |
