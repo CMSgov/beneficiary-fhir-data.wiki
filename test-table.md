@@ -1,5 +1,5 @@
 |   Column Name                   |   Data Dictionary Name  |   Column Label Value                                   |   |
-|---------------------------------|-------------------------|--------------------------------------------------------|---|
+|---------------------------------|-------------------------|--------------------------------------------------------|
 |   BENE_ID                       |   BENE_ID               |   Beneficiary ID                                       |   |
 |   BENE_CRNT_HIC_NUM             |   BENE_CRNT_HIC_NUM     |   Beneficiary Current HIC Number                       |   |
 |   COVSTART                      |   COVSTART              |   Medicare Coverage Start Date                         |   |
