@@ -37,7 +37,7 @@ Please note that, while we are working to improve the coverage and quality of ou
 
 | Title | Beneficiary ID Ranges | Characteristics |
 | :--- | :--- | :--- |
-| from October, 2021: 10,000 Enhanced synthetic beneficiaries |-10000000000000 to -10000000009999 |[Beneficiary Characteristics File](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-model/bfd-model-rif-samples/dev/synthea_releases/2021-08-16/characteristics.csv)|
+| from October, 2021 |-10000000000000 to -10000000009999 |[Beneficiary Characteristics File](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-model/bfd-model-rif-samples/dev/synthea_releases/2021-08-16/characteristics.csv)|
 
 ## Release History
 | Time | Description | Details |
