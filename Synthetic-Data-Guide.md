@@ -37,6 +37,7 @@ Please note that, while we are working to improve the coverage and quality of ou
 
 | Title | Beneficiary ID Ranges | Characteristics |
 | :--- | :--- | :--- |
+| from Spring, 2022 | -10000000010000 to -10000000019999 | [Beneficiary Characteristics file](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-model/bfd-model-rif-samples/dev/synthea_releases/01-20-2022/characteristics.csv) |
 | from October, 2021 |-10000000000000 to -10000000009999 |[Beneficiary Characteristics File](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-model/bfd-model-rif-samples/dev/synthea_releases/2021-08-16/characteristics.csv)|
 
 ## Release History
