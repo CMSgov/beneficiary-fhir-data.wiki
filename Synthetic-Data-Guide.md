@@ -39,6 +39,10 @@ Please note that, while we are working to improve the coverage and quality of ou
 | :--- | :--- | :--- |
 | from Spring, 2022 | -10000000010000 to -10000000019999 | [Beneficiary characteristics file](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-model/bfd-model-rif-samples/dev/synthea_releases/01-20-2022/characteristics.csv) |
 | from October, 2021 |-10000000000000 to -10000000009999 |[Beneficiary characteristics file](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-model/bfd-model-rif-samples/dev/synthea_releases/2021-08-16/characteristics.csv)|
+| Initial load 2017 | -19990000000001 TO -19990000010000 | |
+| Initial load 2017 | -20000000000001 TO -20000000010000 | |
+| Initial load 2017 | -20140000000001 TO -20140000010000 | |
+| Golden Beneficiary | -88888888888888 | Should contain all fields |
 
 ## Release History
 | Time | Description | Details |
