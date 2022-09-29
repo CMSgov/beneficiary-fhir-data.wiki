@@ -32,6 +32,7 @@ Generally speaking there are three categories of conformance testing:
 - **Resource Validation**: Validate that the resources being exchanged are conformant to the specification or IG
 - **Server Testing**: Validate that the servers behavior is conformant to the specification or IG
 - **Client Testing**: Testing and validating client application behavior
+
 For the initial phase of this effort, the focus is on Resource Validation.  Future efforts will likely incorporate Server Testing as well.
 
 
