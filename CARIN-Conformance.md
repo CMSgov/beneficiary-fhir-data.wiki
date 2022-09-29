@@ -54,8 +54,7 @@ To perform Resource Validation, we employed the [standard FHIR Validator](https:
 
 Overall, we identified 30 issues from the above mentioned process.  For perspective, the Blue Button API maps over 1300 data elements that are sourced from the [CMS Chronic Conditions Warehouse](https://www2.ccwdata.org/web/guest/home).  The good news is that of the 30 issues, 40% are substantive, meaning that the resulting change should not break any existing consumers of the API.  Conversely, 10% of the issues will require a breaking change to resolve - those cases will have to wait for a major release.  Twenty three percent of the issues are items where we are actively working with CARIN.
 
-
-![Results Graph](bb_carin_conformance_piechart.png)
+![bb_carin_conformance_piechart](https://user-images.githubusercontent.com/82049274/193067103-2afb4d76-bace-4254-8671-eaa77ca87312.png)
 
 
 The nature of the issues varies from relatively minor items, such as Meta.Profile requirements, to more significant issues relating to ValueSets, CodeSystems and Slice definitions.
