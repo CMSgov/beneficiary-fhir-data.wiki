@@ -1,7 +1,7 @@
 # Introduction
 
 
-Starting with Version 2, released in 2021, the Blue Button API began targeting conformance to the CARIN Alliance FHIR implementation guide: [CARIN Consumer Directed Payer Data Exchange](http://www.hl7.org/fhir/us/carin-bb/), commonly referred to as the "CARIN IG for Blue Button" or "C4BB".  This document provides the following information relating to ongoing efforts to ensure conformance to the CARIN IG.
+Starting with Version 2, released in 2021, the CMS Blue Button API began targeting conformance to the CARIN Alliance FHIR implementation guide: [CARIN Consumer Directed Payer Data Exchange](http://www.hl7.org/fhir/us/carin-bb/), commonly referred to as the "CARIN IG for Blue Button" or "C4BB".  This document provides the following information relating to ongoing efforts to ensure conformance to the CARIN IG.
 
 - Background on FHIR Conformance and CARIN
 - Methodology
