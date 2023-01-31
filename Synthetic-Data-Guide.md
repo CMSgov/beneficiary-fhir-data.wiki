@@ -44,6 +44,13 @@ Please note that, while we are working to improve the coverage and quality of ou
 | Initial load 2017 | -20140000000001 TO -20140000010000 | |
 | Golden Beneficiary | -88888888888888 | Should contain all fields |
 
+## Special Beneficiary Test Cases
+The beneficiary IDs -19990000008101 and -10000000000000 intentionally have the same MBI (1S00E00AA00) and MBI hash (6d382a8ac7419ea4c01021d99b1ebffef035df5189cd15f10e685e1a57131853), and will cause an error when requested; this mimics the test case of real production in that sometimes due to various reasons (data entry mistake, improper merged bene ids in cms, upstream data issue) a bene can have the same mbi as another. If you do not wish to test this case, please avoid these beneficiaries and their associated MBI/MBI hash.
+
+The expected error in this case will look similar to this:
+```{\“resourceType\“:\“OperationOutcome\“,\“issue\“:[{\“severity\“:\“error\“,\“code\“:\“processing\“,\“diagnostics\“:\“By hash query found more than one distinct BENE_ID: -19990000008101, -10000000000000\“}]}```
+
+
 ## Release History
 | Time | Description | Details |
 | :--- | :--- | :--- |
