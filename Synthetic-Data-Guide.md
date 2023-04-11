@@ -35,14 +35,14 @@ Please note that, while we are working to improve the coverage and quality of ou
 
 ## Available Synthetic Beneficiaries
 
-| Title | Beneficiary ID Ranges | Characteristics |
-| :--- | :--- | :--- |
-| from Spring, 2022 | -10000000010000 to -10000000019999 | [Beneficiary characteristics file](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-model/bfd-model-rif-samples/dev/synthea_releases/01-20-2022/characteristics.csv) |
-| from October, 2021 |-10000000000000 to -10000000009999 |[Beneficiary characteristics file](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-model/bfd-model-rif-samples/dev/synthea_releases/2021-08-16/characteristics.csv)|
-| Initial load 2017 | -19990000000001 TO -19990000010000 | |
-| Initial load 2017 | -20000000000001 TO -20000000010000 | |
-| Initial load 2017 | -20140000000001 TO -20140000010000 | |
-| Golden Beneficiary | -88888888888888 | Should contain all fields |
+| Title | Beneficiary ID Ranges | Characteristics | Updates |
+| :--- | :--- | :--- | :--- |
+| from Spring, 2022 | -10000000010000 to -10000000019999 | [Beneficiary characteristics file](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-model/bfd-model-rif-samples/dev/synthea_releases/01-20-2022/characteristics.csv) | N/A |
+| from October, 2021 |-10000000000000 to -10000000009999 |[Beneficiary characteristics file](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-model/bfd-model-rif-samples/dev/synthea_releases/2021-08-16/characteristics.csv)| N/A |
+| Initial load 2017 | -19990000000001 TO -19990000010000 | | N/A |
+| Initial load 2017 | -20000000000001 TO -20000000010000 | | N/A |
+| Initial load 2017 | -20140000000001 TO -20140000010000 | | N/A |
+| Golden Beneficiary | -88888888888888 | Should contain all fields | N/A |
 
 ## Special Beneficiary Test Cases
 The beneficiary IDs -19990000008101 and -10000000000000 intentionally have the same MBI and MBI hash, and will cause an error when requested; this mimics an issue that occurs in production rarely that a bene can have the same mbi as another (This can happen due to data entry mistake, improper merged bene ids in CMS, upstream data issue, etc). If you do not wish to test this case, please avoid these beneficiaries and their associated MBI/MBI hash.
@@ -55,6 +55,20 @@ Data to test this case:
 The expected API response in this case will look similar to this when searching by mbi hash:
 
 ```{\“resourceType\“:\“OperationOutcome\“,\“issue\“:[{\“severity\“:\“error\“,\“code\“:\“processing\“,\“diagnostics\“:\“By hash query found more than one distinct BENE_ID: -19990000008101, -10000000000000\“}]}```
+
+## Datasets with Weekly Updates
+
+Starting in 2023 noted synthetic data loads will have weekly claims added to some beneficiaries, in an attempt to simulate the way new claims arrive weekly in production. Datasets with updates are indicated in the table above in the Updates column, and will denote if there are update and how long they plan to update for. Entries with N/A in the Updates column will not receive updates.
+
+- Updates to data sets that have them will always be applied early Thursday (at or around 1am PST) every week
+- New claims will be applied to random beneficiaries in the dataset; the updated beneficiaries/claims should be obtainable using _lastUpdated, similar to production data
+- The new claims will have "claim to" dates 1-2 weeks before from their update week, to simulate real claim processing time
+- The first weekly update to a data set will start 2 weeks after the initial data load, to simulate real claim processing time
+- Updates will vary in claim types added, number of claims added, and number of beneficiaries affected; some will be larger or smaller than others
+- Certain rare changes to BFD (such as a database schema change) may cause existing update data to be invalidated. If this occurs:
+    - It will be announced
+    - Existing data will still be available, but will no longer be updated weekly
+    - After the change goes live, a new dataset will be generated and loaded with weekly updates to ensure at least one set of data is updating (there will be new beneficiary ids/mbis for this new set)
 
 
 ## Release History
