@@ -60,7 +60,7 @@ The expected API response in this case will look similar to this when searching 
 
 Starting in 2023 noted synthetic data loads will have weekly claims added to some beneficiaries, in an attempt to simulate the way new claims arrive weekly in production. Datasets with updates are indicated in the table above in the Updates column, and will denote if there are update and how long they plan to update for. Entries with N/A in the Updates column will not receive updates.
 
-- Updates to data sets that have them will always be applied early Thursday (at or around 1am PST) every week
+- Updates to data sets that have them will always be applied early Wednesday (midnight GMT, or 7-8am EST) every week
 - New claims will be applied to random beneficiaries in the dataset; the updated beneficiaries/claims should be obtainable using _lastUpdated, similar to production data
 - The new claims will have "claim to" dates 1-2 weeks before from their update week, to simulate real claim processing time
 - The first weekly update to a data set will start 2 weeks after the initial data load, to simulate real claim processing time
