@@ -45,6 +45,8 @@ Please note that, while we are working to improve the coverage and quality of ou
 | Golden Beneficiary | -88888888888888 | Should contain all fields | N/A |
 
 ## Special Beneficiary Test Cases
+
+### MBI Collision Case:
 The beneficiary IDs -19990000008101 and -10000000000000 intentionally have the same MBI and MBI hash, and will cause an error when requested; this mimics an issue that occurs in production rarely that a bene can have the same mbi as another (This can happen due to data entry mistake, improper merged bene ids in CMS, upstream data issue, etc). If you do not wish to test this case, please avoid these beneficiaries and their associated MBI/MBI hash.
 
 Data to test this case:
@@ -55,6 +57,18 @@ Data to test this case:
 The expected API response in this case will look similar to this when searching by mbi hash:
 
 ```{\“resourceType\“:\“OperationOutcome\“,\“issue\“:[{\“severity\“:\“error\“,\“code\“:\“processing\“,\“diagnostics\“:\“By hash query found more than one distinct BENE_ID: -19990000008101, -10000000000000\“}]}```
+
+
+### Mbi History Case
+
+The The beneficiary ID -10000010288391 is set up specially to test the case where an MBI has changed and returns MBI history when searching the Patient endpoint by hashed MBI.
+
+Data to test this case:
+* Bene ids: -10000010288391
+* MBI: 1S00EU8FE91 or 9V99EU8XY91
+* MBI hash: 64f988837f5d2b1115751596a5a7ec3d0f802df460cce3cbda751058022f2152
+
+The expected API response in this case will contain a 'historical' MBI extension under identifiers in the response.
 
 ## Datasets with Weekly Updates
 
