@@ -59,9 +59,9 @@ The expected API response in this case will look similar to this when searching 
 ```{\“resourceType\“:\“OperationOutcome\“,\“issue\“:[{\“severity\“:\“error\“,\“code\“:\“processing\“,\“diagnostics\“:\“By hash query found more than one distinct BENE_ID: -19990000008101, -10000000000000\“}]}```
 
 
-### Mbi History Case
+### MBI History Case
 
-The The beneficiary ID -10000010288391 is set up specially to test the case where an MBI has changed and returns MBI history when searching the Patient endpoint by hashed MBI.
+The The beneficiary ID -10000010288391 is set up specially to test the case where a patient's MBI has changed and returns MBI history when searching the Patient endpoint by the historical hashed MBI.
 
 Data to test this case:
 * Bene ids: -10000010288391
