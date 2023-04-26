@@ -46,7 +46,7 @@ Please note that, while we are working to improve the coverage and quality of ou
 
 ## Special Beneficiary Test Cases
 
-### MBI Collision Case:
+### MBI Collision Case
 The beneficiary IDs -19990000008101 and -10000000000000 intentionally have the same MBI and MBI hash, and will cause an error when requested; this mimics an issue that occurs in production rarely that a bene can have the same mbi as another (This can happen due to data entry mistake, improper merged bene ids in CMS, upstream data issue, etc). If you do not wish to test this case, please avoid these beneficiaries and their associated MBI/MBI hash.
 
 Data to test this case:
