@@ -8,6 +8,6 @@
 * <details><summary> For BFD Contributors and Maintainers</summary>
 
   * [[Change Management]]
-  * [[Ephemeral Environments]]
+  * [[Environments]]
 
 </details>
