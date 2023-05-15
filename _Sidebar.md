@@ -5,9 +5,10 @@
   * Synthetic and Synthea Data
     * [[Synthetic Data FAQ]]
     * [[Synthetic Data Guide]]
-* <details><summary> For BFD Contributors and Maintainers</summary>
 
-  * [[Change Management]]
-  * [[Environments]]
+<details><summary> For BFD Contributors and Maintainers</summary>
+
+* [[Change Management]]
+* [[Environments]]
 
 </details>
