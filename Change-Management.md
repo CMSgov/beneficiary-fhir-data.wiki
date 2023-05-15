@@ -4,12 +4,12 @@
 
 Historically, there hasn't been a need for defining a distinction between releases and deployment for BFD. 
 Generally, what exists in the trunk or `master` branch should remain in a deployable state as feasible.
-Additional investment in the BFD Data Dictionary and the publication thereof obviated the need for additional consideration to the release process.
+Additional investment in the BFD Data Dictionary and the publication thereof obviated the need for additional consideration to a release process.
 
 ### Manual Release Creation Process
 
 1. Identify the following:
-    1. targeted SHA256 commit hash on `master` as `$BFD_RELEASE` and
+    1. targeted SHA256 commit hash on `master` as `$BFD_RELEASE`
     1. fully qualified path to local working copy as `$REPO_ROOT`
 2. Create and push the `$BFD_RELEASE` tag
 3. Create/Re-create a dist directory at `$REPO_ROOT/dist`
@@ -21,7 +21,7 @@ Additional investment in the BFD Data Dictionary and the publication thereof obv
     1. promote the GitHub Release from pre-release to latest version
     1. announce latest release and deployment to partners in the [CMS Slack #bfd-users channel](https://cmsgov.slack.com/archives/CMT1YS2KY)
     1. transition the JIRA issues in _this_ release version to `Done` as appropriate
-    1. promote the JIRA version from Unreleased to Released
+    1. promote the JIRA version from **UNRELEASED** to **RELEASED**
 
 <details><summary>Partial Scripted and Annotated Manual Process for creating GitHub Releases</summary>
 
@@ -49,7 +49,10 @@ for version in V1 V2; do
         --target "${REPO_ROOT}/dist/${version}-data-dictionary-${BFD_RELEASE}.json"
 done
 
-gh release create "$BFD_RELEASE" "${REPO_ROOT}/dist/"* --generate-notes --title "v${BFD_RELEASE}" --prerelease
+gh release create "$BFD_RELEASE" "${REPO_ROOT}/dist/"* \
+    --title "v${BFD_RELEASE}" \
+    --generate-notes \
+    --prerelease
 ```
 
 </details>
