@@ -37,7 +37,7 @@ Please note that, while we are working to improve the coverage and quality of ou
 
 | Title | Beneficiary ID Ranges | Characteristics | Updates | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Rolling Claims (03/23) | -10000010254618 to -10000010288010 | [Beneficiary characteristics file](https://s3.console.aws.amazon.com/s3/object/bfd-public-test-data?region=us-east-1&prefix=characteristics/characteristics.csv#:~:text=Copy%20S3%20URI-,Download,-Open) | every Weds 7am EST until 03-26-2025 | Beneficiary IDs starting with this set are non-consecutive to more accurately simulate production |
+| Rolling Claims (03/23) | -10000010254618 to -10000010288010 | [Beneficiary characteristics file](https://s3.console.aws.amazon.com/s3/object/bfd-public-test-data?region=us-east-1&prefix=characteristics/characteristics.csv#:~:text=Copy%20S3%20URI-,Download,-Open) | every Weds 7am EST until 03-26-2025 | Beneficiary IDs starting with this set are sometimes non-consecutive to more accurately simulate production |
 | from Spring, 2022 | -10000000010000 to -10000000019999 | [Beneficiary characteristics file](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-model/bfd-model-rif-samples/dev/synthea_releases/01-20-2022/characteristics.csv) | N/A | |
 | from October, 2021 |-10000000000000 to -10000000009999 |[Beneficiary characteristics file](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-model/bfd-model-rif-samples/dev/synthea_releases/2021-08-16/characteristics.csv)| N/A | |
 | Initial load 2017 | -19990000000001 TO -19990000010000 | | N/A | |
