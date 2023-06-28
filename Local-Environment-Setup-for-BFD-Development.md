@@ -10,7 +10,7 @@ Most developers who contribute to BFD are using Mac, so this setup guide will be
 
 Homebrew is a command line tool for easily downloading and installing scripts, software, and artifacts.
 
-> command -v brew || /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+`/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
 
 Homebrew allows very easy installation of things with simple commands like `brew install X` where X is the name of the software/package/installation you want to download. Homebrew will be used for many of the installation instructions in this guide, since it simplifies the installation process.
 
