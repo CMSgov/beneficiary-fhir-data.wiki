@@ -69,8 +69,8 @@ function rds-sql {
 
   unset BFD_ENV PGHOST PGPORT PGUSER PGPASSWORD PGDATABASE PGSSLROOTCERT PGSSLMODE
   BFD_ENV="$1"
-  # TODO: Consider resolving the Endpoint (WriterEndpoint) or ReaderEndpoint by aws cli lookup?
-  PGHOST="bfd-${BFD_ENV}-aurora-cluster.cluster-ro-clyryngdhnko.us-east-1.rds.amazonaws.com"
+  # TODO: Support lookups of WriterEndpoint
+  PGHOST="$(aws rds describe-db-clusters --query 'DBClusters[].ReaderEndpoint' --db-cluster-identifier "bfd-${BFD_ENV}-aurora-cluster" --output text)"
   PGPORT=5432
   PGUSER="$CMS_EUA_ID"
   PGDATABASE=fhirdb
