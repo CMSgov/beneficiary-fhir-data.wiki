@@ -10,6 +10,8 @@ Most developers who contribute to BFD are using Mac, so this setup guide will be
 
 Homebrew is a command line tool for easily downloading and installing scripts, software, and artifacts.
 
+Install it by running the following in your terminal:
+
 `/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`
 
 Homebrew allows very easy installation of things with simple commands like `brew install X` where X is the name of the software/package/installation you want to download. Homebrew will be used for many of the installation instructions in this guide, since it simplifies the installation process.
@@ -39,6 +41,38 @@ Once installed you can test it with mvn -version which should look something lik
 
 ![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/1af1b89a-476e-4044-bdc4-24dab1bc0a86)
 
+### Python
+
+Python is a programming language used in ancillary BFD scripting and tool installations.
+
+Your mac may come installed with python 3, but if not we will need the ability to run with python 3. Another easy brew install:
+
+`brew install python`
+
+## Git/Github
+
+You’ll need to grab git locally as well to start downloading/working on any code.
+
+`brew install git`
+
+After installing this, you’ll need to locate your github account (or create one if you don’t have one.) It would be a good idea at this point to adjust your github account to have your real name in your profile if it’s not set up.
+
+You’ll need to set up a few things to connect your environment to the CMS repository in github:
+ * SSH - This key is used to encrypt the data between your computer and github. [Adding a new SSH key to your GitHub account](https://docs.github.com/en/enterprise-server@3.0/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) 
+ * GPG - This is a key that tells github you are who you say you are when you make a commit. See GPG below for installing GPG and generating 
+a key. [Adding a new GPG key to your GitHub account](https://docs.github.com/en/authentication/managing-commit-signature-verification/adding-a-new-gpg-key-to-your-github-account)
+ * PAT (Personal Access Token) - This must be used in place of a password when authenticating your push actions in the CMS repo. [Creating a personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
+ * Set up your 2-factor authentication on github as it is required by the CMS organization for access. You can/should use Google Authenticator (phone app) for this and any other 2FA you can use it for at Ad Hoc. [Configuring two-factor authentication](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication)
+
+### GPG
+
+You’ll need GPG to generate a key to sign commits with.
+
+`brew install gpg`
+`gpg --full-generate-key`
+
+Hit return/enter to accept default values. Make sure that the email address you use for the key matches the email address you have in GitHub.
+
 ### AWS
 
 Amazon Web Services (AWS) are heavily used in the project. The command line tool (CLI) lets you communicate with AWS with easy terminal commands and is occasionally useful for transferring files to and from your local machine during development.
@@ -56,18 +90,150 @@ Once you have an AWS account, you can log into AWS console site, which is used t
 You’ll want to properly setup your access key and 2FA in the AWS console as well:
 
 1. Log into AWS (and proceed to security credentials) via https://console.aws.amazon.com/iam/home?#/security_credentials
-1. Set up your 2 factor authentication by following the steps here: [Enabling a virtual multi-factor authentication (MFA) device (console) - AWS Identity and Access Management](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.html#enable-virt-mfa-for-iam-user)
+2. Set up your 2 factor authentication by following the steps here: [Enabling a virtual multi-factor authentication (MFA) device (console) - AWS Identity and Access Management](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.html#enable-virt-mfa-for-iam-user)
   * It is recommended to use Google Authenticator for this.
   *  Once set up, your device should appear on the security credentials page at the bottom like this, with a unique device ID for your device:
-(TODO: add image)
-1. Click “Create Access Key”
-(TODO: add image)
-1. Once clicked, it will create an access key and allow you to get the secret value once. Leave this window open (dont complete the setup of the key yet)
-1. Generate an initial dummy aws configuration file by doing `aws configure` on the command line and filling in any value when prompted (we'll replace them shortly)
-1. Open the file in your text editor of choice. The file should have been created at `~/.aws/config`
+![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/e69e6748-ff86-4834-bc03-a1cba48d945f)
+3. Click “Create Access Key”
+<img width="1233" alt="image" src="https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/d98312e8-e557-49fc-ad6b-55827b864109">
+4. Once clicked, it will create an access key and allow you to get the secret value once. Leave this window open (dont complete the setup of the key yet)
 
-(Work In Progress)
+AWS uses a temporary credentialing system to restrict access via a token with a short expiry. The long-term credential is connected to your account details, and the other profile (your “short-term” profile) has its credentials generated from a call using the long-term credentials, which only have access to generate a short-term access token. Let's set up the files that will control these credentials locally.
+
+5. Generate an initial dummy aws configuration file by doing `aws configure` on the command line and filling in any value when prompted (we'll replace them shortly)
+6. Open the file in your text editor of choice. The file should have been created at `~/.aws/config`
+  * In the brackets are the profile names, and below are the parameter key/values for that profile.
+  * Delete the dummy data and replace it with two cms profiles "cms" and "cms-long-term" and the region we'll need in both (us-east-1), it should end up like this:
+
+>
+>  [cms]
+>  region = us-east-1
+>  
+>  [cms-long-term]
+>  region = us-east-1
+>
+
+7. Save the file with the new profiles
+8. Open/Create a file named credentials in this directory (`~/.aws/`) in your text editor of choice
+9. We'll set up our two profiles in this file as well, which should end up looking like this (if you opened this file, replace whatever was in it):
+
+>
+>  [cms]
+>  aws_access_key_id = XXXXXXXXXXEXAMPLE
+>  aws_secret_access_key = XxXxXxXxEXAMPLE
+>  aws_mfa_device = arn:aws:iam::EXAMPLE:mfa/<EUAID>
+>  
+>  [cms-long-term]
+>  aws_arm_mfa = arn:aws:iam::EXAMPLE:mfa/<EUAID>
+>
+
+Let's go over how to fill the credential file values out:
+
+**aws_access_key_id** - the value of this should be the Access Key ID in the window you left open in step 4
+**aws_secret_access_key** - the value of this should be the one-time-viewable secret in the window you left open in step 4. Reveal this secret, copy it, and paste it as the value for this field. You can now hit the button to complete the setup of the Access Key. It should show up in your AWS console like this:
+![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/ad5093cf-ca72-47a0-91f5-57fa52992c96)
+**aws_mfa_device** - the value of this should be the id for the 2 factor authentication device you set up earlier in step 2. Use the id under Assigned MFA device which starts with arn:aws:iam for this value.
+
+Fill out both profiles as in the example using your values.
+
+Once that setup is done, you’ll need to generate the token for accessing AWS out of the credentials you supplied.
+The aws-mfa tool can help do that. Install it with:
+
+`pip3 install aws-mfa`
+
+This will install the tool on your local machine. 
+
+You’ll need to set the profile name to use before we do the final setup stage. Simply do:
+
+`export AWS_PROFILE=cms`
+
+This will tell the script which profile to use, which will align to the profiles we set up earlier.
+
+Now that everything is set up, you can run the script for a temporary token by entering:
+
+`python3 aws-mfa`
+
+This will generate the short-term token under your cms profile in the credentials file. Note that this is (by design) a short-term token. After the token expires (after about a day) you'll need to run the aws-mfa command again to generate a new token. 
+
+Once you run this you will be able to use the AWS cli to perform commands; you can test it with 
+
+`aws s3 ls`
+
+Which will display a list of files stored in AWS.
+
+### Docker
+
+Docker is used to create containers that run applications in sandboxes. This can be used initially to run your code locally by emulating some of the AWS pieces, and is used by the end-to-end tests to spin up mock servers.
+
+Easy to install here:
+https://docs.docker.com/desktop/mac/install/
+
+Download/run the DMG, and docker will be installed! (Restart your terminal or open a new tab to be able to use docker from the command line after this.)
 
 
+### Postgres
 
+Postgres is a database tool used for creating/managing the database flavor we use in BFD. We can easily install this with homebrew:
+
+`brew install postgresql`
+
+### Ansible
+
+This tool is used for encrypting/decrypting sensitive files. First let’s install it.
+
+`brew install ansible`
+
+Once installed, you can use ansible to decrypt files as such:
+`ansible-vault decrypt --ask-vault-pass ~/path/to/file/to/decrypt.ex`
+
+And encrypt files similarly:
+
+`ansible-vault encrypt --ask-vault-pass ~/path/to/file/to/encrypt.ex`
+
+Running these commands will ask for a password to use. This password can be found in Box and is rotated on a schedule. This password should be used when encrypting and decrypting files.
+
+### SSH Access
+
+You will need to generate an SSH key to SSH into running server instances. These keys are stored in the beneficiary-fhir-data repository and encrypted using Ansible Vault.
+
+First, generate a new RSA key locally:
+
+`ssh-keygen -t rsa -b 4096 -C <emailaddress> -f ~/.ssh/bfd_aws_id_rsa`
+
+<TODO: What to do now? This has changed>
+
+
+## Other Useful Resources
+
+Here are some other links/resources you can check out that will help understand the system.
+
+FHIR Specification - FHIR is an industry standard format for medical data that is used as the return format of the data from BFD. The return is in JSON and the spec of which can be found here:
+
+* V4 (newer revision which the newer BFD API uses): https://www.hl7.org/fhir/explanationofbenefit.html
+* STU3 (older revision which the order BFD API uses):
+http://hl7.org/fhir/stu3/explanationofbenefit.html
+
+Note that only some fields in the spec are used in BFD, as many are optional and/or conditional.
+
+### Useful Tools/Installs:
+
+**Oh-my-zsh** - Adds functionality/customization to the default zsh terminal. Includes current directory and git branch (if the current path is a git repo) in its default plugins:
+<img width="584" alt="image" src="https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/074792dd-3dde-421a-9ae7-bc597bc93986">
+
+**Iterm2** - A great functional terminal replacement that adds some nice features like split-screen and better tabs.
+
+**IntelliJ** - Modern IDE for Java development; most of the team uses this IDE.
+
+### Setup Tips
+
+**IntelliJ w/ BFD** - If you try to load the BFD project with IntelliJ, you may notice some issues when trying to build the project within the IDE. Adjusting your build settings to build with maven is one way to get around this:
+<img width="981" alt="image" src="https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/1dbef99d-a206-4ad9-8610-9be98880c0c1">
+Click the checkbox for “Delegate IDE build/run actions to Maven” and add the two properties there to avoid having the build take a long time.
+It's also recommended to import the bfd project as a maven project, and import from the "apps" directory to make sure all the projects link their classes correctly.
+
+## Accesses
+
+To get access to push to the CMS github repo a ticket will need to be opened to add you to the CMSGov github organization. You will also need to be added to the https://github.com/orgs/CMSgov/teams/beneficiary-fhir-data-staff/members team. Here’s an example: https://jira.cms.gov/browse/WHSD-39857 
+Once added to the organization, navigate to the team link above and click the “Request Team Access” button located at the upper right corner of the roster.
+Once you have the organization added to your account, are included in the above group, and have github set up with the appropriate keys, you should be able to push to the main repo.
 
