@@ -192,15 +192,33 @@ And encrypt files similarly:
 
 Running these commands will ask for a password to use. This password can be found in Box and is rotated on a schedule. This password should be used when encrypting and decrypting files.
 
+### Terraform
+
+Terraform is used to automate the creation of cloud resources like provisioning infrastructure. This is used in many of our deployment flows and automates the creation of many permissions and AWS resources so they are easily recreated if needed.
+
+While we can install terraform directly, there is a helpful tool `tfenv` to help with using various versions of terraform, which may be needed.
+
+`brew install tfenv`
+
+Once this is installed, you can install the latest terraform with
+
+`tfenv install latest`
+
+or if you need a specific version:
+
+`tfenv install <version>`
+
+Further information can be found at the tfenv docs: https://spacelift.io/blog/tfenv
+
 ### SSH Access
 
-You will need to generate an SSH key to SSH into running server instances. These keys are stored in the beneficiary-fhir-data repository and encrypted using Ansible Vault.
+You will need to generate an SSH key to SSH into running server instances. These keys are stored in AWS
 
-First, generate a new RSA key locally:
+First, generate a new RSA key locally (we'll need this later):
 
 `ssh-keygen -t rsa -b 4096 -C <emailaddress> -f ~/.ssh/bfd_aws_id_rsa`
 
-<TODO: What to do now? This has changed>
+Follow the steps in [How To Setup User SSH Key](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/runbooks/how-to-add-or-remove-user-SSH-access.md#how-to-add-a-new-users-ssh-key-and-configure-access) to add your SSH key to the appropriate location. (If you don't have permissions/access, ask for help on this step.)
 
 
 ## Other Useful Resources
@@ -218,22 +236,50 @@ Note that only some fields in the spec are used in BFD, as many are optional and
 ### Useful Tools/Installs:
 
 **Oh-my-zsh** - Adds functionality/customization to the default zsh terminal. Includes current directory and git branch (if the current path is a git repo) in its default plugins:
+
 <img width="584" alt="image" src="https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/074792dd-3dde-421a-9ae7-bc597bc93986">
 
 **Iterm2** - A great functional terminal replacement that adds some nice features like split-screen and better tabs.
 
 **IntelliJ** - Modern IDE for Java development; most of the team uses this IDE.
 
-### Setup Tips
+### IntelliJ Tips
 
-**IntelliJ w/ BFD** - If you try to load the BFD project with IntelliJ, you may notice some issues when trying to build the project within the IDE. Adjusting your build settings to build with maven is one way to get around this:
+**Project Setup** - If you try to load the BFD project with IntelliJ, you may notice some issues when trying to build the project within the IDE. Adjusting your build settings to build with maven is one way to get around this:
+
 <img width="981" alt="image" src="https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/1dbef99d-a206-4ad9-8610-9be98880c0c1">
+
 Click the checkbox for “Delegate IDE build/run actions to Maven” and add the two properties there to avoid having the build take a long time.
+
 It's also recommended to import the bfd project as a maven project, and import from the "apps" directory to make sure all the projects link their classes correctly.
+
+**Checkstyle Plugin** - BFD uses checkstyle to keep documentation consistent and does automatic checks on build that documentation is valid. To see checkstyle violations in IDE instead of having to wait to build, you can install the checkstyle plugin.
+
+![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/7f1ad8b1-469e-4590-9855-22afef093bfb)
+
+Once installed, point it at the BFD checkstyle file which can be found at the root level of the apps folder. The checkstyle plugin settings can be found in Settings > Tools > Checkstyle. Add the file with the + under configuration file.
+
+![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/73daf568-1679-4c3d-8722-57ef771a1e8a)
+
+**Java Formatting** - The main intelliJ styling matches the codebase pretty well, but a couple adjustments will help avoid some common pitfalls:
+
+Ensure tabs and indents are set to NOT use tabs, with a tab size/indent of 4:
+
+![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/69892177-7638-4532-a3c4-1b00f028cacf)
+
+Set imports such that the IDE does not automatically use * imports; this can be basically disabled by setting "Class count to use import with '*'" to 99.
+
+![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/eabe4800-3003-48d5-bf8c-356e929001ac)
+
+The rest of the standard Code Style default in IntelliJ should be ok.
 
 ## Accesses
 
-To get access to push to the CMS github repo a ticket will need to be opened to add you to the CMSGov github organization. You will also need to be added to the https://github.com/orgs/CMSgov/teams/beneficiary-fhir-data-staff/members team. Here’s an example: https://jira.cms.gov/browse/WHSD-39857 
+To get access to push to the CMS github repo a ticket will need to be opened to add you to the CMSGov github organization. You will also need to be added to the https://github.com/orgs/CMSgov/teams/beneficiary-fhir-data-staff/members team. Here’s an example: 
+
+https://jira.cms.gov/browse/WHSD-39857 
+
 Once added to the organization, navigate to the team link above and click the “Request Team Access” button located at the upper right corner of the roster.
+
 Once you have the organization added to your account, are included in the above group, and have github set up with the appropriate keys, you should be able to push to the main repo.
 
