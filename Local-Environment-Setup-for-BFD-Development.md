@@ -22,7 +22,8 @@ BFD is currently using Java 17. There are many ways to get the SDK for java inst
 https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/macos-install.html
 
 Another option is to use openJdk with brew:
-brew install openjdk@17
+
+`brew install openjdk@17`
 
 Either SDK should be functionally equivalent, but corretto may have minor bugfixes and performance improvements over openJdk.
 
@@ -49,7 +50,7 @@ Your mac may come installed with python 3, but if not we will need the ability t
 
 `brew install python`
 
-## Git/Github
+### Git/Github
 
 You’ll need to grab git locally as well to start downloading/working on any code.
 
@@ -69,6 +70,7 @@ a key. [Adding a new GPG key to your GitHub account](https://docs.github.com/en/
 You’ll need GPG to generate a key to sign commits with.
 
 `brew install gpg`
+
 `gpg --full-generate-key`
 
 Hit return/enter to accept default values. Make sure that the email address you use for the key matches the email address you have in GitHub.
