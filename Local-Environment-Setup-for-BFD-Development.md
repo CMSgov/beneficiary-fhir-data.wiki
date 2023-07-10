@@ -43,22 +43,22 @@ Once installed you can test it with mvn -version which should look something lik
 ![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/1af1b89a-476e-4044-bdc4-24dab1bc0a86)
 
 You'll need to configure your maven toolchain to point to your recently installed Java SDK. Configure your `~/.m2/toolchains.xml` file to look like the following (change the jdkHome and version as needed to match your setup):
-    ```xml
-    <?xml version="1.0" encoding="UTF8"?>
-    <toolchains>
-      <!-- JDK toolchains -->
-      <toolchain>
-        <type>jdk</type>
-        <provides>
-           <version>17</version>
-           <vendor>sun</vendor>
-        </provides>
-        <configuration>
-            <jdkHome>/Library/Java/JavaVirtualMachines/amazon-corretto-17.jdk</jdkHome>
-        </configuration>
-       </toolchain>
-    </toolchains>
-    ```
+    xml
+    > <?xml version="1.0" encoding="UTF8"?>
+>     <toolchains>
+>       <!-- JDK toolchains -->
+>       <toolchain>
+>         <type>jdk</type>
+>         <provides>
+>            <version>17</version>
+>            <vendor>sun</vendor>
+>         </provides>
+>         <configuration>
+>             <jdkHome>/Library/Java/JavaVirtualMachines/amazon-corretto-17.jdk</jdkHome>
+>         </configuration>
+>        </toolchain>
+>     </toolchains>
+    
 
 ### Python
 
@@ -200,27 +200,27 @@ Download/run the DMG, and docker will be installed! (Restart your terminal or op
 Let's setup some docker containers that will be helpful in local development.
 
 Postgres is the database variety used in BFD; let's set up a Postgres database with the following command. Data will be persisted between starts and stops in the `bfd_pgdata` volume.
-    ```sh
-    docker run \
-      -d \
-      --name 'bfd-db' \
-      -e 'POSTGRES_DB=fhirdb' \
-      -e 'POSTGRES_USER=bfd' \
-      -e 'POSTGRES_PASSWORD=InsecureLocalDev' \
-      -p '5432:5432' \
-      -v 'bfd_pgdata:/var/lib/postgresql/data' \
-      postgres:14 -c max_connections=200
-    ```
+    > sh
+>     docker run \
+>       -d \
+>       --name 'bfd-db' \
+>       -e 'POSTGRES_DB=fhirdb' \
+>       -e 'POSTGRES_USER=bfd' \
+>       -e 'POSTGRES_PASSWORD=InsecureLocalDev' \
+>       -p '5432:5432' \
+>       -v 'bfd_pgdata:/var/lib/postgresql/data' \
+>       postgres:14 -c max_connections=200
+>     
 
 Minio is used to mock AWS S3 instead of having to call out to the real service. Let's set up a local S3 using Minio Docker Container too:
-    ```sh
-    docker run \
-      -p 9000:9000 \
-      -p 9001:9001 -d  --name 'minio' \
-      -e "MINIO_ROOT_USER=bfdLocalS3Dev" \
-      -e "MINIO_ROOT_PASSWORD=bfdLocalS3Dev" \
-      minio/minio server /data --console-address ":9001"
-    ```
+    > sh
+>     docker run \
+>       -p 9000:9000 \
+>       -p 9001:9001 -d  --name 'minio' \
+>       -e "MINIO_ROOT_USER=bfdLocalS3Dev" \
+>       -e "MINIO_ROOT_PASSWORD=bfdLocalS3Dev" \
+>       minio/minio server /data --console-address ":9001"
+>     
 
 ### Ansible
 
