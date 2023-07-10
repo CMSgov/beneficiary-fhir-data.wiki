@@ -1,5 +1,6 @@
 * [Home](https://github.com/CMSgov/beneficiary-fhir-data/wiki)
 * For BFD Users
+  * [[Making Requests to BFD]]
   * [[API Changelog]]
   * [[Migrating to V2 FAQ]]
   * Synthetic and Synthea Data
