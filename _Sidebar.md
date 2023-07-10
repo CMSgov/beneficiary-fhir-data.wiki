@@ -10,6 +10,7 @@
 <details><summary> For BFD Contributors and Maintainers</summary>
 
 * [[Local Environment Setup for BFD Development]]
+* [[BFD Code Style Guide]]
 * [[Change Management]]
 * [[Environments]]
 
