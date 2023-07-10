@@ -42,6 +42,24 @@ Once installed you can test it with mvn -version which should look something lik
 
 ![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/1af1b89a-476e-4044-bdc4-24dab1bc0a86)
 
+You'll need to configure your maven toolchain to point to your recently installed Java SDK. Configure your `~/.m2/toolchains.xml` file to look like the following (change the jdkHome and version as needed to match your setup):
+    ```xml
+    <?xml version="1.0" encoding="UTF8"?>
+    <toolchains>
+      <!-- JDK toolchains -->
+      <toolchain>
+        <type>jdk</type>
+        <provides>
+           <version>17</version>
+           <vendor>sun</vendor>
+        </provides>
+        <configuration>
+            <jdkHome>/Library/Java/JavaVirtualMachines/amazon-corretto-17.jdk</jdkHome>
+        </configuration>
+       </toolchain>
+    </toolchains>
+    ```
+
 ### Python
 
 Python is a programming language used in ancillary BFD scripting and tool installations.
@@ -163,6 +181,13 @@ Once you run this you will be able to use the AWS cli to perform commands; you c
 
 Which will display a list of files stored in AWS.
 
+
+### Postgres
+
+Postgres is a database tool used for creating/managing the database flavor we use in BFD. We can easily install this with homebrew:
+
+`brew install postgresql`
+
 ### Docker
 
 Docker is used to create containers that run applications in sandboxes. This can be used initially to run your code locally by emulating some of the AWS pieces, and is used by the end-to-end tests to spin up mock servers.
@@ -172,12 +197,30 @@ https://docs.docker.com/desktop/mac/install/
 
 Download/run the DMG, and docker will be installed! (Restart your terminal or open a new tab to be able to use docker from the command line after this.)
 
+Let's setup some docker containers that will be helpful in local development.
 
-### Postgres
+Postgres is the database variety used in BFD; let's set up a Postgres database with the following command. Data will be persisted between starts and stops in the `bfd_pgdata` volume.
+    ```sh
+    docker run \
+      -d \
+      --name 'bfd-db' \
+      -e 'POSTGRES_DB=fhirdb' \
+      -e 'POSTGRES_USER=bfd' \
+      -e 'POSTGRES_PASSWORD=InsecureLocalDev' \
+      -p '5432:5432' \
+      -v 'bfd_pgdata:/var/lib/postgresql/data' \
+      postgres:14 -c max_connections=200
+    ```
 
-Postgres is a database tool used for creating/managing the database flavor we use in BFD. We can easily install this with homebrew:
-
-`brew install postgresql`
+Minio is used to mock AWS S3 instead of having to call out to the real service. Let's set up a local S3 using Minio Docker Container too:
+    ```sh
+    docker run \
+      -p 9000:9000 \
+      -p 9001:9001 -d  --name 'minio' \
+      -e "MINIO_ROOT_USER=bfdLocalS3Dev" \
+      -e "MINIO_ROOT_PASSWORD=bfdLocalS3Dev" \
+      minio/minio server /data --console-address ":9001"
+    ```
 
 ### Ansible
 
@@ -193,6 +236,34 @@ And encrypt files similarly:
 `ansible-vault encrypt --ask-vault-pass ~/path/to/file/to/encrypt.ex`
 
 Running these commands will ask for a password to use. This password can be found in Box and is rotated on a schedule. This password should be used when encrypting and decrypting files.
+
+### BFD Repo
+
+You'll need to download the bfd repository once you have Git installed. 
+
+First make a directory on your machine where you will story your Git projects; something like this command will create one.
+
+`mkdir -p ~/git/`
+
+Once you have this directory created, clone the bfd repository into this location.
+
+`git clone git@github.com:CMSgov/beneficiary-fhir-data.git ~/git/beneficiary-fhir-data.git`
+
+Once you've cloned the repo, you'll need to do a few important setup steps:
+
+* Install pre-commit and pre-push hooks by running:
+
+`mvn -f apps/ -Dmaven.build.cache.enabled=false initialize`
+
+This will locally install the appropriate hooks to check your commits are clean and valid before pushing a branch. Note if you ever delete and re-clone the repo, this step will need to be run again, as these hooks are dropped in the repo as a local file.
+
+* Change to the `apps/bfd-data-fda` directory and run `mvn clean install`
+  * This builds a dependent artifact that BFD needs to build/run
+* Change to the `apps/bfd-data-npi` directory and run `mvn clean install`
+  * This builds a dependent artifact that BFD needs to build/run
+* Change to the `apps/` directory and `mvn clean install -DskipITs`. The flag to skip the integration tests is important here. You may need to have AWS access for the integration tests to work correctly.
+
+At this point, you may wish to test everything is working; see [[Testing Your Local Environment Setup]] for instructions on how to do so.
 
 ### Terraform
 
@@ -244,6 +315,11 @@ Note that only some fields in the spec are used in BFD, as many are optional and
 **Iterm2** - A great functional terminal replacement that adds some nice features like split-screen and better tabs.
 
 **IntelliJ** - Modern IDE for Java development; most of the team uses this IDE.
+
+**Run Scripts**
+
+The `apps/utils/scripts` directory contains bash scripts that simplify running the various components of BFD on a UNIX-like system.
+Refer to the README files in that directory for detailed information about the scripts.
 
 ### IntelliJ Tips
 
