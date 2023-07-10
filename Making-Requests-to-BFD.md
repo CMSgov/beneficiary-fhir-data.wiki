@@ -1,5 +1,3 @@
-# Making Requests to BFD
-
 This page contains useful information for making requests to the BFD server.
 
 ## BFD Audit Headers
