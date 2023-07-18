@@ -1,4 +1,4 @@
-This document attempts to answer frequently asked questions regarding synthetic data released in 2021 for the following APIs that provide access to Medicare claims data:
+This document attempts to answer frequently asked questions regarding synthetic data for the following APIs that provide access to Medicare claims data:
 
 * [CMS Blue Button 2.0 (BB2.0)](https://bluebutton.cms.gov/).
 * [Beneficiary Claims Data API (BCDA)](https://bcda.cms.gov/).
@@ -12,19 +12,19 @@ Please see the [Synthetic Data Guide](https://github.com/CMSgov/beneficiary-fhir
 See the [Synthetic Data Guide](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Synthetic-Data-Guide).
 
 
-# What will happen to the other types of synthetic data? Is it being replaced?
+# A new set of synthetic data was released. What will happen to the other types of synthetic data? Is it being replaced?
 
-The previously released sets of synthetic data will persist indefinitely; they are not being replaced. This new set of synthetic data will instead provide additional synthetic beneficiaries. Either or both sets of synthetic data can be used going forward.
+All previously released sets of synthetic data will persist indefinitely; they are not replaced. New sets of synthetic data will instead provide additional synthetic beneficiaries. Any combination of synthetic data can be used going forward.
 
 
-# What are the differences between this most recent set of synthetic data and the old set?
+# What are the differences between the most recent set of synthetic data and the old sets?
 
 See the [Release History section of our Guide](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Synthetic-Data-Guide#release-history)
 
 
-# How often are the data updated?
+# How often are new data sets loaded?
 
-That is still TBD. However, the current goal is to continue enhancing the way we generate synthetic data and regularly add new sets of synthetic beneficiaries and claims, to take advantage of those enhancements.
+The current plan is to release a new set of updating synthetic data quarterly to regularly add new sets of synthetic beneficiaries and claims. This will allow us to generate new data that can take advantage of any data generation quality improvements (and any new fields) over time.
 
 
 # Are field values in the synthetic data consistent with real values and expected formats?
@@ -34,12 +34,12 @@ Yes, they are consistent with expected formats and we're working hard to ensure 
 
 # Does the synthetic data contain at least one record with each possible code for all coded values?
 
-Not yet, though we plan to have one in future releases.
+No, the data only covers some codes for coded values.
 
 
-# Does the synthetic data contain all fields? Meaning if I write a parser for the ndjson files produced by the sandbox environment and that parser works, will my parser also work in production?
+# Does the synthetic data contain all possible fields?
 
-Not yet, though we're planning to increase coverage of fields in future releases. As of August, 2021, the synthetic data includes the following maximum percentages of possible fields (any given record may contain less):
+Not yet, though the coverage of fields should improve over time. As of August, 2021, the synthetic data includes the following maximum percentages of possible fields (any given record may contain less):
 
 |Field type |Maximum percentage of fields included |
 |---|---|
@@ -61,12 +61,12 @@ Yes, they should.
 
 # Does the size distribution of each EOB in synthetic data generally match the size of production EOBs?
 
-TBD (though the answer is likely no for the time being)
+Not necessarily, although improvements are constantly being made to make any new data more prod-like in various ways including distribution of claim types in EOBs.
 
 
 # Where can I ask questions not answered here?
 
-You can send an email to BFD@cms.hhs.gov or join the Google Groups for any APIs you access and ask there:
+You can join the Google Groups for any APIs you access and ask there:
 
 * Blue Button 2.0 (BB2.0): <https://groups.google.com/g/developer-group-for-cms-blue-button-api>
 * Beneficiary Claims Data API (BCDA): <https://groups.google.com/forum/#!forum/bc-api>
