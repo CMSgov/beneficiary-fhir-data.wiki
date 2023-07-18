@@ -7,7 +7,7 @@ This document attempts to answer frequently asked questions regarding synthetic 
 
 Please see the [Synthetic Data Guide](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Synthetic-Data-Guide) for more information.
 
-# How do I access the synthetic data? How are the data useful to my organization? What exactly do the data contain?
+# How do I access the synthetic data? How is the data useful to my organization? What exactly does the data contain?
 
 See the [Synthetic Data Guide](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Synthetic-Data-Guide).
 
