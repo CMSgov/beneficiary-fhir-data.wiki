@@ -4,8 +4,9 @@
   * [[API Changelog]]
   * [[Migrating to V2 FAQ]]
   * Synthetic and Synthea Data
-    * [[Synthetic Data FAQ]]
     * [[Synthetic Data Guide]]
+    * [[Synthetic Data FAQ]]
+
 
 <details><summary> For BFD Contributors and Maintainers</summary>
 
