@@ -44,7 +44,6 @@ Not yet, though the coverage of fields should improve over time. As of August, 2
 |Field type |Maximum percentage of fields included |
 |---|---|
 |Beneficiary |27% |
-|Beneficiary History |70% |
 |Carrier |79% |
 |Durable Medical Equipment (DME) |84% |
 |Home Health Aide (HHA) |63% |
