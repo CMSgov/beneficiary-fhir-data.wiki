@@ -5,9 +5,13 @@ For development and testing purposes, the following claims data APIs:
 * [Data at the Point of Care (DPC)](https://dpc.cms.gov/)
 * [Medicare Claims Data to Part D Sponsors API (AB2D)](https://ab2d.cms.gov/)
 
-provide a set of public synthetic beneficiary and claims data, captured in synthetic `Patient`, `Coverage`, and `ExplanationOfBenefit` (EOB) resources.  This is a resource that you can use as you explore and develop against the APIs in the sandbox environments. The synthetic data contains no personally-identifiable information (PII) or personal health information (PHI).
+provide a set of public synthetic beneficiary and claims data, captured in synthetic `Patient`, `Coverage`, and `ExplanationOfBenefit` (EOB) resources. This is a resource that you can use as you explore and develop against the APIs in the sandbox and production environments. The synthetic data contains no personally-identifiable information (PII) or personal health information (PHI).
 
 Our synthetic data will remain unchanged so that you can rely on it for ongoing use. That is, you can write tests, demos, etc. against this data, and the underlying data should not change later and produce unexpected results.
+
+A more detailed description of the synthetic data and what it contains can be found at the [CMS synthetic data page](https://data.cms.gov/collection/synthetic-medicare-enrollment-fee-for-service-claims-and-prescription-drug-event).
+
+For an even more detailed look into how the synthetic data is modeled, comparisons to production data spreads, and what it contains, see [this white paper](https://data.cms.gov/sites/default/files/2023-05/d51e1218-68c3-4c7c-9598-0b81f22fe903/User%20Guide%20-%20CMS%20Synthetic%20RIF%20Files%20May%202023_AM508_v2.pdf) published by MITRE, the group that generates the synthetic data.
 
 ## Use Cases for Synthetic Data
 
@@ -77,8 +81,8 @@ Starting in 2023 noted synthetic data loads will have weekly claims added to som
 
 - Updates to data sets that have them will always be applied early Wednesday (midnight GMT, or 7-8am EST) every week
 - New claims will be applied to random beneficiaries in the dataset; the updated beneficiaries/claims should be obtainable using _lastUpdated, similar to production data
-- The new claims will have "claim to" dates 1-2 weeks before from their update week, to simulate real claim processing time
-- The first weekly update to a data set will start 2 weeks after the initial data load, to simulate real claim processing time
+- The new claims will have CLM_THRU_DT (aka service-date in the API parameters) set to 1-2 weeks before from the week they are updated on, to simulate how in prod the claims require processing time before they reach the BFD database
+- The first weekly update to a data set will start 2 weeks after the initial data load, to simulate real claim processing time (second Wednesday after the dataset is loaded will be the first update to the data). This two week delay will only occur once when the new set is first loaded.
 - Updates will vary in claim types added, number of claims added, and number of beneficiaries affected; some will be larger or smaller than others
 - Certain rare changes to BFD (such as a database schema change) may cause existing update data to be invalidated. If this occurs:
     - It will be announced
