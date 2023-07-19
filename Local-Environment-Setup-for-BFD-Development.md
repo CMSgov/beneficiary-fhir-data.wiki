@@ -251,9 +251,12 @@ Once you have this directory created, clone the bfd repository into this locatio
 
 Once you've cloned the repo, you'll need to do a few important setup steps:
 
-* Install pre-commit and pre-push hooks by running:
+* Install pre-commit and pre-push hooks by building the repo from the apps folder (we can skip tests for now):
 
-`mvn -f apps/ -Dmaven.build.cache.enabled=false initialize`
+
+`cd beneficiary-fhir-data/apps`
+
+`mvn clean install -DskipITs -Dmaven.test.skip=true -Dmaven.build.cache.enabled=false`
 
 This will locally install the appropriate hooks to check your commits are clean and valid before pushing a branch. Note if you ever delete and re-clone the repo, this step will need to be run again, as these hooks are dropped in the repo as a local file.
 
