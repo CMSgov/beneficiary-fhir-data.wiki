@@ -12,7 +12,9 @@
 
 * [[Local Environment Setup for BFD Development]]
 * [[Testing Your Local Environment Setup]]
+* [[iam database auth]]
 * [[BFD Code Style Guide]]
+* [[CARIN Conformance]]
 * [[Change Management]]
 * [[Environments]]
 
