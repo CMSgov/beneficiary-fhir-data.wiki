@@ -14,7 +14,7 @@ Medicare Claims Data to Part D Sponsors API (AB2D)
 ## What is V2 and how is it different from V1?
 BB2.0, BCDA, DPC, and AB2D will each create a version 2 of their APIs (collectively, “V2”).
 
-V2 will conform to the [FHIR R4 specification](https://hl7.org/fhir/R4/) and follow the [CARIN Implementation Guide](http://hl7.org/fhir/us/carin-bb/history.html) for industry alliance. V2 will also make integration and interoperability with all our APIs seamless by enabling them to provide FHIR R4 validated and conformant resources for Patient, Coverage, and Explanation Of Benefits (EOB's). You can [view our RFC](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/rfcs/BFDv2/BFDv2%20RFC.md) on the Beneficiary FHIR Data Server's (BFD) Github repository for more information. (The BFD is a standards-based FHIR API that supports BB2.0, BCDA, DPC, and AB2D.)
+V2 will conform to the [FHIR R4 specification](https://hl7.org/fhir/R4/) and follow the [CARIN Implementation Guide](http://hl7.org/fhir/us/carin-bb/history.html) for industry alliance. V2 will also make integration and interoperability with all our APIs seamless by enabling them to provide FHIR R4 validated and conformant resources for Patient, Coverage, and Explanation Of Benefits (EOB's). You can [view our RFC](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/docs/rfcs/BFDv2/BFDv2%20RFC.md) on the Beneficiary FHIR Data Server's (BFD) Github repository for more information. (The BFD is a standards-based FHIR API that supports BB2.0, BCDA, DPC, and AB2D.)
 
 In this new version, data about beneficiary claims and coverage will continue to flow smoothly to the partners who rely on it, in alignment with HL7 standards.
 
