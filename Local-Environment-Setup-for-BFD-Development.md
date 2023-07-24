@@ -212,6 +212,8 @@ Postgres is the database variety used in BFD; let's set up a Postgres database w
 >       postgres:14 -c max_connections=200
 >     
 
+You can also use the create-bfd-db script located in the bfd repo under apps/utils/scripts to create the db. Apply the latest schema to the db with the run-db-migrator script afterwards.
+
 Minio is used to mock AWS S3 instead of having to call out to the real service. Let's set up a local S3 using Minio Docker Container too:
     > sh
 >     docker run \
