@@ -197,7 +197,7 @@ https://docs.docker.com/desktop/mac/install/
 
 Download/run the DMG, and docker will be installed! (Restart your terminal or open a new tab to be able to use docker from the command line after this.)
 
-Let's setup some docker containers that will be helpful in local development.
+Let's setup the docker database container which will be helpful in local development.
 
 Postgres is the database variety used in BFD; let's set up a Postgres database with the following command. Data will be persisted between starts and stops in the `bfd_pgdata` volume.
     > sh
@@ -213,16 +213,6 @@ Postgres is the database variety used in BFD; let's set up a Postgres database w
 >     
 
 You can also use the create-bfd-db script located in the bfd repo under apps/utils/scripts to create the db. Apply the latest schema to the db with the run-db-migrator script afterwards.
-
-Minio is used to mock AWS S3 instead of having to call out to the real service. Let's set up a local S3 using Minio Docker Container too:
-    > sh
->     docker run \
->       -p 9000:9000 \
->       -p 9001:9001 -d  --name 'minio' \
->       -e "MINIO_ROOT_USER=bfdLocalS3Dev" \
->       -e "MINIO_ROOT_PASSWORD=bfdLocalS3Dev" \
->       minio/minio server /data --console-address ":9001"
->     
 
 ### Ansible
 
