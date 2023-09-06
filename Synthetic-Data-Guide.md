@@ -51,6 +51,14 @@ Please note that, while we are working to improve the coverage and quality of ou
 
 ## Special Beneficiary Test Cases
 
+### Golden Bene
+The beneficiary ID -88888888888888 is meant to contain most/all fields in use, so that various data elements can be checked at once.
+
+Data to test this case:
+* Bene ids: -88888888888888
+* MBI: 1S00ABBAA00
+* MBI hash: 03aa83a37f9104254ac98ef38ce4590bf9270733d48bbf759bd09e3eeba9e7be
+
 ### MBI Collision Case
 The beneficiary IDs -19990000008101 and -10000000000000 intentionally have the same MBI and MBI hash, and will cause an error when requested; this mimics an issue that occurs in production rarely that a bene can have the same mbi as another (This can happen due to data entry mistake, improper merged bene ids in CMS, upstream data issue, etc). If you do not wish to test this case, please avoid these beneficiaries and their associated MBI/MBI hash.
 
