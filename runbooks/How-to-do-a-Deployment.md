@@ -4,7 +4,7 @@ Follow this runbook to successfully build and deploy the BFD Services code to ta
 
 Note: If there are pending deployments or db migrations, make sure those finish before running these steps.
 
-1. Access WEB-based CloudBees SDA Cloud Operations Center `https://jenkins-east.cloud.cms.gov/bfd/` and select BFD from the Dashboard.
+1. Access WEB-based CloudBees SDA Cloud Operations Center https://jenkins-east.cloud.cms.gov/bfd and select BFD from the Dashboard.
 
 2. A BFD build runs a series of `Jenkins CI/CD` pipeline steps, deploying to three environments: `PROD`, `PROD-SBX` and `TEST`. The pipeline includes a couple of fail-safes that, while optional, can be enabled to _lock_ environments before moving on to the next stage of the pipeline. To create an exclusive lock on one or more environments, select `Lockable Resources` from the left-side list of actions; the UI provides an interface where each environment can be locked by toggling its checkbox. Locking an environment precludes another build from deploying to the locked environment. 
 
