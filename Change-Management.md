@@ -31,6 +31,11 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 
 BFD_RELEASE="${BFD_TAG:-$1}"
 
+if [[ -z "$BFD_RELEASE" ]]; then
+  echo "Required parameter for version (fmt: n.n.n, example: 2.38.0)"
+  exit ;
+fi
+
 # Create, push tag reference
 git tag -a "$BFD_RELEASE" -m "v${BFD_RELEASE}"
 git push origin "$BFD_RELEASE"
