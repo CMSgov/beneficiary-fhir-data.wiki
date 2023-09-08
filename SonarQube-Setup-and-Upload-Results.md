@@ -6,7 +6,7 @@ SonarQube is the tool we use for developer static analysis of the codebase. Curr
 
 Firstly, ensure you're on the CMS VPN before accessing https://sonarqube.cloud.cms.gov/ or you won't be able to connect. Once you access the hosted instance, you'll need to log in with your EUA username/password. 
 
-In order to see the bfd-parent project, you'll also need an ITOPs ticket created for you to be added as admins to the project. This will allow you to see the project, comment or change status on issues, and upload results to the instance.
+In order to see the bfd-parent project, you'll also need an ITOPs ticket created for you to be added as an admin to the project. This will allow you to see the project, comment or change status on issues, and upload results to the instance.
 
 Once you have access to the bfd-parent project, go to My Account (found in top right colored square dropdown menu) > Security (subtab). Here there will be a few boxes you can use to generate a token you can use for uploading results.
 
