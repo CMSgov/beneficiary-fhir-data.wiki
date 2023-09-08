@@ -49,7 +49,7 @@ mvn clean compile sonar:sonar \
 -Dsonar.host.url=http://localhost:9000 \
 -Dsonar.token=<login_token> \ -DskipITs -DskipTests
 
-## Run and upload to hosted instance
+## Upload to hosted instance
 
 To upload the the hosted instance, build the project from apps (skipping cache as mentioned above) first. Then run (from apps):
 
