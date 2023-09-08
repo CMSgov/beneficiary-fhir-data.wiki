@@ -288,6 +288,12 @@ First, generate a new RSA key locally (we'll need this later):
 
 Follow the steps in [How To Setup User SSH Key](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/runbooks/how-to-add-or-remove-user-SSH-access.md#how-to-add-a-new-users-ssh-key-and-configure-access) to add your SSH key to the appropriate location. (If you don't have permissions/access, ask for help on this step.)
 
+### SonarQube
+
+SonarQube is our static analysis tool for the bfd project. See [SonarQube Setup](https://github.com/CMSgov/beneficiary-fhir-data/wiki/SonarQube-Setup-and-Upload-Results) wiki page for setup instructions.
+
+You only really need to initially worry about getting an ITOPs ticket created for you to be added as an admin to the project so you can see the project at the hosted sonarQube instance at https://sonarqube.cloud.cms.gov/.
+
 
 ## Other Useful Resources
 
