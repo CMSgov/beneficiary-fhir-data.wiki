@@ -20,8 +20,26 @@ Once this token is generated, you should see a token id shown. Copy this and sav
 
 Next, build the project from the apps folder, ensuring you skip the build cache. (If you don't skip the build cache, you may get errors where calling sonar will complain about classes not found or detecting invalid files.)
 
-`mvn clean install -DskipITs -Dmaven.test.skip=true -Dmaven.build.cache.enabled=false`
+```
+mvn clean install -DskipITs -Dmaven.test.skip=true -Dmaven.build.cache.enabled=false
+```
 
+## Upload to hosted instance
+
+To upload the the hosted instance, build the project from apps (skipping cache as mentioned above) first. Then run (from apps):
+
+```
+mvn clean verify sonar:sonar \
+-Dsonar.projectKey=bfd-parent \
+-Dsonar.projectName='bfd-parent' \
+-Dsonar.host.url=https://sonarqube.cloud.cms.gov/ \
+-Dsonar.login=<login token created earlier> \
+-Dmaven.javadoc.skip=true -DskipITs -DskipTests
+```
+
+The `sonar.login` should be the token id you copied when the token was generated.
+
+In the web SonarQube UI, you should now see the project with its new analysis. This should also upload the code coverage results.
 
 ## Run and upload Locally
 
@@ -29,37 +47,26 @@ Setup and run the dockerImage
 
 https://docs.sonarsource.com/sonarqube/latest/try-out-sonarqube/
 
+```
 docker run -d --name sonarqube -e SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true -p 9000:9000 sonarqube:latest
+```
 
 It'll download and create a docker image, you can see it on your docker desktop
 
-Log in to http://localhost:9000 using System Administrator credentials:
-login: admin
-password: admin
+Log in to `http://localhost:9000` using System Administrator credentials:
+- login: admin
+- password: admin
 
 Wait for it to setup and use above creds, Follow the prompts. Project name "bfd-parent" and main branch master. 
 
-Went to (local) UI Administration > analysis scope > global source file exclusions: *.java
+You may need to go to (local) UI Administration > analysis scope > global source file exclusions: *.java
 
-run the local call, which the UI will describe what to run, it will be similar to this (your token will vary): 
+Run the local sonar upload code which the UI will describe. It will be similar to this (your token will vary): 
 
+```
 mvn clean compile sonar:sonar \
 -Dsonar.projectKey=bfd-parent \
 -Dsonar.projectName='bfd-parent' \
 -Dsonar.host.url=http://localhost:9000 \
 -Dsonar.token=<login_token> \ -DskipITs -DskipTests
-
-## Upload to hosted instance
-
-To upload the the hosted instance, build the project from apps (skipping cache as mentioned above) first. Then run (from apps):
-
-mvn clean verify sonar:sonar \
--Dsonar.projectKey=bfd-parent \
--Dsonar.projectName='bfd-parent' \
--Dsonar.host.url=https://sonarqube.cloud.cms.gov/ \
--Dsonar.login=<login token created earlier> \
--Dmaven.javadoc.skip=true -DskipITs -DskipTests
-
-The sonar.login should be the token id you copied when the token was generated.
-
-In the web SonarQube UI, you should now see the project with its new analysis. This should also upload the code coverage results.
+```
