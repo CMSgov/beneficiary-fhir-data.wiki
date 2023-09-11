@@ -57,6 +57,8 @@ Log in to `http://localhost:9000` using System Administrator credentials:
 - login: admin
 - password: admin
 
+You may be prompted to change this password; this is your local sonarQube so use whatever username/password you'd like. 
+
 Wait for it to setup and use above creds, Follow the prompts. Project name "bfd-parent" and main branch master. 
 
 You may need to go to (local) UI Administration > analysis scope > global source file exclusions: *.java
