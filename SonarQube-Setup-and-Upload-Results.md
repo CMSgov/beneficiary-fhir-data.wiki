@@ -70,3 +70,5 @@ mvn clean compile sonar:sonar \
 -Dsonar.host.url=http://localhost:9000 \
 -Dsonar.token=<login_token> \ -DskipITs -DskipTests
 ```
+
+After this you should see the results appear in your locally hosted sonarQube instance (`http://localhost:9000`)
