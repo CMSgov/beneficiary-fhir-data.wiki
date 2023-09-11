@@ -11,10 +11,10 @@ In order to see the bfd-parent project, you'll also need an ITOPs ticket created
 Once you have access to the bfd-parent project, go to My Account (found in top right colored square dropdown menu) > Security (subtab). Here there will be a few boxes you can use to generate a token you can use for uploading results.
 
 Create a new token with the following values:
-Name: bfd (this can be anything)
-Type: Project Analysis token
-Project: bfd-parent
-Expiration: 90 days
+- Name: bfd (this can be anything)
+- Type: Project Analysis token
+- Project: bfd-parent
+- Expiration: 90 days
 
 Once this token is generated, you should see a token id shown. Copy this and save it; you'll need it for uploading results to sonarQube in the future. You won't be able to see it again without making a new token, so make sure to grab it!
 
