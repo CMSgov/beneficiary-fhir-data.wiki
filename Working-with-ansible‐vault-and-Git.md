@@ -61,7 +61,12 @@ LC_ALL="en_US.UTF-8" LANG="en_US.UTF-8" /opt/homebrew/bin/ansible-vault decrypt 
 brew install moreutils
 ```
 
-Additionally, non-repo-root-relative paths must be prefixed with `./` (i.e. `ops/terraform/services/base/values/prod.eyaml` can be _usually_ be specified relatively as `prod.eyaml` if the working directory is `ops/terraform/services/base/values`, but since `git show` acts relatively to the repository root there's ambiguity between `<REPO_ROOT>/prod.eyaml` and `ops/terraform/services/base/values/prod.eyaml`. So, `git show` requires the `./` be explicit to indicate that the working directory relative `prod.eyaml` is desired).
+Additionally, non-repo-root-relative paths must be prefixed with `./` (i.e. `ops/terraform/services/base/values/prod.eyaml` can be _usually_ be specified relatively as `prod.eyaml` if the working directory is `ops/terraform/services/base/values`, but `git show` requires the `./` be explicit to indicate that the working directory relative `prod.eyaml` is desired; as in, `./prod.eyaml`). For example:
+
+```bash
+# Current working directory is ops/terraform/services/base/values
+vault-merge ./prod.eyaml
+```
 
 ```bash
 #!/bin/sh
