@@ -45,6 +45,8 @@ ansible-vault edit --vault-password-file=~/.bin/vault-pass "${1}"
 
 ### `vault-decrypt`
 
+Specifying `LC_ALL` and `LANG` along with the full path to the `ansible-vault` binary fixes broken diffing in Visual Studio Code. If you are not using Visual Studio Code, and `ansible-vault` is in your `PATH`, then they can removed.
+
 ```bash
 #!/usr/bin/env bash
 
