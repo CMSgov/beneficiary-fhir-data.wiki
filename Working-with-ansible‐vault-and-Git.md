@@ -11,7 +11,7 @@
 ```
 attributesfile = ~/.gitattributes
 [diff "ansible-vault"]
-textconv = "/Users/<USERNAME>/.bin/op-vault-decrypt"
+textconv = "/Users/<USERNAME>/.bin/vault-decrypt"
 cachetextconv = false
 ```
 
