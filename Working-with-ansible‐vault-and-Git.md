@@ -53,6 +53,12 @@ LC_ALL="en_US.UTF-8" LANG="en_US.UTF-8" /opt/homebrew/bin/ansible-vault decrypt 
 
 ### `vault-merge`
 
+`sponge` is not included by default on Mac OS, so you will need to install it with the `moreutils` or `sponge` package using `brew`, i.e.:
+
+```bash
+brew install moreutils
+```
+
 ```bash
 #!/bin/sh
 
