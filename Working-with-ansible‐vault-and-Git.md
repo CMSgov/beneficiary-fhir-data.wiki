@@ -29,33 +29,33 @@ The steps below will allow you to:
 
    1. `vault-pass`
 
-   ```bash
-   #!/bin/bash
+      ```bash
+      #!/bin/bash
 
-   SSM_VAULT_PASSWORD_PATH="/bfd/mgmt/jenkins/sensitive/ansible_vault_password"
+      SSM_VAULT_PASSWORD_PATH="/bfd/mgmt/jenkins/sensitive/ansible_vault_password"
 
-   aws ssm get-parameter \
-     --region us-east-1 \
-     --output text \
-     --with-decryption \
-     --query 'Parameter.Value' \
-     --name "$SSM_VAULT_PASSWORD_PATH"
-   ```
+      aws ssm get-parameter \
+        --region us-east-1 \
+        --output text \
+        --with-decryption \
+        --query 'Parameter.Value' \
+        --name "$SSM_VAULT_PASSWORD_PATH"
+      ```
 
    1. `vault-edit`
 
-   ```bash
-   #!/usr/bin/env bash
-   ansible-vault edit --vault-password-file=~/.bin/vault-pass "${1}"
-   ```
+      ```bash
+      #!/usr/bin/env bash
+      ansible-vault edit --vault-password-file=~/.bin/vault-pass "${1}"
+      ```
 
    1. `vault-decrypt`
 
-   ```bash
-   #!/usr/bin/env bash
+      ```bash
+      #!/usr/bin/env bash
 
-   ansible-vault decrypt --vault-password-file=~/.bin/vault-pass "${1}" --output -
-   ```
+      ansible-vault decrypt --vault-password-file=~/.bin/vault-pass "${1}" --output -
+      ```
 
    1. `vault-merge` (adapted from [this gist](https://gist.github.com/benzado/7bf5aa15e15d2d0d0380))
 
