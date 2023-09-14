@@ -26,7 +26,7 @@ Directory for this document is `~/.bin`. This directory is not in `PATH` by defa
 
 SSM_VAULT_PASSWORD_PATH="/bfd/mgmt/jenkins/sensitive/ansible_vault_password"
 
-/opt/homebrew/bin/aws ssm get-parameter \
+aws ssm get-parameter \
   --region us-east-1 \
   --output text \
   --with-decryption \
@@ -45,12 +45,10 @@ ansible-vault edit --vault-password-file=~/.bin/vault-pass "${1}"
 
 ### `vault-decrypt`
 
-Specifying `LC_ALL` and `LANG` along with the full path to the `ansible-vault` binary fixes broken diffing in Visual Studio Code. If you are not using Visual Studio Code, and `ansible-vault` is in your `PATH`, then they can removed.
-
 ```bash
 #!/usr/bin/env bash
 
-LC_ALL="en_US.UTF-8" LANG="en_US.UTF-8" /opt/homebrew/bin/ansible-vault decrypt --vault-password-file=~/.bin/vault-pass "${1}" --output -
+ansible-vault decrypt --vault-password-file=~/.bin/vault-pass "${1}" --output -
 ```
 
 ### `vault-merge`
