@@ -15,6 +15,7 @@ These settings are defined in the root pom as a [maven build profile](https://ma
 
 You must set up the following environment variables before performing a release.
 
+| Variable Name | Description |
 |---|---|
 | `CA_OWNER` | Numeric string defining the AWS account owner. |
 | `CA_DOMAIN` | Name of the CodeArtifact domain containing your repository. |
