@@ -57,7 +57,6 @@ As the above indicates, both the ETL Pipeline and BFD Server each have two disti
 
 ```
 /bfd/${env}/server/sensitive/data_server_db_password=sUperSecret$$^password
-/bfd/${env}/server/sensitive/data_server_db_url=jdbc:postgresql://bfd-prod-aurora-cluster.cluster-ro-clyryngdhnko.us-east-1.rds.amazonaws.com:5432/fhirdb?logServerErrorDetail=false
 /bfd/${env}/server/sensitive/data_server_db_username=svc_bfd_server_0
 ```
 
