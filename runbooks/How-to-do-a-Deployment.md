@@ -23,15 +23,60 @@ Follow this runbook to successfully build and deploy the BFD Services code to ta
     - On the same page, click "Generate release notes" on the right. (This button will be intractable once the tag is entered.) After clicking you should see the release title and description automatically filled in.
     - Scroll down and hit Publish Release to finalize the release. Note that this only creates a release in github for release note purposes; nothing has been set to deploy and the deployment process does not (yet) use this tagged version number.
 
-5. Back in Jenkins, from either the `Branches` or the `Pull Requests` view (toggled via the selector at top of page), select the code branch to be built. For this exercise, we'll be building the latest changes to `master` so selecting `master` from within the `branches` page, displays a `Stage View` showing the last 10 builds of the selected branch.
+6. If data dictionary adjustments have occurred and the data dictionary needs to be updated:
+    - Create/Re-create a dist directory at your local `$REPO_ROOT/dist`
+    - Execute dependency-free python scripts (see [README on generating data dictionary adjustments](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-server/dev/bfd-data-dictionary/README.md?plain=1)) to generate versioned release (`dist`) artifacts
+    - Alternatively, may be able to use the below script:
 
-6. Ensure no other jobs are currently building or queued up to build; it's also a good practice to check if another developer is performing work in the `Test` environment. This can be done by checking the `Slack` channel `#bfd-builds`. If the `Test` environment is not clear, then one should either postpone the build, or contact the developer to see if they can relinquish their claim to the `Test` environment.
+<details><summary>Partial Scripted and Annotated Manual Process for creating GitHub Releases for DD</summary>
 
-7. While not required, it is convenient to notify BFD developers of the intent to perform a deployment; this can be done by posting a message to the `#bfd-builds` Slack channel.
+```sh
+# Identify the root of the repository as `REPO_ROOT`
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+BFD_RELEASE="${BFD_TAG:-$1}"
+
+if [[ -z "$BFD_RELEASE" ]]; then
+  echo "Required parameter for version (fmt: n.n.n, example: 2.38.0)"
+  exit ;
+fi
+
+# Create, push tag reference
+git tag -a "$BFD_RELEASE" -m "v${BFD_RELEASE}"
+git push origin "$BFD_RELEASE"
+
+# Create/Re-create the typical, temporary `dist` directory
+rm -rf "${REPO_ROOT}/dist" && mkdir -p "${REPO_ROOT}/dist"
+
+# Generate Versioned CSV and JSON Data Dictionaries
+for version in V1 V2; do
+    python3 "${REPO_ROOT}/apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/dd_to_csv.py" \
+        --template "${REPO_ROOT}/apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/template/${version}-to-csv.json" \
+        --source "${REPO_ROOT}/apps/bfd-server/dev/bfd-data-dictionary/data/${version}/" \
+        --target "${REPO_ROOT}/dist/${version}-data-dictionary-${BFD_RELEASE}.csv"
+    python3 "${REPO_ROOT}/apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/dd_to_json.py" \
+        --source "${REPO_ROOT}/apps/bfd-server/dev/bfd-data-dictionary/data/${version}/" \
+        --target "${REPO_ROOT}/dist/${version}-data-dictionary-${BFD_RELEASE}.json"
+done
+
+gh release create "$BFD_RELEASE" "${REPO_ROOT}/dist/"* \
+    --title "v${BFD_RELEASE}" \
+    --generate-notes \
+    --prerelease
+```
+
+</details>
+
+
+7. Back in Jenkins, from either the `Branches` or the `Pull Requests` view (toggled via the selector at top of page), select the code branch to be built. For this exercise, we'll be building the latest changes to `master` so selecting `master` from within the `branches` page, displays a `Stage View` showing the last 10 builds of the selected branch.
+
+8. Ensure no other jobs are currently building or queued up to build; it's also a good practice to check if another developer is performing work in the `Test` environment. This can be done by checking the `Slack` channel `#bfd-builds`. If the `Test` environment is not clear, then one should either postpone the build, or contact the developer to see if they can relinquish their claim to the `Test` environment.
+
+9. While not required, it is convenient to notify BFD developers of the intent to perform a deployment; this can be done by posting a message to the `#bfd-builds` Slack channel.
     - post message: `/dibs on test` to stake claim to the test environment.
     - post message: `/dibs off test` to release claim to the test environment.
 
-8. From the `Stage View` for `branch master`, select the `Build with Parameters` link on left-side. This will display a set of parameters that can be applied to the pipeline build:
+10. From the `Stage View` for `branch master`, select the `Build with Parameters` link on left-side. This will display a set of parameters that can be applied to the pipeline build:
     - `deploy_prod_from_non_master` : if enabled, deploy to prod-like envs for builds of this project's non-master branches.
     - `deploy_prod_skip_confirm` : if enabled, skips prompting for confirmation before deploying to most prod-like envs.
     - `use_latest_images` : if enabled, defer to latest available AMIs; skips `App` and `App Image` Stages.
@@ -41,24 +86,28 @@ Follow this runbook to successfully build and deploy the BFD Services code to ta
 
 Generally, you can deploy without adjusting any of the default settings here.
 
-9. Activate the pipeline processing using the `Build` button, which will include any parameters selected above.
+11. Activate the pipeline processing using the `Build` button, which will include any parameters selected above.
 
-10. When build commences, the `Stage View` is displayed showing the now activated current pipeline processing stage(s). If you need to see more detail of the pipeline build, then click the current build number (under `Build History`). Some useful actions that provide more detailed information and control:
+12. When build commences, the `Stage View` is displayed showing the now activated current pipeline processing stage(s). If you need to see more detail of the pipeline build, then click the current build number (under `Build History`). Some useful actions that provide more detailed information and control:
     - `Console Output` provides a detailed view of the console output log.
     - `Pipeline Steps` provides a dynamic hierarchial view of the pipeline stages.
     - `Pause/resume` allows you to stop (and restart) the pipeline processing.
 
-11. When the build pipeline finishes the deployment to `Test`, the pipeline may pause requesting a `Manual Approval` to proceed on to `prod-sbx, prod`. This gives the operator a chance to abort further processing if needed.
+13. When the build pipeline finishes the deployment to `Test`, the pipeline may pause requesting a `Manual Approval` to proceed on to `prod-sbx, prod`. This gives the operator a chance to abort further processing if needed.
 
-12. Selecting `Proceed` causes the pipeline to continue its processing:
+14. Selecting `Proceed` causes the pipeline to continue its processing:
     - deploys to `PROD-SBX` 
     - deploys to `PROD`
 
-13. At the conclusion of a deployment to each of the environments (`prod`, `prod-sbx`, `test`), the pipeline performs a step that runs a regression suite vs. the `BFD API Services`; the intent is to try to proactively verify that no functional or performance regression results from the deployment. It does this by capturing results from the deployment vs. a set of baseline numbers; this has historically been a top contributor to a deployment failures, mainly failing on performance degradation. If an environment fails, more detailed information can be found in:
+15. At the conclusion of a deployment to each of the environments (`prod`, `prod-sbx`, `test`), the pipeline performs a step that runs a regression suite vs. the `BFD API Services`; the intent is to try to proactively verify that no functional or performance regression results from the deployment. It does this by capturing results from the deployment vs. a set of baseline numbers; this has historically been a top contributor to a deployment failures, mainly failing on performance degradation. If an environment fails, more detailed information can be found in:
     - for deployments based on `master`, we visualize historical regression results in `AWS QuickSight` for `test`, `prod-sbx`, and `prod`.
     - for for **all** deployments, `Jenkins` logs point operator to the raw `AWS CloudWatch` stored regression suite results 
 
-14. When the pipeline has completed the deploy from `master`, there's a couple of minor tasks that will need to be done:
+16. When the pipeline has completed the deploy from `master`, there's a couple of minor tasks that will need to be done:
+    - Promote the GitHub Release from pre-release to latest version (if you set the initial tagged release as pre-release)
+    - Transition the JIRA issues in _this_ release version to `Done` as appropriate, with appropriate release tag added
+    - Promote the release in JIRA from **UNRELEASED** to **RELEASED** here: [JIRA release dashboard](https://jira.cms.gov/projects/BFD?selectedItem=com.atlassian.jira.jira-projects-plugin:release-page&status=released-unreleased)
+        - You may not have access to transition these; may need to ping a JIRA admin for this
     - Notify `#bfd-builds` channel that you are releasing your hold on the `Test` environment as needed (`/dibs off test`).  
     - Notify folks that a deployment to `Prod` has been completed; this is done by posting a message to the `#bfd-users` _Slack_ channel. While there is no prescribed content of the message, a best practice is to link to the released tag you created in github which will list out all the changes present in the release:
 
