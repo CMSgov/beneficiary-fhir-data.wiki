@@ -104,7 +104,7 @@ mvn release:perform -P test-release
 
 Running the maven release plugin produces permanent side effects in the following places:
 
-* CodeArtifact: Pushes buuld artifacts to a repository.
+* CodeArtifact: Pushes build artifacts to a repository.
 * Elastic Container Registry: Pushes docker images to a registry.
 * Github: Adds commits to the current branch for the release and new development, adds tags, and pushes it all to remote repository.
 
