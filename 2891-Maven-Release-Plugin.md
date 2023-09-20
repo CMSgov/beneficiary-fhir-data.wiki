@@ -6,7 +6,7 @@ The [Maven release plugin](https://maven.apache.org/maven-release/maven-release-
 The plugin also takes care of keeping the version numbers in all poms up to date with the next release version.
 See the documentation for detailed instructions on using the plugin.
 This document explains the basic steps necessary to performn a release manually.
-[Batch mode](https://maven.apache.org/maven-release/maven-release-plugin/usage/non-interactive-release.html) is also available to facilitate automtaing builds but this document does not cover that.
+[Batch mode](https://maven.apache.org/maven-release/maven-release-plugin/usage/non-interactive-release.html) is also available to facilitate automating builds but this document does not cover that.
 
 Some maven settings are specific to performing a release and are not desirable during normal development.
 These settings are defined in the root pom as a [maven build profile](https://maven.apache.org/guides/introduction/introduction-to-profiles.html) named `test-release`.
