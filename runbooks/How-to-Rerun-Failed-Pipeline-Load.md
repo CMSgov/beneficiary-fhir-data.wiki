@@ -6,7 +6,7 @@ Note: If there are pending deployments or db migrations, make sure those finish 
 
 1. SSH into the AWS ETL EC2 instance for a given environment ```bfd-<test/prod/prod-sbx>-etl``` with ```ssh -i <local ssh key> <your ssh username>@<EC2 IP Address>```.
 
-2. Confirm the pipeline has failed to load data. You can investigate the failure by looking at the log located at ../../../bluebutton-data-pipeline/bluebutton-data-pipeline.log on the EC2 instance and scrolling to the bottom. You can investigate the files that were loaded by checking in AWS:
+2. Confirm the pipeline has failed to load data. You can investigate the failure by looking at the log located at `../../../bluebutton-data-pipeline/bluebutton-data-pipeline.log` on the EC2 instance and scrolling to the bottom. You can investigate the files that were loaded by checking in AWS:
 
     - In AWS S3, the RIF folder (i.e. ```<yyyy>-<MM>-<dd>T<HH>:<mm>:<ss>Z```) containing the data for reloading will still be in 'Incoming' with the file S3 file structure as:
         ```
