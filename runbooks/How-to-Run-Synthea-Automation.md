@@ -21,7 +21,6 @@
       - This a safety mechanism to ensure that all the files have been copied before attempting to load, to ensure loading does not begin while file transfer is still occurring
     - If you generated any future data, you'll see a number of folders at the top of output/bfd/ with timestamps
       - If you wish to have your synthetic data "update" weekly, move these folders into the appropriate environment's ETL Synthetic/Incoming folder in AWS
-      - Note: the update folders may generate with underscores; these underscores should be replaced with colons when you move them or else they will not be picked up by the pipeline (basically the folder name should be a proper timestamp)
 
 ## Prod Load Additional Steps
 
@@ -35,7 +34,7 @@ For prod/prod-sbx loads, we need to publish the results to our consumers, so som
         - bene_id_end: this is the bene id the generation ended at, which will be printed in the Jenkins log when you run the job
         - output location: the local directory the characteristics file should be written to
 5. Once the script runs, a file should be output called characteristics.csv at the location you specified in parameter 3
-6. Upload this file to the AWS public folder [bfd-public-test-data/characteristics](https://s3.console.aws.amazon.com/s3/buckets/bfd-public-test-data?region=us-east-1&prefix=characteristics/)
+6. Create a folder in the bfd project under apps/bfd-model/bfd-model-rif-samples/dev/synthea_releases with the date of generation, and add this file to that location, then open a PR to merge this change so that the file is publicly available to our partners
 7. Next we need to update the github wiki page: [Synthetic Data Guide](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Synthetic-Data-Guide)
 8. On this page there are two spots we need to update: 
     - The Available Synthetic Beneficiaries table, which you should add a row for the date, bene ranges, and link to the characteristics file in AWS above. Additionally, if there are future updates with this batch, an additional column should specify for how many months the batch will update
@@ -45,8 +44,4 @@ For prod/prod-sbx loads, we need to publish the results to our consumers, so som
 
 ## Troubleshooting (High Level)
 - Many steps of the automation process can fail during data generation or loading, which will fail the Jenkins job. If this occurs, you will need to investigate the failure to determine the next steps. If errors occur during generation, you may need to check the database or end-state.properties file parameters. If errors occur during the pipeline load, you may need to move the *new* load files generated in Synthetic/Incoming out to Synthetic/Failed (just a holding ground) and restart the pipeline, as well as investigate the failure.
-- ETL Pipeline loading of Synthea data to a BFD database is subject to a pre-validation step that checks data ranges based on pre-validation elements in the manifest file. For example, the manifest includes two elements: _bene_id_start_ and _bene_id_end_; those values represent a lo-hi bene_id range that can be checked vs. bene_id(s) currently stored in the target database. If pre-validation detects an overlap (i.e., a _bene_id_ that falls within the lo-hi range that is already stored in the database), then pre-validation fails ***unless the ETL is running in idempotent mode***. When Synthea pre-validation fails, the ETL does the following:
-    - Logs an error message specific to the pre-validation failure and terminates further processing.
-    - moves the mainfest and associated RIF files out of the S3 bucket folder _/Incoming_ to the S3 bucket folder _/Failed_. This is done to preclude the ETL process from attempting to process the same mainfest and files which would occur if they were left in the _/Incoming_ folder.
-- During the pipeline data load, the automation will automatically pass the end-state.properties data used to create the load and pre-validate the target database(s) do not contain those values before loading any data. This is intended to ensure there are no unique column collisions with the data before loading. If this pre-validation fails, no data cleanup will be required in the database since the load will be stopped; however you will need to check the end-state.properties in s3 and determine which fields are problematic, and fix them in the file. Additionally, you may need to move/delete the files from Synthetic/Incoming in the target environments' ETL boxes in AWS (see bullet above).
 - In the unlikely event of issues in the prod environments after successful test, keep in mind you may need investigation and manual re-run of the data to keep consistency between environments, or cleanup/rollback of the Test database.
