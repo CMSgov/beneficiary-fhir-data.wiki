@@ -16,7 +16,6 @@
 * [[BFD Code Style Guide]]
 * [[CARIN Conformance]]
 * [[SonarQube Setup and Upload Results]]
-* [[Change Management]]
 * [[Environments]]
 * [[Runbooks]]
 * [[Working with ansible‐vault and Git]]
