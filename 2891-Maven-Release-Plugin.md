@@ -108,7 +108,7 @@ Running the maven release plugin produces permanent side effects in the followin
 * Elastic Container Registry: Pushes docker images to a registry.
 * Github: Adds commits to the current branch for the release and new development, adds tags, and pushes it all to remote repository.
 
-To perfoorm local development/testing of the maven release plugin settings you need to neutralize all of these side effects.
+To perform local development/testing of the maven release plugin settings you need to neutralize all of these side effects.
 This section explains how that can be done.
 
 Clone the BFD git repository from github into a local branch. (use `--bare` during the clone!)
