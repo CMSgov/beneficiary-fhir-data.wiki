@@ -113,4 +113,6 @@ Generally, you can deploy without adjusting any of the default settings here.
 
 ![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/f3f8bbfb-3c93-4e29-b6b5-d107f4059cb8)
 
-`@here :wave: [BFD has deployed release 2.45.0](https://github.com/CMSgov/beneficiary-fhir-data/releases/tag/2.45.0)`
+```
+@here :wave: [BFD has deployed release 2.45.0](https://github.com/CMSgov/beneficiary-fhir-data/releases/tag/2.45.0)
+```
