@@ -7,7 +7,7 @@ Note that these steps are for running locust locally; this is not usually necess
 
 https://jenkins-east.cloud.cms.gov/bfd/job/bfd-run-server-load/build?delay=0sec
 
-Using the tag parameter, tests can be included or excluded to create a desired suite. Adjusting the parameters here can be used to tune the test to the usecase desired. (Excluding tags will run against all test cases.)
+Using the tag parameter, tests can be included or excluded to create a desired suite. Adjusting the parameters here can be used to tune the test to the usecase desired. (Adding no tag params in the boxes will run against all test cases.)
 
 Note that when using the above jobs, it's a good idea to build the image for them first to capture any changes since the last build. This is not done automatically as part of the Jenkins run job:
 
