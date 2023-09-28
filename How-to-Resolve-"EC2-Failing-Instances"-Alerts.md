@@ -6,6 +6,7 @@
   - [Instructions](#instructions)
     - [Determine which Instances are Failing](#determine-which-instances-are-failing)
     - [Resolve Failing `bfd-*-pipeline` Instances](#resolve-failing-bfd--pipeline-instances)
+      - [Resolve Failing `pipeline` Instances by Redeploying](#resolve-failing-pipeline-instances-by-redeploying)
 
 ## Glossary
 
