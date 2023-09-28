@@ -23,9 +23,10 @@ Follow this runbook to successfully build and deploy the BFD Services code to ta
     - On the same page, click "Generate release notes" on the right. (This button will be intractable once the tag is entered.) After clicking you should see the release title and description automatically filled in.
     - Scroll down and hit Publish Release to finalize the release. Note that this only creates a release in github for release note purposes; nothing has been set to deploy and the deployment process does not (yet) use this tagged version number.
 
-5. If data dictionary adjustments have occurred and the data dictionary needs to be updated:
+5. Update the Data Dictionary and add the artifacts to a new release:
     - Create/Re-create a dist directory at your local `$REPO_ROOT/dist`
     - Execute dependency-free python scripts (see [README on generating data dictionary adjustments](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-server/dev/bfd-data-dictionary/README.md?plain=1)) to generate versioned release (`dist`) artifacts
+    - Executing the `gh release create` step will upload these data dictionary artifacts as resources of your created release (under "Assets" when looking at the release tag)
     - Alternatively, may be able to use the below script:
 
 <details><summary>Partial Scripted and Annotated Manual Process for creating GitHub Releases for DD</summary>
