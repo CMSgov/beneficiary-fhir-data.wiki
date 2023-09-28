@@ -1,5 +1,10 @@
 # How to Resolve "EC2 Failing Instances" Alerts
 
+- [How to Resolve "EC2 Failing Instances" Alerts](#how-to-resolve-ec2-failing-instances-alerts)
+  - [Prerequisites](#prerequisites)
+  - [Instructions](#instructions)
+    - [Determine which Instances are Failing](#determine-which-instances-are-failing)
+
 <!-- ## Glossary
 
 | Term | Definition |
