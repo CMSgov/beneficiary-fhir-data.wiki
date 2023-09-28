@@ -42,6 +42,11 @@ One-or-more of the following cases will apply to the failing instances, so resol
 
 - If _any_ of the failing instances are a variant of `pipeline`, `server`, and/or `migrator`, **and those instances exist in our established environments**:
   - The latest release _must_ be re-deployed using the BFD Deployment Pipeline specifying **AMIs to be built again**
+- `server-load` instances:
+  1. The corresponding `bfd-run-server-load` Jenkins Pipeline run must be aborted via the "Abort or Proceed" choice in Jenkins
+     - This will resolve the error in the short-term, as the offending instance will be destroyed. However, the instance AMI likely will still need to be re-built
+  2. The `server-load` AMI re-built using the `bfd-build-apps` Jenkins Pipeline
+  3. A new run of the `bfd-run-server-load` Jenkins Pipeline should then be started
 - `server` instances that have been detached from their ASG in an established environment:
   - Should be destroyed, and a new instance detached
 - Instances of any variety deployed within an ephemeral environment:
