@@ -33,6 +33,7 @@
    ```
 
    This command will output a list, in JSON, of all of the EC2 instances that have failed their EC2 Status Checks. Additionally, a table of Instance IDs to friendly names will be printed at the end.
+
    _In all likelihood, the failing instances reported by the CLI command above will be some variant of `pipeline`._
 
 ### Resolve the Failing Instances
