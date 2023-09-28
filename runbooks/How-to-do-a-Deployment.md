@@ -16,20 +16,12 @@ Follow this runbook to successfully build and deploy the BFD Services code to ta
     - Compare that `git hash` with the `git hash` found in the git repository for `master`; if the hash values match, you know that the pipeline will be building the latest `master`.
 
 4. Create a new tag in Github for the release:
-    - Go to https://github.com/CMSgov/beneficiary-fhir-data
-    - Click on "Releases" in the right sidebar
-    - Click on "Draft a new release" button near the top of the Releases page
-    - Click on "Choose a tag" and enter the next numeric release number (for example if the last released tag was 2.37, type in 2.38 into the dropdown's box and click "Create new tag". This will make a new tag once you've submitted the draft release.
-    - On the same page, click "Generate release notes" on the right. (This button will be intractable once the tag is entered.) After clicking you should see the release title and description automatically filled in.
-    - Scroll down and hit Publish Release to finalize the release. Note that this only creates a release in github for release note purposes; nothing has been set to deploy and the deployment process does not (yet) use this tagged version number.
 
-5. Update the Data Dictionary and add the artifacts to your new Github release tag:
-    - Create/Re-create a dist directory at your local `$REPO_ROOT/dist`
-    - Execute dependency-free python scripts (see [README on generating data dictionary adjustments](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-server/dev/bfd-data-dictionary/README.md?plain=1)) to generate versioned release (`dist`) artifacts
-    - Executing the `gh release create` step will upload these data dictionary artifacts as resources of your created release (under "Assets" when looking at the release tag)
-    - Alternatively, may be able to use the below script:
+This can be done manually, or with a script:
 
-<details><summary>Partial Scripted and Annotated Manual Process for creating GitHub Releases for DD</summary>
+<details><summary>Scripted Tag Creation + Artifact Upload</summary>
+
+Use the below script:
 
 ```sh
 # Identify the root of the repository as `REPO_ROOT`
@@ -68,16 +60,37 @@ gh release create "$BFD_RELEASE" "${REPO_ROOT}/dist/"* \
 
 </details>
 
+**Manual Tag Creation + Artifact Upload**
 
-6. Back in Jenkins, from either the `Branches` or the `Pull Requests` view (toggled via the selector at top of page), select the code branch to be built. For this exercise, we'll be building the latest changes to `master` so selecting `master` from within the `branches` page, displays a `Stage View` showing the last 10 builds of the selected branch.
+Create the Tag:
+- Go to https://github.com/CMSgov/beneficiary-fhir-data
+- Click on "Releases" in the right sidebar
+- Click on "Draft a new release" button near the top of the Releases page
+- Click on "Choose a tag" and enter the next numeric release number (for example if the last released tag was 2.37, type in 2.38 into the dropdown's box and click "Create new tag". This will make a new tag once you've submitted the draft release.
+- On the same page, click "Generate release notes" on the right. (This button will be intractable once the tag is entered.) After clicking you should see the release title and description automatically filled in.
+- Scroll down and hit Publish Release to finalize the release. Note that this only creates a release in github for release note purposes; nothing has been set to deploy and the deployment process does not (yet) use this tagged version number.
 
-7. Ensure no other jobs are currently building or queued up to build; it's also a good practice to check if another developer is performing work in the `Test` environment. This can be done by checking the `Slack` channel `#bfd-builds`. If the `Test` environment is not clear, then one should either postpone the build, or contact the developer to see if they can relinquish their claim to the `Test` environment.
+Update the Data Dictionary and add the artifacts to your new Github release tag:
+- Create/Re-create a dist directory at your local `$REPO_ROOT/dist`
+- Execute dependency-free python scripts (see [README on generating data dictionary adjustments](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-server/dev/bfd-data-dictionary/README.md?plain=1)) to generate versioned release (dist) artifacts
+- Upload the created artifacts for these data dictionary artifacts as resources of your created release (under "Assets" when looking at the release tag) by running commands:
 
-8. While not required, it is convenient to notify BFD developers of the intent to perform a deployment; this can be done by posting a message to the `#bfd-builds` Slack channel.
+```
+gh release upload {tag-version} ./dist/V1-data-dictionary-{tag-version}.csv
+gh release upload {tag-version} ./dist/V2-data-dictionary-{tag-version}.csv
+gh release upload {tag-version} ./dist/V1-data-dictionary-{tag-version}.json
+gh release upload {tag-version} ./dist/V2-data-dictionary-{tag-version}.json
+```
+
+5. Back in Jenkins, from either the `Branches` or the `Pull Requests` view (toggled via the selector at top of page), select the code branch to be built. For this exercise, we'll be building the latest changes to `master` so selecting `master` from within the `branches` page, displays a `Stage View` showing the last 10 builds of the selected branch.
+
+6. Ensure no other jobs are currently building or queued up to build; it's also a good practice to check if another developer is performing work in the `Test` environment. This can be done by checking the `Slack` channel `#bfd-builds`. If the `Test` environment is not clear, then one should either postpone the build, or contact the developer to see if they can relinquish their claim to the `Test` environment.
+
+7. While not required, it is convenient to notify BFD developers of the intent to perform a deployment; this can be done by posting a message to the `#bfd-builds` Slack channel.
     - post message: `/dibs on test` to stake claim to the test environment.
     - post message: `/dibs off test` to release claim to the test environment.
 
-9. From the `Stage View` for `branch master`, select the `Build with Parameters` link on left-side. This will display a set of parameters that can be applied to the pipeline build:
+8. From the `Stage View` for `branch master`, select the `Build with Parameters` link on left-side. This will display a set of parameters that can be applied to the pipeline build:
     - `deploy_prod_from_non_master` : if enabled, deploy to prod-like envs for builds of this project's non-master branches.
     - `deploy_prod_skip_confirm` : if enabled, skips prompting for confirmation before deploying to most prod-like envs.
     - `use_latest_images` : if enabled, defer to latest available AMIs; skips `App` and `App Image` Stages.
@@ -87,24 +100,24 @@ gh release create "$BFD_RELEASE" "${REPO_ROOT}/dist/"* \
 
 Generally, you can deploy without adjusting any of the default settings here.
 
-10. Activate the pipeline processing using the `Build` button, which will include any parameters selected above.
+9. Activate the pipeline processing using the `Build` button, which will include any parameters selected above.
 
-11. When build commences, the `Stage View` is displayed showing the now activated current pipeline processing stage(s). If you need to see more detail of the pipeline build, then click the current build number (under `Build History`). Some useful actions that provide more detailed information and control:
+10. When build commences, the `Stage View` is displayed showing the now activated current pipeline processing stage(s). If you need to see more detail of the pipeline build, then click the current build number (under `Build History`). Some useful actions that provide more detailed information and control:
     - `Console Output` provides a detailed view of the console output log.
     - `Pipeline Steps` provides a dynamic hierarchial view of the pipeline stages.
     - `Pause/resume` allows you to stop (and restart) the pipeline processing.
 
-12. When the build pipeline finishes the deployment to `Test`, the pipeline may pause requesting a `Manual Approval` to proceed on to `prod-sbx, prod`. This gives the operator a chance to abort further processing if needed.
+11. When the build pipeline finishes the deployment to `Test`, the pipeline may pause requesting a `Manual Approval` to proceed on to `prod-sbx, prod`. This gives the operator a chance to abort further processing if needed.
 
-13. Selecting `Proceed` causes the pipeline to continue its processing:
+12. Selecting `Proceed` causes the pipeline to continue its processing:
     - deploys to `PROD-SBX` 
     - deploys to `PROD`
 
-14. At the conclusion of a deployment to each of the environments (`prod`, `prod-sbx`, `test`), the pipeline performs a step that runs a regression suite vs. the `BFD API Services`; the intent is to try to proactively verify that no functional or performance regression results from the deployment. It does this by capturing results from the deployment vs. a set of baseline numbers; this has historically been a top contributor to a deployment failures, mainly failing on performance degradation. If an environment fails, more detailed information can be found in:
+13. At the conclusion of a deployment to each of the environments (`prod`, `prod-sbx`, `test`), the pipeline performs a step that runs a regression suite vs. the `BFD API Services`; the intent is to try to proactively verify that no functional or performance regression results from the deployment. It does this by capturing results from the deployment vs. a set of baseline numbers; this has historically been a top contributor to a deployment failures, mainly failing on performance degradation. If an environment fails, more detailed information can be found in:
     - for deployments based on `master`, we visualize historical regression results in `AWS QuickSight` for `test`, `prod-sbx`, and `prod`.
     - for for **all** deployments, `Jenkins` logs point operator to the raw `AWS CloudWatch` stored regression suite results 
 
-15. When the pipeline has completed the deploy from `master`, there's a couple of minor tasks that will need to be done:
+14. When the pipeline has completed the deploy from `master`, there's a couple of minor tasks that will need to be done:
     - Promote the GitHub Release from pre-release to latest version (if you set the initial tagged release as pre-release)
     - Transition the JIRA issues in _this_ release version to `Done` as appropriate, with appropriate release tag added
     - Promote the release in JIRA from **UNRELEASED** to **RELEASED** here: [JIRA release dashboard](https://jira.cms.gov/projects/BFD?selectedItem=com.atlassian.jira.jira-projects-plugin:release-page&status=released-unreleased)
