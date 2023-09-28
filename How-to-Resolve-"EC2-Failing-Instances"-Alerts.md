@@ -34,18 +34,18 @@
    ```
 
    This command will output a list, in JSON, of all of the EC2 instances that have failed their EC2 Status Checks. Additionally, a table of Instance IDs to friendly names will be printed at the end.
+   _In all likelihood, the failing instances reported by the CLI command above will be some variant of `pipeline`._
 
-2. In all likelihood, the failing instances reported by the CLI command in Step #1 will be some variant of `pipeline`. If this is the case, **and those `pipeline` instances exist in our established environments**, follow the instructions for re-deploying `pipeline` instances in [Resolve Failing `bfd-*-pipeline` Instances](#resolve-failing-bfd--pipeline-instances)
-3. If the instances are _not_ some variant of `pipeline`, but _are_ some variant of `server` or `migrator` within our established environments, a new deployment should be started specifying that app AMIs should be built
-4. If any instances do not fall in the above cases:
-   1. `server` instances that have been detached from their ASG in an established environment should be destroyed, and a new instance detached
-   2. Instances of any variety deployed within an ephemeral environment will require that the corresponding AMIs be re-built and the ephemeral environment re-deployed
-   3. Other instances that do not use our typical AMIs or use the Platinum AMI will need to be restarted, or the corresponding AMI re-built and the instance re-deployed
+### Resolve the Failing Instances
 
-### Resolve Failing `bfd-*-pipeline` Instances
+One-or-more of the following cases will apply to the failing instances, so resolving this Alarm may require following multiple steps:
 
-#### Resolve Failing `pipeline` Instances by Redeploying
-
-This is the simplest option, and requires no knowledge of Terraform and our various Terraservices.
-
-1. Re-deploy the latest release using the BFD Deployment Pipeline ensuring that AMIs are built again
+- If _any_ of the failing instances are a variant of `pipeline`, `server`, and/or `migrator`, **and those instances exist in our established environments**:
+  - The latest release _must_ be re-deployed using the BFD Deployment Pipeline specifying **AMIs to be built again**
+- `server` instances that have been detached from their ASG in an established environment:
+  - Should be destroyed, and a new instance detached
+- Instances of any variety deployed within an ephemeral environment:
+  - The corresponding AMIs must be re-built and the ephemeral environment re-deployed
+- Other instances that do not use our typical AMIs or use the Platinum AMI:
+  - Should be first restarted to see if that resolves it
+  - _Or_, the corresponding AMI re-built and the instance re-deployed
