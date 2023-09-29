@@ -72,7 +72,23 @@ Create the Tag:
 
 Update the Data Dictionary and add the artifacts to your new Github release tag:
 - Create/Re-create a dist directory at your local `$REPO_ROOT/dist`
-- Execute dependency-free python scripts (see [README on generating data dictionary adjustments](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-server/dev/bfd-data-dictionary/README.md?plain=1)) to generate versioned release (dist) artifacts
+- Execute dependency-free python scripts (from the repo root directory) replacing the {TAG} with the tag name (e.g. 2.49.0):
+```
+python3 "./apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/dd_to_csv.py" \
+    --template "./apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/template/V1-to-csv.json" \
+    --source "./apps/bfd-server/dev/bfd-data-dictionary/data/V1/" \
+    --target "./dist/V1-data-dictionary-{TAG}.csv"
+python3 "./apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/dd_to_csv.py" \
+    --template "./apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/template/V2-to-csv.json" \
+    --source "./apps/bfd-server/dev/bfd-data-dictionary/data/V2/" \
+    --target "./dist/V2-data-dictionary-{TAG}.csv"
+python3 "./apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/dd_to_json.py" \
+    --source "./apps/bfd-server/dev/bfd-data-dictionary/data/V1/" \
+    --target "./dist/V1-data-dictionary-{TAG}.json"
+python3 "./apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/dd_to_json.py" \
+    --source "./apps/bfd-server/dev/bfd-data-dictionary/data/V2/" \
+    --target "./dist/V2-data-dictionary-{TAG}.json"
+```
 - Upload the created artifacts for these data dictionary artifacts as resources of your created release (under "Assets" when looking at the release tag) by running commands:
 
 ```
