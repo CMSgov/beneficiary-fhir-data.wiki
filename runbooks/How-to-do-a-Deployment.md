@@ -89,7 +89,7 @@ python3 "./apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/dd_to_json
     --source "./apps/bfd-server/dev/bfd-data-dictionary/data/V2/" \
     --target "./dist/V2-data-dictionary-{TAG}.json"
 ```
-- Upload the created artifacts for these data dictionary artifacts as resources of your created release (under "Assets" when looking at the release tag) by running commands:
+- Upload the created artifacts for these data dictionary artifacts as resources of your created release by running commands:
 
 ```
 gh release upload {tag-version} ./dist/V1-data-dictionary-{tag-version}.csv
@@ -97,6 +97,8 @@ gh release upload {tag-version} ./dist/V2-data-dictionary-{tag-version}.csv
 gh release upload {tag-version} ./dist/V1-data-dictionary-{tag-version}.json
 gh release upload {tag-version} ./dist/V2-data-dictionary-{tag-version}.json
 ```
+
+You'll know they were uploaded correctly by navigating to your release tag page in Github and verifying the correct items appear under "Assets" near the bottom of the release page.
 
 5. Back in Jenkins, from either the `Branches` or the `Pull Requests` view (toggled via the selector at top of page), select the code branch to be built. For this exercise, we'll be building the latest changes to `master` so selecting `master` from within the `branches` page, displays a `Stage View` showing the last 10 builds of the selected branch.
 
