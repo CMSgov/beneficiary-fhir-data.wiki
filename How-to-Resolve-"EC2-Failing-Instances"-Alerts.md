@@ -42,6 +42,9 @@ One-or-more of the following cases will apply to the failing instances, so resol
 
 - If _any_ of the failing instances are a variant of `pipeline`, `server`, and/or `migrator`, **and those instances exist in our established environments**:
   - The latest release _must_ be re-deployed using the BFD Deployment Pipeline specifying **AMIs to be built again**
+  - _OR_:
+    1. AMIs re-built using the `bfd-build-apps` Jenkins Pipeline on `master`
+    2. The offending instance type's Terraservice re-`apply`'d in **all established environments**; i.e. if the failing instances were a variant of `pipeline`, the `pipeline` Terraservice must be re-`apply`'d _manually_ by `terraform apply`ing it in each established enviroment's corresponding Terraform workspace
 - `server-load` instances:
   1. The corresponding `bfd-run-server-load` Jenkins Pipeline run must be aborted via the "Abort or Proceed" choice in Jenkins
      - This will resolve the error in the short-term, as the offending instance will be destroyed. However, the instance AMI likely will still need to be re-built
