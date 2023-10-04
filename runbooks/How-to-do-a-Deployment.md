@@ -137,9 +137,6 @@ Generally, you can deploy without adjusting any of the default settings here.
 
 14. When the pipeline has completed the deploy from `master`, there's a couple of minor tasks that will need to be done:
     - Promote the GitHub Release from pre-release to latest version (if you set the initial tagged release as pre-release)
-    - Transition the JIRA issues in _this_ release version to `Done` as appropriate, with appropriate release tag added
-    - Promote the release in JIRA from **UNRELEASED** to **RELEASED** here: [JIRA release dashboard](https://jira.cms.gov/projects/BFD?selectedItem=com.atlassian.jira.jira-projects-plugin:release-page&status=released-unreleased)
-        - You may not have access to transition these; may need to ping a JIRA admin for this
     - Notify `#bfd-builds` channel that you are releasing your hold on the `Test` environment as needed (`/dibs off test`).  
     - Notify folks that a deployment to `Prod` has been completed; this is done by posting a message to the `#bfd-users` _Slack_ channel. While there is no prescribed content of the message, a best practice is to link to the released tag you created in github which will list out all the changes present in the release:
 
