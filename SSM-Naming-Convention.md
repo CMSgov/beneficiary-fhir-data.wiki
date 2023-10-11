@@ -2,7 +2,7 @@
 
 Historically BFD applications have been configured using a combination of environment variables and java system properties.  In order for this to work in production the deployment automation had to place the necessary values into a startup script that sets up the environment variables and then runs the application.  Because the configuration settings actually lived in SSM Parameter Store this added a layer of complexity to the deplyment automation.  The automation first copied the settings into SSM parameters, then downloaded them from SSM on the EC2 instance to insert them into a shell script template, and finally ran the script to launch the application.
 
-This document describes the conventions and changes to be used to change to a more streamlined process whereby the applications can retrieve their configuration parameters directly from SSM.  The applications now have the ability to retrieve their configuration settings directly from SSM as well as from java properties and environment variables.  Moving forward all configuration settings well be retrieved directly from SSM by the applications.
+This document describes the conventions and changes to move to a more streamlined process whereby the applications can retrieve their configuration parameters directly from SSM.  The applications now have the ability to retrieve their configuration settings directly from SSM as well as from java properties and environment variables.  Moving forward all configuration settings well be retrieved directly from SSM by the applications.
 
 ## Mapping of SSM Parameter Hierarchies
 
