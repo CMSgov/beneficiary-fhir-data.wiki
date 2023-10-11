@@ -71,7 +71,7 @@ Applications look for an environment variable named `CONFIG_SETTINGS_JSON`.  Thi
  
  ## Grand Restructuring of Parameter Names
  
- Currently the application's configuration settings follow no particular naming convention.  Their capitalization is based on how they were historically defined (dotted camel case for properties, upper snake case for environment variables).  As part of adopting this new convention they will all be renamed.  Initially we can continue to use the current names but over time we can add new ones.
+ Currently the application's configuration settings follow no particular naming convention.  Their capitalization is based on how they were historically defined (dotted camel case for properties, upper snake case for environment variables).  Initially we can continue to use the current names but when we adopt this new convention they will all have to be renamed.
  
  Here are some suggested changes:
  
