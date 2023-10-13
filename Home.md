@@ -19,6 +19,5 @@ If you're a user of the BFD server API (aka connecting to and retrieving informa
 - [[Local-Environment-Setup-for-BFD-Development]] - Help on installing step-by-step each piece of software needed to develop and run BFD server locally
   - [[Testing-Your-Local-Environment-Setup]] - Information on testing your local setup after the above setup
 - [[BFD-Code-Style-Guide]] - The style guide for Java code in this repo
-- [[Change-Management]] - Release strategy for BFD
 - [[Environments]] - Information about BFD environments and what they are for
 - [[Runbooks]] - Contains maintenance documents for executing and troubleshooting various BFD scenarios 
