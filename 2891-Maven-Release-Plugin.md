@@ -5,7 +5,7 @@
 The [Maven release plugin](https://maven.apache.org/maven-release/maven-release-plugin/index.html) coordinates the process of building a tagged release, readying poms for the next development iteration, and publishing the build artifacts.
 The plugin also takes care of keeping the version numbers in all poms up to date with the next release version.
 See the documentation for detailed instructions on using the plugin.
-This document explains the basic steps necessary to performn a release manually.
+This document explains the basic steps necessary to perform a release manually.
 [Batch mode](https://maven.apache.org/maven-release/maven-release-plugin/usage/non-interactive-release.html) is also available to facilitate automating builds but this document does not cover that.
 
 Some maven settings are specific to performing a release and are not desirable during normal development.
@@ -21,7 +21,7 @@ You must set up the following environment variables before performing a release.
 | `CA_DOMAIN` | Name of the CodeArtifact domain containing your repository. |
 | `CA_REPOSITORY` | Name of the CodeArtifact repository. |
 | `CA_REPOSITORY_ENDPOINT` | CodeArtifact repository URL (as provided by AWS Console instructions). |
-| `ECR_REPOSITORY_NAMESPACE` | Elastic Conatiner Registry name space for images. |
+| `ECR_REPOSITORY_NAMESPACE` | Elastic Container Registry name space for images. |
 
 ## AWS Credentials
 
@@ -41,7 +41,6 @@ aws ecr get-login-password --region us-east-1 | docker login --username AWS --pa
 ### Install CodeArtifact credentials for use by maven
 
 The token returned by `get-authorization-token` expires after 12 hours.
-
 
 ```bash
 export CODEARTIFACT_AUTH_TOKEN=`aws codeartifact get-authorization-token --domain $CA_DOMAIN --domain-owner $CA_OWNER  --region us-east-1 --query authorizationToken --output text`sh
@@ -79,7 +78,8 @@ Side effects of this step are:
 * Release commit pushed to origin.
 * Images updated in ECR.
 
-NOTES: 
+NOTES:
+
 * The profile `test-release` sets up property overrides necessary for pushing the images to ECR as well as some other things.
 * We currently rely on SNAPSHOT releases of the two `bfd-data-` modules.  Until we fix that we need the `-DignoreSnapshots=true`.
 
@@ -99,7 +99,6 @@ Side effects of this step are:
 mvn release:perform -P test-release
 ```
 
-
 ## Testing the process
 
 Running the maven release plugin produces permanent side effects in the following places:
@@ -112,7 +111,7 @@ To perform local development/testing of the maven release plugin settings you ne
 This section explains how that can be done.
 
 Clone the BFD git repository from github into a local branch. (use `--bare` during the clone!)
-You will use this as an alternative destrination for release commits and tags.
+You will use this as an alternative destination for release commits and tags.
 
 Check out a feature branch for your development/test.
 You will do all of your changes and testing using this branch.
@@ -120,7 +119,7 @@ Add the bare repository as a new remote in your working git repo:
 
 Edit your `apps/pom.xml` file to change the `connection` and `developerConnection` in the `scm` element to point to your local repo instead of github.  The connection URL will have the format `git:file://localhost/absolute-path-to-local-bare repository-directory`.
 
-Create a new CodeArtifact repository to receive your testing build articacts.  You can do this in the AWS console.
+Create a new CodeArtifact repository to receive your testing build artifacts.  You can do this in the AWS console.
 
 Create a new ECR repository to hold docker images.
 

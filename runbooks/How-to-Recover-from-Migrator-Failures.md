@@ -2,14 +2,20 @@
 
 Follow this runbook if the the deployment of `migrator` fails pre-deployment checks **or** results in a non-zero (0) exit status. The `migrator` only runs during the course of a deployment, and this runbook covers troubleshooting steps for application and non-application failures that we may encounter during a deployment.
 
-**Table of Contents**
+## Table of Contents
 
-- [Failures](#failures)
+- [How to Recover from `migrator` Failures](#how-to-recover-from-migrator-failures)
+  - [Table of Contents](#table-of-contents)
+  - [Failures](#failures)
     - [Undeployable State](#undeployable-state)
+      - [Performance Steps](#performance-steps)
     - [Invalid App Configuration (1)](#invalid-app-configuration-1)
+      - [Performance Steps](#performance-steps-1)
     - [Migration Failed (2)](#migration-failed-2)
+      - [Performance Steps](#performance-steps-2)
     - [Validation Failed (3)](#validation-failed-3)
-- [References](#references)
+      - [Performance Steps](#performance-steps-3)
+  - [References](#references)
 
 ## Failures
 
@@ -19,10 +25,10 @@ Follow this runbook if the the deployment of `migrator` fails pre-deployment che
 
 The CI process failed to even attempt deployment of the migrator, resulting in message like one or more of the following:
 > Queue bfd-${env}-migrator has messages. Is there an old bfd-db-migrator instance running? Migrator deployment cannot proceed.
-
 > Halting Migrator Deployment. Check the SQS Queue bfd-${env}-migrator.
 
 Causes might include:
+
 - resources from a previously failed deployment that wasn't _cleaned up_
 - _untidy_ development practices involving a migrator deployment
 - other out-of-band deployment activity
@@ -33,7 +39,7 @@ Causes might include:
 
 <details><summary>More...</summary>
 
-1. Identify the problematic AWS SQS Queue from the relevant Jenkins log message, e.g. `bfd-${env}-migrator` 
+1. Identify the problematic AWS SQS Queue from the relevant Jenkins log message, e.g. `bfd-${env}-migrator`
 2. Fetch messages if they exist
     - <details><summary>through the console</summary>
 
@@ -78,7 +84,7 @@ Causes might include:
 4. Purge the AWS SQS Queue of **all** messages
 
     - <details><summary>through the console</summary>
-   
+
         1. navigate to the [SQS panel](https://us-east-1.console.aws.amazon.com/sqs/v2/home?region=us-east-1#/queues)
         2. select the appropriate SQS queue `bfd-<env>-migrator`, e.g. `bfd-test-migrator`
         3. next, select the `Purge` action
@@ -87,7 +93,7 @@ Causes might include:
         </details>
 
     - <details><summary>through the cli</summary>
-   
+
         ```sh
         queue_name=bfd-test-migrator # CHANGE AS NECESSARY
         url="$(aws sqs get-queue-url --queue-name "$queue_name" --region us-east-1 --output text)"
@@ -110,7 +116,8 @@ The application failed to resolve full, error-free configuration for the given e
 > Migrator completed with exit status 1
 
 Common causes might include:
-- permissions, connectivity problems in resolution of AWS SSM Parameter Store configuration values 
+
+- permissions, connectivity problems in resolution of AWS SSM Parameter Store configuration values
 - permissions, connectivity problems in accessing the AWS Key Management Service (KMS) Customer Managed Key (CMK)
 - erroneous or missing configuration from the `base` module
 - erroneous [`ansible`][migrator-ansible-role] or [`terraform`][migrator-terraform] templates
@@ -151,6 +158,7 @@ The application failed to apply the required flyway migration script or scripts 
 > Migrator completed with exit status 2
 
 Causes might include:
+
 - development version of a migration was _inappropriately_ applied to an environment's database
 - other out-of-band changes were applied to the RDS cluster resulting in mismatching schema version or schema version hashes
 - tests failed to identify an error only impacting AWS Aurora PostgreSQL, but
@@ -178,7 +186,7 @@ Causes might include:
 
     - <details><summary>through the console</summary>
 
-        1. SSH to the instance 
+        1. SSH to the instance
         2. `view /bluebutton-data-pipeline/bluebutton-data-pipeline.log`
 
         </details>
@@ -227,19 +235,20 @@ The application failed to validate the Hibernate models against the currently ap
 </details>
 
 ## References
+
 - [Original Migrator RFC Document][migrator-rfc]
 - [Migrator Java Artifact Source Code][migrator-java-source]
 - [Monolithic Packer Manifest][migrator-packer-manifest]
 - [Migrator Terraform][migrator-terraform]
-    - [Migrator cloud-init user-data Template][migrator-cloud-init]
-    - [Migrator-Specific Jenkins Deployment Logic][migrator-jenkins]
+  - [Migrator cloud-init user-data Template][migrator-cloud-init]
+  - [Migrator-Specific Jenkins Deployment Logic][migrator-jenkins]
 - [Migrator Ansible Role][migrator-ansible-role]
 - [Migrator Ansible Playbook][migrator-ansible-playbook]
 - [Jenkins Global Pipeline Libraries][jenkins-global-pipeline-libraries]
 - [Migrator Cloud Watch Logs][migrator-cw-logs-all]
-    - [test][migrator-cw-logs-test]
-    - [prod-sbx][migrator-cw-logs-prod-sbx]
-    - [prod][migrator-cw-logs-prod]
+  - [test][migrator-cw-logs-test]
+  - [prod-sbx][migrator-cw-logs-prod-sbx]
+  - [prod][migrator-cw-logs-prod]
 - [Splunk CloudTrail Errors][splunk-cloudtrail-errors] _(CMS VPN Required)_
 
 <!-- links in reference style for those destinations that may change over time -->

@@ -5,30 +5,29 @@ particular BFD Server host.
 
 Note that these steps are for running locust locally; this is not usually necessary, as we have a Jenkins job for running both the server load and regression suites:
 
-https://jenkins-east.cloud.cms.gov/bfd/job/bfd-run-server-load/build?delay=0sec
+<https://jenkins-east.cloud.cms.gov/bfd/job/bfd-run-server-load/build?delay=0sec>
 
 Using the tag parameter, tests can be included or excluded to create a desired suite. Adjusting the parameters here can be used to tune the test to the usecase desired. (Adding no tag params in the boxes will run against all test cases.)
 
 Note that when using the above jobs, it's a good idea to build the image for them first to capture any changes since the last build. This is not done automatically as part of the Jenkins run job:
 
-https://jenkins-east.cloud.cms.gov/bfd/job/bfd-server-load-build/
+<https://jenkins-east.cloud.cms.gov/bfd/job/bfd-server-load-build/>
 
-https://jenkins-east.cloud.cms.gov/bfd/job/bfd-server-regression-build/
+<https://jenkins-east.cloud.cms.gov/bfd/job/bfd-server-regression-build/>
 
 If you still want/need to run locust locally (say for development purposes or watching the runtime) follow the instructions below:
 
-
 - [How to Run the Regression and Load Test Suites](#how-to-run-the-regression-and-load-test-suites)
-    - [Glossary](#glossary)
-    - [FAQ](#faq)
-        - [I specified `--host` with a valid URL like so `example.com`, but my tests aren't running. What am I doing wrong?](#i-specified---host-with-a-valid-url-like-so-examplecom-but-my-tests-arent-running-what-am-i-doing-wrong)
-    - [Prerequisites](#prerequisites)
-    - [Instructions](#instructions)
-        - [How to Run the Regression Suite Locally Against a Local BFD Server](#how-to-run-the-regression-suite-locally-against-a-local-bfd-server)
-        - [How to Run the Regression Suite Locally Against any BFD Server SDLC Environment](#how-to-run-the-regression-suite-locally-against-any-bfd-server-sdlc-environment)
-        - [How to Run the Regression Suite On a Detached Instance Against any BFD Server SDLC Environment](#how-to-run-the-regression-suite-on-a-detached-instance-against-any-bfd-server-sdlc-environment)
-        - [How to Run a Scaling Load Test Using the `bfd-run-server-load` Jenkins Job](#how-to-run-a-scaling-load-test-using-the-bfd-run-server-load-jenkins-job)
-        - [How to Run a Static Load Test Using the `bfd-run-server-load` Jenkins Job](#how-to-run-a-static-load-test-using-the-bfd-run-server-load-jenkins-job)
+  - [Glossary](#glossary)
+  - [FAQ](#faq)
+    - [I specified `--host` with a valid URL like so `example.com`, but my tests aren't running. What am I doing wrong?](#i-specified---host-with-a-valid-url-like-so-examplecom-but-my-tests-arent-running-what-am-i-doing-wrong)
+  - [Prerequisites](#prerequisites)
+  - [Instructions](#instructions)
+    - [How to Run the Regression Suite Locally Against a Local BFD Server](#how-to-run-the-regression-suite-locally-against-a-local-bfd-server)
+    - [How to Run the Regression Suite Locally Against any BFD Server SDLC Environment](#how-to-run-the-regression-suite-locally-against-any-bfd-server-sdlc-environment)
+    - [How to Run the Regression Suite On a Detached Instance Against any BFD Server SDLC Environment](#how-to-run-the-regression-suite-on-a-detached-instance-against-any-bfd-server-sdlc-environment)
+    - [How to Run a Scaling Load Test Using the `bfd-run-server-load` Jenkins Job](#how-to-run-a-scaling-load-test-using-the-bfd-run-server-load-jenkins-job)
+    - [How to Run a Static Load Test Using the `bfd-run-server-load` Jenkins Job](#how-to-run-a-static-load-test-using-the-bfd-run-server-load-jenkins-job)
 
 ## Glossary
 
@@ -54,7 +53,7 @@ any trailing characters after `PORT` as well.
 - An installation of [`jq`](https://stedolan.github.io/jq/)
 - A tool for creating virtual environments (`virtualenv`s) such as
   [`virtualenv`](https://virtualenv.pypa.io/en/latest/) or [`pew`](https://github.com/berdario/pew)
-    - This runbook will assume you are using `pew` as it is fairly simple to work with and has a
+  - This runbook will assume you are using `pew` as it is fairly simple to work with and has a
       relatively intuitive UX
 - Access to AWS
 - Access to the CMS VPN
@@ -441,14 +440,14 @@ any trailing characters after `PORT` as well.
     realtime log output from the job
 11. Monitor the log output until the following prompt appears in the output:
 
-    ```
+    ```sh
     Once the run is finished, click either Abort or Proceed to cleanup the test
     Proceed or Abort
     ```
 
 12. Scroll up in the log output and find the line starting with:
 
-    ```
+    ```sh
     aws_instance.this[0]: Creation complete after...
     ```
 
@@ -512,14 +511,14 @@ any trailing characters after `PORT` as well.
    realtime log output from the job
 1. Monitor the log output until the following prompt appears in the output:
 
-    ```
+    ```sh
     Once the run is finished, click either Abort or Proceed to cleanup the test
     Proceed or Abort
     ```
 
 1. Scroll up in the log output and find the line starting with:
 
-    ```
+    ```sh
     aws_instance.this[0]: Creation complete after...
     ```
 

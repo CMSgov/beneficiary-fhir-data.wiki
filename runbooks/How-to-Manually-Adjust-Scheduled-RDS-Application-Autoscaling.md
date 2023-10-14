@@ -5,10 +5,12 @@ Scenarios where an operator elects to make manual adjustments _may_ yield more p
 Otherwise, it's deemed harmless to ignore these steps.
 
 Follow this runbook if you need to:
+
 - temporarily suspend scheduled RDS application autoscaling events in `test`
 - scale-out `test` RDS cluster outside of normal scaled-out hours (M-F 0700-1900 ET)
 
 Scenarios where these operations may be helpful include operations work in `test` such as:
+
 - out-of-band database maintenance, e.g. upgrades, long-running operations such as database migrations, one-off script execution, etc
 - deployments before or after normal scaled-out hours, especially when supporting incident resolution
 
@@ -34,8 +36,8 @@ aws application-autoscaling describe-scalable-targets --service-namespace rds \
     --resource-id cluster:bfd-test-aurora-cluster \
     --query 'ScalableTargets[0].SuspendedState.ScheduledScalingSuspended'
 ```
-**This should return `true` when disabling scheduled application autoscaling**
 
+**This should return `true` when disabling scheduled application autoscaling**
 
 ## Unsuspend/Enable Scheduled Scaling Events
 
@@ -50,4 +52,5 @@ aws application-autoscaling describe-scalable-targets --service-namespace rds \
     --resource-id cluster:bfd-test-aurora-cluster \
     --query 'ScalableTargets[0].SuspendedState.ScheduledScalingSuspended'
 ```
+
 **This should return `false` when enabling scheduled application autoscaling**

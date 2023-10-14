@@ -21,4 +21,3 @@ acceptable risk as 'Ignored' in the [SNYK dashboard](https://app.snyk.io/org/blu
       The JIRA ticket should include a link to the finding in the SNYK dashboard and any additional information that is
       available as an aid to the resolution. For Maven dependency findings, reference the 'Additional Information'
       section of the [Resolving SNK-bot PR](how-to-mark-snyk-findings-ignored.md) for populating the JIRA ticket.
-

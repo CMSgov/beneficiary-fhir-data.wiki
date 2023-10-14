@@ -2,18 +2,18 @@
 
 1. Synch RDA API changes
    1. Clone/pull latest changes from RDA API repo
-       - https://github.cms.gov/medicare-payment-modernization/rda-api
+       - <https://github.cms.gov/medicare-payment-modernization/rda-api>
    2. Alternatively, you can download a specific release from the RDA API release page
-      - https://github.cms.gov/medicare-payment-modernization/rda-api/releases/
+      - <https://github.cms.gov/medicare-payment-modernization/rda-api/releases/>
    3. Copy changes from RDA API proto files to BFD proto files
-        - RDA API proto: https://github.cms.gov/medicare-payment-modernization/rda-api/tree/main/proto/src/main/proto/rda/v1
-        - BFD PAC proto: https://github.com/CMSgov/beneficiary-fhir-data/tree/master/apps/bfd-pipeline/bfd-pipeline-rda-grpc/src/main/proto/rda/v1
+        - RDA API proto: <https://github.cms.gov/medicare-payment-modernization/rda-api/tree/main/proto/src/main/proto/rda/v1>
+        - BFD PAC proto: <https://github.com/CMSgov/beneficiary-fhir-data/tree/master/apps/bfd-pipeline/bfd-pipeline-rda-grpc/src/main/proto/rda/v1>
    4. Update VERSION.txt in BFD repo
-        - https://github.com/CMSgov/beneficiary-fhir-data/tree/master/apps/bfd-pipeline/bfd-pipeline-rda-grpc/src/main/proto/rda/VERSION.txt
+        - <https://github.com/CMSgov/beneficiary-fhir-data/tree/master/apps/bfd-pipeline/bfd-pipeline-rda-grpc/src/main/proto/rda/VERSION.txt>
 2. Update RDA schema/entity mappings
    1. Diff changes between RDA and BFD proto files
    2. Make changes to appropriate YAML mapping files
-        - https://github.com/CMSgov/beneficiary-fhir-data/tree/master/apps/bfd-model/bfd-model-rda/mappings
+        - <https://github.com/CMSgov/beneficiary-fhir-data/tree/master/apps/bfd-model/bfd-model-rda/mappings>
         - **ALL** properties/classes should be captured, even if ultimately not served to end users.
         - New properties get added to existing YAML mapping files
         - New proto files get added as new YAML mapping files
@@ -26,10 +26,10 @@
         - RDA generally does not send optional fields that would otherwise have empty string values. We store those as null in database
         - RDA generally wraps enum fields in oneof (basically a union) along with a field to contain text value if it did not match an enum value. All oneof fields can actually have no value (i.e. all components are basically optional and protobuf does not require at least one to have a value)
         - Look for similar fields in existing mappings to see how to handle enums and other non-string types
-   4. Create migration file for synchronizing schema with mapping changes
-        - Migrations: https://github.com/CMSgov/beneficiary-fhir-data/tree/master/apps/bfd-model/bfd-model-rif/src/main/resources/db/migration
+   3. Create migration file for synchronizing schema with mapping changes
+        - Migrations: <https://github.com/CMSgov/beneficiary-fhir-data/tree/master/apps/bfd-model/bfd-model-rif/src/main/resources/db/migration>
         - Building the [bfd-model-rda](https://github.com/CMSgov/beneficiary-fhir-data/tree/master/apps/bfd-model/bfd-model-rda) module generates a file, `target/generated-sources/entities-schema.sql` containing SQL (both create table and alter column) that can be used to produce a migration file.
-   5. Run [bfd-db-migrator](https://github.com/CMSgov/beneficiary-fhir-data/tree/master/apps/bfd-db-migrator) tests to ensure validity of migration
+   4. Run [bfd-db-migrator](https://github.com/CMSgov/beneficiary-fhir-data/tree/master/apps/bfd-db-migrator) tests to ensure validity of migration
 3. Update [bfd-pipeline-rda-grpc](https://github.com/CMSgov/beneficiary-fhir-data/tree/master/apps/bfd-pipeline/bfd-pipeline-rda-grpc) module source code
    1. Update [RdaService.java](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-pipeline/bfd-pipeline-rda-grpc/src/main/java/gov/cms/bfd/pipeline/rda/grpc/server/RdaService.java) with with new RDA_PROTO_VERSION
    2. Update the Random*ClaimGenerators for local testing with new columns/entities

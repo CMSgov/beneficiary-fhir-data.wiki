@@ -282,8 +282,8 @@ data.
    12. Add another copy/duplicate of "total*avg_response_time" to the graph's "Value" (by dragging "total_avg_response_time" to "Value" in "Field wells" again) \_beneath* the previous "total_avg_response_time (Min)" value, as shown in the figure below:
    13. ![Multiple "total_avg_response_time" Values for Bar Chart](runbooks/resources/multiple-values-vertical-bar-chart.png)
    14. This time, change the aggregate function from "Count" to "Median"
-   15. Repeat the above steps two more times: add two more "total_avg_reponse_time" values, set the first's aggregate to "Average", and set the second's to "Max". When finished, "Values" should have 4 "total_avg_response_time" values each with a different aggregate function. See figure below:
-   16. ![All "total_avg_respone_time" Values for Bar Chart](runbooks/resources/all-values-with-aggregates-in-values-field-wells.png)
+   15. Repeat the above steps two more times: add two more "total_avg_response_time" values, set the first's aggregate to "Average", and set the second's to "Max". When finished, "Values" should have 4 "total_avg_response_time" values each with a different aggregate function. See figure below:
+   16. ![All "total_avg_response_time" Values for Bar Chart](runbooks/resources/all-values-with-aggregates-in-values-field-wells.png)
    17. Go to "Format visual" for the bar chart
    18. Un-collapse "X-axis" in "Format visual" by clicking on it
    19. Un-select every checkbox in the section: "Show title", "Show sort", "Show data zoom", "Show axis line", and "Show labels". The bar chart should now only display the y-axis
@@ -363,11 +363,11 @@ data.
 33. Click "Select"
 34. Click "Replace". All graphs in the Analysis should update appropriately with the new Dataset's field values
 35. Change the sheet's title to "server-regression Statistics from PROD-SBX Environment 'master' Deployment Runs"
-36. [Repeat the steps outlined above to publish](#publish-dashboard) and [share the Analsyis](#share-dashboard) as a Dashboard named "bfd-prod-sbx-server-regression"
+36. [Repeat the steps outlined above to publish](#publish-dashboard) and [share the Analysis](#share-dashboard) as a Dashboard named "bfd-prod-sbx-server-regression"
 37. [Repeat the previous steps](#save-copy-analysis) to duplicate the "bfd-prod-sbx-server-regression" Analysis. Name the duplicated analysis "bfd-prod-server-regression"
 38. [Repeat the previous steps](#change-dataset) to replace the "bfd-prod-sbx-server-regression" Dataset with "bfd-prod-server-regression"
 39. Change the sheet's title to "server-regression Statistics from PROD Environment 'master' Deployment Runs" [following instructions outlined above](#set-sheet-title)
-40. [Repeat the steps outlined above to publish](#publish-dashboard) and [share the Analsyis](#share-dashboard) as a Dashboard named "bfd-prod-server-regression"
+40. [Repeat the steps outlined above to publish](#publish-dashboard) and [share the Analysis](#share-dashboard) as a Dashboard named "bfd-prod-server-regression"
 
 Once the steps above are complete, there should be three new Dashboards available to view in QuickSight
 displaying performance metrics for each of the three environments (`TEST`, `PROD-SBX`, and `PROD`). These

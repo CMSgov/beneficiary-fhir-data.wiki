@@ -3,13 +3,15 @@
 Follow this runbook to load historical production access log data into BFD insights.
 
 There are three Glue tables that are referenced in this runbook:
+
 - `export` table - a table that is built on top of the raw export data from Cloudwatch
 - `staging` table - a non-partitioned table that has the desired column structure and can be loaded from the `export` table efficiently
 - `target` table - the partitioned table that is the final destination for the data (should already exist via terraform)
 
 This runbook should be executed after the Kinesis Firehose has started to populate data into the `target` table.
 
-## Export the data from Cloudwatch.
+## Export the data from Cloudwatch
+
 1. Review the exports that are available already in the export location: s3://bfd-insights-bfd-app-logs/export/prod/
    to see if the needed data has been exported previously. New exports should be contiguous and non-overlapping with
    existing exports. Start and end timestamps should be selected to run from the first day of a month at 00:00:00 UTC
@@ -22,15 +24,16 @@ This runbook should be executed after the Kinesis Firehose has started to popula
 3. Select `Log Groups`
 4. Select `/bfd/prod/bfd-server/access.json`
 5. Select `Actions -> Export Data to Amazon S3`
-6. Choose the time period 
+6. Choose the time period
 7. Select Account: *This Account*
 8. S3 Bucket Name: `bfd-insights-bfd-app-logs`
-9. S3 Bucket Prefix: `export/prod/YYYY_(MM-MM)` (For example, export/prod/2022_(01-06) for the data that spans from 
+9. S3 Bucket Prefix: `export/prod/YYYY_(MM-MM)` (For example, export/prod/2022_(01-06) for the data that spans from
    2022-01-01 00:00:00 through 2022-07-01 00:00:00)
 10. Run the job. Production exports can take up to an hour per month depending on the activity level that month.
 11. When the job completes, remove the `aws-logs-write-test` subfolder that AWS creates for internal testing.
 
-## Create/Update the Glue `export` table.
+## Create/Update the Glue `export` table
+
 1. From the AWS Glue console, select Crawlers
 2. Select the `bfd_cw_export` crawler (this crawler is in terraform and should already exist)
 3. Select `Run`
@@ -44,7 +47,8 @@ group by 1
 order by 1
 ```
 
-## Determine the column list for the `staging` table.
+## Determine the column list for the `staging` table
+
 1. The column list for the `staging` table should be identical in names, data types, and ordering to the `target`
    table after removing the `year` and `month` partition columns. The column definition for the `target` table can be
    retrieved by navigating to the table in the AWS Glue console, selecting `Actions` and then `View properties` which
@@ -53,6 +57,7 @@ order by 1
    array -- do not include `PartitionKeys`.
 
    Sample output:
+
    ```text
    cw_timestamp
    cw_id
@@ -66,8 +71,10 @@ order by 1
    mdc_database_query_bene_by_coverage_batch
    ... <over 200 additional mdc columns>
    ```
+
 2. The column list for the `staging` table is constructed from the output from step 2 adding the column type (all
    columns are of string type).
+
 ```text
    cw_timestamp string,
    cw_id string,
@@ -82,7 +89,8 @@ order by 1
    ... <all other mdc columns in order>
 ```
 
-## Create a non-partitioned Parquet Glue table to serve as the `staging` table.
+## Create a non-partitioned Parquet Glue table to serve as the `staging` table
+
 ```sql
 CREATE EXTERNAL TABLE prod_staging (
    cw_timestamp string, -- Cloudwatch timestamp
@@ -100,13 +108,15 @@ CREATE EXTERNAL TABLE prod_staging (
 LOCATION 's3://bfd-insights-bfd-<account-id>/databases/bfd_cw_export/prod_staging/'
 ```
 
-## Load the `staging` table from the `export` table.
+## Load the `staging` table from the `export` table
+
 The `staging` table must be loaded in batches of no more than ~300 million records to avoid hitting the 30 minute
 Athena timeout. This is accomplished by running the following statement with different where clauses in the with
 clause that load a portion of the data each time. Note that in order to avoid duplication with the running
 firehose, the most recent export should have a small overlap with the firehose data and include a where clause
 that performs de-duplication against the `target` table. The where clauses for the initial load are included below,
 commented out, with the elapsed time to load as a comment.
+
 ```sql
 insert into prod_staging
 with dataset as (
@@ -151,12 +161,14 @@ from prod
    from dataset
 ```
 
-## Load the `target` table from the `staging` table.
+## Load the `target` table from the `staging` table
+
 1. The `target` table definition resides in terraform and should match the `staging` table columns and ordering with the one
    difference being that the `staging` table does not include the `year` and `month` partition columns. Verify that
-   the table structure is the same if not done already. 
+   the table structure is the same if not done already.
 2. Similar to the loading of the `staging` table, this must be done in batches to avoid the Athena 30 minute timeout.
    The batches here can be larger than for the `staging` table but ~500 million is the limit.
+
    ```sql
    insert into "bfd_insights_bfd_prod_api_requests" 
    select
@@ -184,17 +196,20 @@ from prod
       and month(from_iso8601_timestamp("timestamp")) = 8
    ```
 
-## Verify the load.
+## Verify the load
+
 1. Select a sample of the data and inspect the most important columns: timestamp, mdc_bene_id, mdc_http* to ensure
    that the columns are populated sensibly. Note that many of the other columns are only sparsely populated.
+
    ```sql
    select *
    from bfd_insights_bfd_prod_api_requests
    limit 100;
    ```
-   
+
 2. Compare the count of records by month between the `export` table and the `target` table. The counts for each month
    should match (accounting for any data in the `target` table that was loaded independently by firehose).
+
    ```sql
    -- Retrieve count of records by month for the target table
    select date_format(from_iso8601_timestamp(timestamp), '%Y-%m'), count(*)
@@ -208,7 +223,7 @@ from prod
    group by 1
    order by 1
    ```
-   
+
 Reference:
 
 The following query was used to extract the canonical ordered list of JSON MDC keys from the Cloudwatch exports to

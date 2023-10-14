@@ -1,3 +1,5 @@
+# IAM Database Authentication
+
 ## Requirements
 
 - ability to create an initial MFA-enabled AWS Session
@@ -8,9 +10,9 @@
 
 ## Notes/Considerations
 
-* The following snippets are written in bash
-* Some of the following snippets assume that you are generally using ZSH
-* aws-vault configuration for MFA serial assumes an older convention for MFA devices
+- The following snippets are written in bash
+- Some of the following snippets assume that you are generally using ZSH
+- aws-vault configuration for MFA serial assumes an older convention for MFA devices
 
 ## Sample Generated aws-vault Configuration
 

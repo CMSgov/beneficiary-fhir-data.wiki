@@ -1,6 +1,7 @@
-Welcome to the Beneficiary FHIR Data (BFD) wiki!
+# Welcome to the Beneficiary FHIR Data (BFD) wiki
 
 ## About
+
 The BFD Server is an internal backend system used at CMS to serve Medicare beneficiaries' demographic, enrollment, and claims data in FHIR format. This wiki seeks to provide resources that help those that wish to connect to BFD in support of their applications. It also has resources to help maintainers and contributors with resources for setting up their environments and maintaining the ecosystem.
 
 You can check the right sidebar to browse the pages available, or look below for further guidance!
@@ -20,4 +21,4 @@ If you're a user of the BFD server API (aka connecting to and retrieving informa
   - [[Testing-Your-Local-Environment-Setup]] - Information on testing your local setup after the above setup
 - [[BFD-Code-Style-Guide]] - The style guide for Java code in this repo
 - [[Environments]] - Information about BFD environments and what they are for
-- [[Runbooks]] - Contains maintenance documents for executing and troubleshooting various BFD scenarios 
+- [[Runbooks]] - Contains maintenance documents for executing and troubleshooting various BFD scenarios

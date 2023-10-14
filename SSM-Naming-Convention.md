@@ -1,12 +1,12 @@
-## Background
+# Background
 
-Historically BFD applications have been configured using a combination of environment variables and java system properties.  In order for this to work in production the deployment automation had to place the necessary values into a startup script that sets up the environment variables and then runs the application.  Because the configuration settings actually lived in SSM Parameter Store this added a layer of complexity to the deplyment automation.  The automation first copied the settings into SSM parameters, then downloaded them from SSM on the EC2 instance to insert them into a shell script template, and finally ran the script to launch the application.
+Historically BFD applications have been configured using a combination of environment variables and java system properties.  In order for this to work in production the deployment automation had to place the necessary values into a startup script that sets up the environment variables and then runs the application.  Because the configuration settings actually lived in SSM Parameter Store this added a layer of complexity to the deployment automation.  The automation first copied the settings into SSM parameters, then downloaded them from SSM on the EC2 instance to insert them into a shell script template, and finally ran the script to launch the application.
 
 The applications already have the ability to retrieve their configuration settings directly from SSM.  This document describes the conventions and changes needed to use this feature in the future.
 
 ## Naming Convention for SSM Hierarchies
 
-[SSM Parameters](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html) are essentially key/value pairs stored in the AWS SSM service.  Parameters can be defined in a directory like structure by using `/` to separate folders.  As with files and directories this allows parameters to be origanized into hierarchies.  For purposes of this document a hierarchy is simply one or more parameters contained under the same folder.  The choice of folders to use is arbitrary but following a convention allows the parameters to be organized more easily.  SSM allows programs to retrieve all parameters in a single folder or to retrieve all parameters in an entire hierarchy.
+[SSM Parameters](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html) are essentially key/value pairs stored in the AWS SSM service.  Parameters can be defined in a directory like structure by using `/` to separate folders.  As with files and directories this allows parameters to be organized into hierarchies.  For purposes of this document a hierarchy is simply one or more parameters contained under the same folder.  The choice of folders to use is arbitrary but following a convention allows the parameters to be organized more easily.  SSM allows programs to retrieve all parameters in a single folder or to retrieve all parameters in an entire hierarchy.
 
 The naming convention used for SSM parameters is based on the RFC `0015-centralized-configuration-management` and updated based on current practice.  Refer to that RFC for background.
 
@@ -28,7 +28,7 @@ Each hierarchy consists of one or more parameters under a base path.  Parameters
 
 For example if a hierarchy rooted at `/x/y/z/` has the following structure:
 
-```
+```sh
 /x/y/z/
   bfdServer/
     db_url = "..."
@@ -50,8 +50,7 @@ The application can be configured to pull parameters from a list containing mult
 * `/x/y/fruit/pair`
 * `/z/fruit/apple`
 
-The application, when configured with the hierarches `/x/y` and `/z`, would use `fruit.apple` from `/z` and `fruit.pair` from `/x/y`.  The value for `fruit.apple` under `/x/y` would be ignored.
-
+The application, when configured with the hierarchies `/x/y` and `/z`, would use `fruit.apple` from `/z` and `fruit.pair` from `/x/y`.  The value for `fruit.apple` under `/x/y` would be ignored.
 
 ## Specifying Hierarchies for an Application
 
@@ -70,21 +69,21 @@ Applications look for an environment variable named `CONFIG_SETTINGS_JSON`.  Thi
   ]
  }
  ```
- 
- ## Grand Restructuring of Parameter Names
- 
+
+## Grand Restructuring of Parameter Names
+
  Currently the application's configuration settings follow no particular naming convention.  Their capitalization is based on how they were historically defined (dotted camel case for properties, upper snake case for environment variables).  Initially we can continue to use the current names but when we adopt this new convention they will all have to be renamed.
- 
+
  Here are some suggested changes:
- 
- * `bfdServer.db.url` -> `db/url`, the prefix is no longer necessary since the hierarchy will already determine the group.
- * `bfdServer.pac.enabled` -> `pac/enabled`, the prefix is removed and the `pac` becomes a folder.
- * `BFD_KEYSTORE` -> `ssl/keystore`, the two files can be placed into a common folder named `ssl`.
- * `DATABASE_URL` -> `db/url`, all of the database settings could in a `db` folder.
+
+* `bfdServer.db.url` -> `db/url`, the prefix is no longer necessary since the hierarchy will already determine the group.
+* `bfdServer.pac.enabled` -> `pac/enabled`, the prefix is removed and the `pac` becomes a folder.
+* `BFD_KEYSTORE` -> `ssl/keystore`, the two files can be placed into a common folder named `ssl`.
+* `DATABASE_URL` -> `db/url`, all of the database settings could in a `db` folder.
 
 ## Unchanged Environment Variables
 
-A few of the current environment variables are used by the layered coniguration so they must remain in place.  These are:
+A few of the current environment variables are used by the layered configuration so they must remain in place.  These are:
 
 * `AWS_REGION`
 * `AWS_ENDPOINT`

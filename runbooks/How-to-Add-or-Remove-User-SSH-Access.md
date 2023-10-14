@@ -167,12 +167,12 @@
     1. `ssh_access` defines whether the user has the ability to SSH into instances launched in the
        current environment. If this is `false`, the user will not have the ability to SSH into any
        instance, whereas if this is `true` the user _will_ be able to SSH. Note that this is
-       overriden by `ssh_default_access` (in the `mgmt` "environment") if `ssh_default_access` is
+       overridden by `ssh_default_access` (in the `mgmt` "environment") if `ssh_default_access` is
        `true`. Omission is treated as `false`
     2. `ssh_sudoer` defines whether the user has the ability to run `sudo` and act as `root` on
        instances launched in the current environment. If this is `false`, the user will not have the
        ability to run `sudo` and act as `root`, whereas if this is `true` the user _will_ be able to
-       do so. Note that this is overriden by `ssh_default_sudoer` (in the `mgmt` "environment") if
+       do so. Note that this is overridden by `ssh_default_sudoer` (in the `mgmt` "environment") if
        `ssh_default_sudoer` is `true`. Omission is treated as `false`
 
     ```yaml
@@ -371,12 +371,12 @@
     1. `ssh_access` defines whether the user has the ability to SSH into instances launched in the
        current environment. If this is `false`, the user will not have the ability to SSH into any
        instance, whereas if this is `true` the user _will_ be able to SSH. Note that this is
-       overriden by `ssh_default_access` (in the `mgmt` "environment") if `ssh_default_access` is
+       overridden by `ssh_default_access` (in the `mgmt` "environment") if `ssh_default_access` is
        `true`. Omission is treated as `false`
     2. `ssh_sudoer` defines whether the user has the ability to run `sudo` and act as `root` on
        instances launched in the current environment. If this is `false`, the user will not have the
        ability to run `sudo` and act as `root`, whereas if this is `true` the user _will_ be able to
-       do so. Note that this is overriden by `ssh_default_sudoer` (in the `mgmt` "environment") if
+       do so. Note that this is overridden by `ssh_default_sudoer` (in the `mgmt` "environment") if
        `ssh_default_sudoer` is `true`. Omission is treated as `false`
 
     ```yaml

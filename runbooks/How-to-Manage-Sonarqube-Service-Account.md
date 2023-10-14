@@ -25,7 +25,7 @@
 - This repository, `beneficiary-fhir-data`, pulled down locally
 - An active connection to the cms.gov VPN
 
-## Instructions 
+## Instructions
 
 ### How to Login and Rotate the SonarQube Access Account Credentials
 
@@ -78,7 +78,7 @@
 
    1. `service_account_access_id` represents the sonarqube service account username to login in with
    2. `service_account_access_password` represents the sonarqube access password to log in via UI or API
-3. `service_account_access_key` represents the sonarqube access key that is rotates every 90 days to manage the servie account and resolve any downstream BFD SonarQube users' credential issues.
+3. `service_account_access_key` represents the sonarqube access key that is rotates every 90 days to manage the service account and resolve any downstream BFD SonarQube users' credential issues.
 
    ```yml
    /bfd/mgmt/common/sensitive/service_accounts/sonar/service_account_access_id: "some.id"
@@ -100,7 +100,7 @@
    scripts/edit-eyaml.sh mgmt
    ```
 
-9. Following the format outlined in step #8, update the `service_account_access_key` value 
+9. Following the format outlined in step #8, update the `service_account_access_key` value
 10. Close the file. This should immediately update the encrypted `mgmt.eyaml` with your new changes
 11. Return to the `mgmt` module:
 
@@ -129,4 +129,5 @@
        ```bash
        terraform apply
        ```
+
 15. In the SonarQube [security dashboard](https://sonarqube.cloud.cms.gov/account/security), go and revoke the expired/expiring access key

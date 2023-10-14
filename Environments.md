@@ -19,7 +19,6 @@ As of mid 2022, the `test` environment was expanded to include additional resour
 Along with more production-like resources, BFD has also [loaded an additional 10,000 synthetic beneficiaries and associated claims data](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Synthetic-Data-Guide#release-history) to facilitate performance and load testing.
 As a result, `test` can also be used as a performance testing environment.
 
-
 ### prod-sbx
 
 | PHI/PII | Reliability | Access   |

@@ -10,13 +10,13 @@ The steps below will allow you to:
 
 1. Add to `~/.gitattributes`
 
-   ```
+   ```bash
    *.eyaml diff=ansible-vault
    ```
 
 2. Add to `~/.gitconfig`
 
-   ```
+   ```bash
    attributesfile = ~/.gitattributes
    [diff "ansible-vault"]
    textconv = "/Users/<USERNAME>/.bin/vault-decrypt"

@@ -19,7 +19,7 @@ Homebrew allows very easy installation of things with simple commands like `brew
 ### Java
 
 BFD is currently using Java 17. There are many ways to get the SDK for java installed on your machine. BFD currently recommends the amazon corretto SDK, to align with our deployed SDK versions.
-https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/macos-install.html
+<https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/macos-install.html>
 
 Another option is to use openJdk with brew:
 
@@ -30,7 +30,6 @@ Either SDK should be functionally equivalent, but corretto may have minor bugfix
 After installing Java, set your JAVA_HOME environment variable in the terminal:
 
 `export JAVA_HOME="$(/usr/libexec/java_home)"`
-
 
 ### Maven
 
@@ -58,7 +57,6 @@ You'll need to configure your maven toolchain to point to your recently installe
 >         </configuration>
 >        </toolchain>
 >     </toolchains>
-    
 
 ### Python
 
@@ -77,11 +75,12 @@ You’ll need to grab git locally as well to start downloading/working on any co
 After installing this, you’ll need to locate your github account (or create one if you don’t have one.) It would be a good idea at this point to adjust your github account to have your real name in your profile if it’s not set up.
 
 You’ll need to set up a few things to connect your environment to the CMS repository in github:
- * SSH - This key is used to encrypt the data between your computer and github. [Adding a new SSH key to your GitHub account](https://docs.github.com/en/enterprise-server@3.0/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) 
- * GPG - This is a key that tells github you are who you say you are when you make a commit. See GPG below for installing GPG and generating 
+
+* SSH - This key is used to encrypt the data between your computer and github. [Adding a new SSH key to your GitHub account](https://docs.github.com/en/enterprise-server@3.0/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
+* GPG - This is a key that tells github you are who you say you are when you make a commit. See GPG below for installing GPG and generating
 a key. [Adding a new GPG key to your GitHub account](https://docs.github.com/en/authentication/managing-commit-signature-verification/adding-a-new-gpg-key-to-your-github-account)
- * PAT (Personal Access Token) - This must be used in place of a password when authenticating your push actions in the CMS repo. [Creating a personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
- * Set up your 2-factor authentication on github as it is required by the CMS organization for access. You can/should use Google Authenticator (phone app) for this and any other 2FA you can use it for at Ad Hoc. [Configuring two-factor authentication](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication)
+* PAT (Personal Access Token) - This must be used in place of a password when authenticating your push actions in the CMS repo. [Creating a personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
+* Set up your 2-factor authentication on github as it is required by the CMS organization for access. You can/should use Google Authenticator (phone app) for this and any other 2FA you can use it for at Ad Hoc. [Configuring two-factor authentication](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication)
 
 ### GPG
 
@@ -98,22 +97,24 @@ Hit return/enter to accept default values. Make sure that the email address you 
 Amazon Web Services (AWS) are heavily used in the project. The command line tool (CLI) lets you communicate with AWS with easy terminal commands and is occasionally useful for transferring files to and from your local machine during development.
 
 Follow the instructions here to install the CLI:
-https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html
+<https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html>
 
 You should just need to download/run the PKG, but you can also install via the command line if you’d like.
 
 Initially, you won’t have an AWS account to connect to and use AWS. Get an account by following the instructions here under “VPN and AWS”:
-https://confluence.cms.gov/pages/viewpage.action?pageId=302580951
+<https://confluence.cms.gov/pages/viewpage.action?pageId=302580951>
 
 Once you have an AWS account, you can log into AWS console site, which is used to manage the databases, load files, and other aspects of the deployed application environments.
 
 You’ll want to properly setup your access key and 2FA in the AWS console as well:
 
-1. Log into AWS (and proceed to security credentials) via https://console.aws.amazon.com/iam/home?#/security_credentials
+1. Log into AWS (and proceed to security credentials) via <https://console.aws.amazon.com/iam/home?#/security_credentials>
 2. Set up your 2 factor authentication by following the steps here: [Enabling a virtual multi-factor authentication (MFA) device (console) - AWS Identity and Access Management](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.html#enable-virt-mfa-for-iam-user)
-  * It is recommended to use Google Authenticator for this.
-  *  Once set up, your device should appear on the security credentials page at the bottom like this, with a unique device ID for your device:
+
+* It is recommended to use Google Authenticator for this.
+* Once set up, your device should appear on the security credentials page at the bottom like this, with a unique device ID for your device:
 ![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/e69e6748-ff86-4834-bc03-a1cba48d945f)
+
 3. Click “Create Access Key”
 <img width="1233" alt="image" src="https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/d98312e8-e557-49fc-ad6b-55827b864109">
 4. Once clicked, it will create an access key and allow you to get the secret value once. Leave this window open (dont complete the setup of the key yet)
@@ -122,15 +123,16 @@ AWS uses a temporary credentialing system to restrict access via a token with a 
 
 5. Generate an initial dummy aws configuration file by doing `aws configure` on the command line and filling in any value when prompted (we'll replace them shortly)
 6. Open the file in your text editor of choice. The file should have been created at `~/.aws/config`
-  * In the brackets are the profile names, and below are the parameter key/values for that profile.
-  * Delete the dummy data and replace it with two cms profiles "cms" and "cms-long-term" and the region we'll need in both (us-east-1), it should end up like this:
+
+* In the brackets are the profile names, and below are the parameter key/values for that profile.
+* Delete the dummy data and replace it with two cms profiles "cms" and "cms-long-term" and the region we'll need in both (us-east-1), it should end up like this:
 
 >
->  [cms]
->  region = us-east-1
+> [cms]
+> region = us-east-1
 >  
->  [cms-long-term]
->  region = us-east-1
+> [cms-long-term]
+> region = us-east-1
 >
 
 7. Save the file with the new profiles
@@ -138,13 +140,13 @@ AWS uses a temporary credentialing system to restrict access via a token with a 
 9. We'll set up our two profiles in this file as well, which should end up looking like this (if you opened this file, replace whatever was in it):
 
 >
->  [cms]
->  aws_access_key_id = XXXXXXXXXXEXAMPLE
->  aws_secret_access_key = XxXxXxXxEXAMPLE
->  aws_mfa_device = arn:aws:iam::EXAMPLE:mfa/<EUAID>
+> [cms]
+> aws_access_key_id = XXXXXXXXXXEXAMPLE
+> aws_secret_access_key = XxXxXxXxEXAMPLE
+> aws_mfa_device = arn:aws:iam::EXAMPLE:mfa/<EUAID>
 >  
->  [cms-long-term]
->  aws_arm_mfa = arn:aws:iam::EXAMPLE:mfa/<EUAID>
+> [cms-long-term]
+> aws_arm_mfa = arn:aws:iam::EXAMPLE:mfa/<EUAID>
 >
 
 Let's go over how to fill the credential file values out:
@@ -161,7 +163,7 @@ The aws-mfa tool can help do that. Install it with:
 
 `pip3 install aws-mfa`
 
-This will install the tool on your local machine. 
+This will install the tool on your local machine.
 
 You’ll need to set the profile name to use before we do the final setup stage. Simply do:
 
@@ -173,14 +175,13 @@ Now that everything is set up, you can run the script for a temporary token by e
 
 `python3 aws-mfa`
 
-This will generate the short-term token under your cms profile in the credentials file. Note that this is (by design) a short-term token. After the token expires (after about a day) you'll need to run the aws-mfa command again to generate a new token. 
+This will generate the short-term token under your cms profile in the credentials file. Note that this is (by design) a short-term token. After the token expires (after about a day) you'll need to run the aws-mfa command again to generate a new token.
 
-Once you run this you will be able to use the AWS cli to perform commands; you can test it with 
+Once you run this you will be able to use the AWS cli to perform commands; you can test it with
 
 `aws s3 ls`
 
 Which will display a list of files stored in AWS.
-
 
 ### Postgres
 
@@ -193,7 +194,7 @@ Postgres is a database tool used for creating/managing the database flavor we us
 Docker is used to create containers that run applications in sandboxes. This can be used initially to run your code locally by emulating some of the AWS pieces, and is used by the end-to-end tests to spin up mock servers.
 
 Easy to install here:
-https://docs.docker.com/desktop/mac/install/
+<https://docs.docker.com/desktop/mac/install/>
 
 Download/run the DMG, and docker will be installed! (Restart your terminal or open a new tab to be able to use docker from the command line after this.)
 
@@ -210,7 +211,7 @@ Postgres is the database variety used in BFD; let's set up a Postgres database w
 >       -p '5432:5432' \
 >       -v 'bfd_pgdata:/var/lib/postgresql/data' \
 >       postgres:14 -c max_connections=200
->     
+>
 
 You can also use the create-bfd-db script located in the bfd repo under apps/utils/scripts to create the db. Apply the latest schema to the db with the run-db-migrator script afterwards.
 
@@ -231,7 +232,7 @@ Running these commands will ask for a password to use. This password can be foun
 
 ### BFD Repo
 
-You'll need to download the bfd repository once you have Git installed. 
+You'll need to download the bfd repository once you have Git installed.
 
 First make a directory on your machine where you will story your Git projects; something like this command will create one.
 
@@ -244,7 +245,6 @@ Once you have this directory created, clone the bfd repository into this locatio
 Once you've cloned the repo, you'll need to do a few important setup steps:
 
 * Install pre-commit and pre-push hooks by building the repo from the apps folder (we can skip tests for now):
-
 
 `cd beneficiary-fhir-data/apps`
 
@@ -276,7 +276,7 @@ or if you need a specific version:
 
 `tfenv install <version>`
 
-Further information can be found at the tfenv docs: https://spacelift.io/blog/tfenv
+Further information can be found at the tfenv docs: <https://spacelift.io/blog/tfenv>
 
 ### SSH Access
 
@@ -292,8 +292,7 @@ Follow the steps in [How To Setup User SSH Key](https://github.com/CMSgov/benefi
 
 SonarQube is our static analysis tool for the bfd project. See [SonarQube Setup](https://github.com/CMSgov/beneficiary-fhir-data/wiki/SonarQube-Setup-and-Upload-Results) wiki page for setup instructions.
 
-You only really need to initially worry about getting an ITOPs ticket created for you to be added as an admin to the project so you can see the project at the hosted sonarQube instance at https://sonarqube.cloud.cms.gov/.
-
+You only really need to initially worry about getting an ITOPs ticket created for you to be added as an admin to the project so you can see the project at the hosted sonarQube instance at <https://sonarqube.cloud.cms.gov/>.
 
 ## Other Useful Resources
 
@@ -301,28 +300,34 @@ Here are some other links/resources you can check out that will help understand 
 
 FHIR Specification - FHIR is an industry standard format for medical data that is used as the return format of the data from BFD. The return is in JSON and the spec of which can be found here:
 
-* V4 (newer revision which the newer BFD API uses): https://www.hl7.org/fhir/explanationofbenefit.html
+* V4 (newer revision which the newer BFD API uses): <https://www.hl7.org/fhir/explanationofbenefit.html>
 * STU3 (older revision which the order BFD API uses):
-http://hl7.org/fhir/stu3/explanationofbenefit.html
+<http://hl7.org/fhir/stu3/explanationofbenefit.html>
 
 Note that only some fields in the spec are used in BFD, as many are optional and/or conditional.
 
-### Useful Tools/Installs:
+### Useful Tools/Installs
 
-**Oh-my-zsh** - Adds functionality/customization to the default zsh terminal. Includes current directory and git branch (if the current path is a git repo) in its default plugins:
+#### Oh-my-zsh
+
+Adds functionality/customization to the default zsh terminal. Includes current directory and git branch (if the current path is a git repo) in its default plugins:
 
 <img width="584" alt="image" src="https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/074792dd-3dde-421a-9ae7-bc597bc93986">
 
-**Iterm2** - A great functional terminal replacement that adds some nice features like split-screen and better tabs.
+#### Iterm2
 
-**IntelliJ** - Modern IDE for Java development; most of the team uses this IDE.
+A great functional terminal replacement that adds some nice features like split-screen and better tabs
 
-**Run Scripts**
+#### IntelliJ
+
+Modern IDE for Java development; most of the team uses this IDE
+
+#### Run Scripts
 
 The `apps/utils/scripts` directory contains bash scripts that simplify running the various components of BFD on a UNIX-like system.
 Refer to the README files in that directory for detailed information about the scripts.
 
-### IntelliJ Tips
+#### IntelliJ Tips
 
 **Project Setup** - If you try to load the BFD project with IntelliJ, you may notice some issues when trying to build the project within the IDE. Adjusting your build settings to build with maven is one way to get around this:
 
@@ -332,7 +337,9 @@ Click the checkbox for “Delegate IDE build/run actions to Maven” and add the
 
 It's also recommended to import the bfd project as a maven project, and import from the "apps" directory to make sure all the projects link their classes correctly.
 
-**Checkstyle Plugin** - BFD uses checkstyle to keep documentation consistent and does automatic checks on build that documentation is valid. To see checkstyle violations in IDE instead of having to wait to build, you can install the checkstyle plugin.
+#### Checkstyle Plugin
+
+BFD uses checkstyle to keep documentation consistent and does automatic checks on build that documentation is valid. To see checkstyle violations in IDE instead of having to wait to build, you can install the checkstyle plugin:
 
 ![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/7f1ad8b1-469e-4590-9855-22afef093bfb)
 
@@ -340,13 +347,15 @@ Once installed, point it at the BFD checkstyle file which can be found at the ro
 
 ![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/73daf568-1679-4c3d-8722-57ef771a1e8a)
 
-**Java Formatting** - The main intelliJ styling matches the codebase pretty well, but a couple adjustments will help avoid some common pitfalls:
+#### Java Formatting
+
+The main IntelliJ styling matches the codebase pretty well, but a couple adjustments will help avoid some common pitfalls:
 
 Ensure tabs and indents are set to NOT use tabs, with a tab size/indent of 4:
 
 ![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/69892177-7638-4532-a3c4-1b00f028cacf)
 
-Set imports such that the IDE does not automatically use * imports; this can be basically disabled by setting "Class count to use import with '*'" to 99.
+Set imports such that the IDE does not automatically use *imports; this can be basically disabled by setting "Class count to use import with '*'" to 99.
 
 ![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/eabe4800-3003-48d5-bf8c-356e929001ac)
 
@@ -354,11 +363,10 @@ The rest of the standard Code Style default in IntelliJ should be ok.
 
 ## Accesses
 
-To get access to push to the CMS github repo a ticket will need to be opened to add you to the CMSGov github organization. You will also need to be added to the https://github.com/orgs/CMSgov/teams/beneficiary-fhir-data-staff/members team. Here’s an example: 
+To get access to push to the CMS github repo a ticket will need to be opened to add you to the CMSGov github organization. You will also need to be added to the <https://github.com/orgs/CMSgov/teams/beneficiary-fhir-data-staff/members> team. Here’s an example:
 
-https://jira.cms.gov/browse/WHSD-39857 
+<https://jira.cms.gov/browse/WHSD-39857>
 
 Once added to the organization, navigate to the team link above and click the “Request Team Access” button located at the upper right corner of the roster.
 
 Once you have the organization added to your account, are included in the above group, and have github set up with the appropriate keys, you should be able to push to the main repo.
-

@@ -53,7 +53,7 @@ NOTE: This should almost never be done without having first recently [scaled out
 
 ## Patching Regularly When Instances Endure Beyond ~1 Day
 
-Detached instances should be [terminated](#terminating-the-instance) as soon as possible, however, for those instances living beyond ~1 day, we should be mindful of any updates which may need to be applied. 
+Detached instances should be [terminated](#terminating-the-instance) as soon as possible, however, for those instances living beyond ~1 day, we should be mindful of any updates which may need to be applied.
 
 Some examples:
 
