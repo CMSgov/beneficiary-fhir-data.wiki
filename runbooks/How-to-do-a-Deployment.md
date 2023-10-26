@@ -47,7 +47,8 @@ done
 
 gh release create "$BFD_RELEASE" "${REPO_ROOT}/dist/"* \
     --title "v${BFD_RELEASE}" \
-    --generate-notes
+    --generate-notes \
+    --prerelease
 ```
 
 After following the preparation steps above, run the script with a single argument passed, the tag to create. Check the list of current github tags (or the latest master tag) to determine what the next tag should be.
