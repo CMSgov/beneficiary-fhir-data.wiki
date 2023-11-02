@@ -39,7 +39,7 @@ include_profile=bfd
 
 [profile prod-sbx-rds]
 include_profile=bfd
-role_arn = arn:aws:iam::${AWS_ACCOUNT_ID}:role/bfd-fhirdb-prod-sbx-auth
+role_arn=arn:aws:iam::${AWS_ACCOUNT_ID}:role/bfd-fhirdb-prod-sbx-auth
 
 [profile prod-rds]
 include_profile=bfd
@@ -54,13 +54,14 @@ fi
 #!/usr/bin/env bash
 
 echo "Storing latest RDS Global Bundle at ${HOME}/.local"
-mkdir -p "${HOME}/.local/"
-curl -o "${HOME}/.local/global-bundle.pem" https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -s
+mkdir -p "${HOME}/.config/"
+curl -o "${HOME}/.config/global-bundle.pem" https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -s
 ```
 
 ## Sample Script
 
 ```sh
+## Requires CMS_EUA_ID is defined, and can easily reside in e.g. the user's .zshrc, as below
 cat <<"EOF" >> "${HOME}/.zshrc"
 function rds-sql {
   if [ "$1" = "" ]; then
@@ -69,18 +70,25 @@ function rds-sql {
     return 1
   fi
 
+  if [ "$2" = "writer" ]; then
+    echo '**WARNING** Using the writer endpoint. Please be careful.'
+    ENDPOINT_QUERY="DBClusters[].Endpoint"
+  else
+    echo 'Defaulting to cluster reader endpoint.'
+    ENDPOINT_QUERY="DBClusters[].ReaderEndpoint"
+  fi
+
   unset BFD_ENV PGHOST PGPORT PGUSER PGPASSWORD PGDATABASE PGSSLROOTCERT PGSSLMODE
   BFD_ENV="$1"
-  # TODO: Support lookups of WriterEndpoint
-  PGHOST="$(aws rds describe-db-clusters --query 'DBClusters[].ReaderEndpoint' --db-cluster-identifier "bfd-${BFD_ENV}-aurora-cluster" --output text)"
+  PGHOST="$(aws rds describe-db-clusters --query "${ENDPOINT_QUERY}" --db-cluster-identifier "bfd-${BFD_ENV}-aurora-cluster" --output text)"
   PGPORT=5432
   PGUSER="$CMS_EUA_ID"
   PGDATABASE=fhirdb
-  PGSSLROOTCERT="${HOME}/.local/global-bundle.pem"
+  PGSSLROOTCERT="${HOME}/.config/global-bundle.pem"
   PGSSLMODE=verify-full
 
   if PGPASSWORD="$(aws-vault exec "${BFD_ENV}-rds" -- aws rds generate-db-auth-token --hostname "$PGHOST" --port "$PGPORT" --username "$PGUSER")"; then
-    export BFD_ENV PGHOST PGPORT PGUSER PGPASSWORD PGDATABASE PGSSLROOTCERT PGSSLMODE
+    export BFD_ENV PGHOST PGPORT PGUSER PGPASSWORD PGDATABASE PGSSLROOTCERT #PGSSLMODE
     echo "Environment Variables Set for ${PGHOST}"
     return 0
   else
