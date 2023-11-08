@@ -69,8 +69,8 @@
    commands below. This will decrypt the encrypted `mgmt.eyaml` file and display the contents in your command line output
 
    ```bash
-   chmod +x scripts/read-and-decrypt-eyaml.sh
-   scripts/read-and-decrypt-eyaml.sh mgmt
+   chmod +x scripts/read-and-decrypt-yaml.sh
+   scripts/read-and-decrypt-yaml.sh mgmt
    ```
 
 8. You will see the following keys shown below, `....`
@@ -96,12 +96,12 @@
    re-encrypt `mgmt.eyaml` with your changes and save it
 
    ```bash
-   chmod +x scripts/edit-eyaml.sh
-   scripts/edit-eyaml.sh mgmt
+   chmod +x scripts/edit-yaml.sh
+   scripts/edit-yaml.sh mgmt
    ```
 
 9. Following the format outlined in step #8, update the `service_account_access_key` value
-10. Close the file. This should immediately update the encrypted `mgmt.eyaml` with your new changes
+10. Close the file. This should immediately update the encrypted `mgmt.yaml` with your new changes
 11. Return to the `mgmt` module:
 
     ```bash
