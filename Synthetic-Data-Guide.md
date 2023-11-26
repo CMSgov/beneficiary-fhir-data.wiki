@@ -79,7 +79,7 @@ The expected API response in this case will look similar to this when searching 
 
 ### MBI History Case
 
-The The beneficiary ID -10000010288391 is set up specially to test the case where a patient's MBI has changed and returns MBI history when searching the Patient endpoint by the historical hashed MBI.
+The beneficiary ID -10000010288391 is set up specially to test the case where a patient's MBI has changed and returns MBI history when searching the Patient endpoint by the historical hashed MBI.
 
 Data to test this case:
 
