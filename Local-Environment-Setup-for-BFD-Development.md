@@ -19,7 +19,7 @@ Homebrew allows very easy installation of things with simple commands like `brew
 ### Java
 
 BFD is currently using Java 21. There are many ways to get the SDK for java installed on your machine. BFD currently recommends the amazon corretto SDK, to align with our deployed SDK versions.
-<https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/macos-install.html>
+<https://docs.aws.amazon.com/corretto/latest/corretto-21-ug/macos-install.html>
 
 Another option is to use openJdk with brew:
 
