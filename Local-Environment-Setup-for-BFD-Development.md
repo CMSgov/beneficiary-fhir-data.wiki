@@ -18,12 +18,12 @@ Homebrew allows very easy installation of things with simple commands like `brew
 
 ### Java
 
-BFD is currently using Java 17. There are many ways to get the SDK for java installed on your machine. BFD currently recommends the amazon corretto SDK, to align with our deployed SDK versions.
+BFD is currently using Java 21. There are many ways to get the SDK for java installed on your machine. BFD currently recommends the amazon corretto SDK, to align with our deployed SDK versions.
 <https://docs.aws.amazon.com/corretto/latest/corretto-17-ug/macos-install.html>
 
 Another option is to use openJdk with brew:
 
-`brew install openjdk@17`
+`brew install openjdk@21`
 
 Either SDK should be functionally equivalent, but corretto may have minor bugfixes and performance improvements over openJdk.
 
@@ -49,11 +49,11 @@ You'll need to configure your maven toolchain to point to your recently installe
 >       <toolchain>
 >         <type>jdk</type>
 >         <provides>
->            <version>17</version>
+>            <version>21</version>
 >            <vendor>sun</vendor>
 >         </provides>
 >         <configuration>
->             <jdkHome>/Library/Java/JavaVirtualMachines/amazon-corretto-17.jdk</jdkHome>
+>             <jdkHome>/Library/Java/JavaVirtualMachines/amazon-corretto-21.jdk/Contents/Home</jdkHome>
 >         </configuration>
 >        </toolchain>
 >     </toolchains>
