@@ -46,6 +46,21 @@ This table proposes new SSM parameter names for these variables so that they can
 | Server | none | `bfdServer.executorService.threads` | |
 | Server | `host` | `BFD_HOST` | |
 
+## Internal Application Mapping Of SSM Paths
+
+SMS parameters are accessed using a path consisting of a sequence of node names separated by slash characters.
+BFD's layered configuration module requires that all settings are also available to the application in two alternative formats:
+
+* As java properties with names consisting of node names separated by periods instead of slashes.
+* As POSIX environment variables with names consisting only of uppercase letters and underscores.
+
+Since SSM parameter paths are incompatible with both of these formats the layered configuration provides code to translate the plain SSM parameter names into appropriate java property or POSIX environment variable names.
+
+* When looking for a parameter in the application's system properties it adds a prefix of `bfd.` to the SSM parameter path.  The prefix ensures that short paths do not conflict with other properties.  For example, a value for the SSM parameter path `ccw/job/enabled` can also be provided to the application using a system property named `bfd.ccw.job.enabled`.
+* When looking for a parameter in the application's environment variables it replaces `.` with `_`, converts all letters to upper case, and adds a prefix of `BFD_`.  The prefix ensures that short paths (e.g. host or port) do not conflict with other environment variables.  For example, a value for the SSM parameter `ccw/job/enabled` can also be provided to the application using an environment variable named `BFD_CCW_JOB_ENABLED`.
+
+The run scripts in `apps/utils/scripts` uses environment variables when localstack is not running.
+
 ## Variables/Parameters Inventory
 
 Values are defined using pseudocode that roughly resembles Terraform/Python. For example, values enclosed in quotes are `string`s, `true`/`false` represent `boolean`s, numerals are `int`s, etc. String templating is represented by the `${...}` syntax, and inline conditionals are represented by `if <CONDITION> then <VALUE> else ...`.
