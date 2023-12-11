@@ -13,6 +13,8 @@ Some notes before running the script:
 - Make sure the script is runnable (chmod 755 it)
 - Ensure your local BFD repo has the latest master, and you switch to the master branch before running it
 - Change directory to your BFD repo before running the script
+- Run `mvn verify` on the apps directory locally on the tagged branch to create the DD artifacts
+- Rename the generated DD files in the `apps/dist/` folder to remove 1.0-SNAPSHOT and add the current release tag
 
 Create tag script:
 
@@ -30,20 +32,6 @@ fi
 # Create, push tag reference
 git tag -a "$BFD_RELEASE" -m "v${BFD_RELEASE}"
 git push origin "$BFD_RELEASE"
-
-# Create/Re-create the typical, temporary `dist` directory
-rm -rf "${REPO_ROOT}/dist" && mkdir -p "${REPO_ROOT}/dist"
-
-# Generate Versioned CSV and JSON Data Dictionaries
-for version in V1 V2; do
-    python3 "${REPO_ROOT}/apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/dd_to_csv.py" \
-        --template "${REPO_ROOT}/apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/template/${version}-to-csv.json" \
-        --source "${REPO_ROOT}/apps/bfd-server/dev/bfd-data-dictionary/data/${version}/" \
-        --target "${REPO_ROOT}/dist/${version}-data-dictionary-${BFD_RELEASE}.csv"
-    python3 "${REPO_ROOT}/apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/dd_to_json.py" \
-        --source "${REPO_ROOT}/apps/bfd-server/dev/bfd-data-dictionary/data/${version}/" \
-        --target "${REPO_ROOT}/dist/${version}-data-dictionary-${BFD_RELEASE}.json"
-done
 
 gh release create "$BFD_RELEASE" "${REPO_ROOT}/dist/"* \
     --title "v${BFD_RELEASE}" \
