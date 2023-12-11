@@ -76,18 +76,11 @@ Create the Tag:
 
 Update the Data Dictionary and add the artifacts to your new Github release tag:
 
-- Create/Re-create a dist directory at your local `$REPO_ROOT/dist`
-- Execute dependency-free python scripts (from the repo root directory) replacing the {TAG} with the tag name (e.g. 2.49.0):
+- Run `mvn verify` on the apps directory locally on the tagged branch
+- Rename the generated DD files in the `apps/dist/` folder to remove 1.0-SNAPSHOT and add the current release tag
+- Run the following commands replacing the {TAG} with the tag name (e.g. 2.49.0) to attach to your created release:
 
 ```bash
-python3 "./apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/dd_to_csv.py" \
-    --template "./apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/template/V1-to-csv.json" \
-    --source "./apps/bfd-server/dev/bfd-data-dictionary/data/V1/" \
-    --target "./dist/V1-data-dictionary-{TAG}.csv"
-python3 "./apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/dd_to_csv.py" \
-    --template "./apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/template/V2-to-csv.json" \
-    --source "./apps/bfd-server/dev/bfd-data-dictionary/data/V2/" \
-    --target "./dist/V2-data-dictionary-{TAG}.csv"
 python3 "./apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/dd_to_json.py" \
     --source "./apps/bfd-server/dev/bfd-data-dictionary/data/V1/" \
     --target "./dist/V1-data-dictionary-{TAG}.json"
