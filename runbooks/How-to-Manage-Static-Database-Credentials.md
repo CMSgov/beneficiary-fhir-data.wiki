@@ -1,4 +1,4 @@
-# How to manage static database credentials (create, rotate, reset, etc)
+# How to manage static database credentials
 
 This runbook describes the process for creating, rotating, and otherwise managing _static_ BFD database credentials, where
 _static_ describes traditional username+password authentication. This type of authentication is mostly used by external
