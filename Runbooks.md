@@ -23,3 +23,4 @@ Table of Contents
 * [How to Rotate Credentials for BFD Database](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Rotate-Credentials-for-BFD-Database)
 * [How to Rotate Jenkins IAM Credentials](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-To-Rotate-Jenkins-IAM-Credentials)
 * [How to Manage Static Database Credentials](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Manage-Static-Database-Credentials)
+* [How to Add or Remove Users and User Groups in AWS Quicksight](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Add-or-Remove-Users-and-User-Groups-in-AWS-Quicksight)
