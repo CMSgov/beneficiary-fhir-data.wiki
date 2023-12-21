@@ -2,92 +2,26 @@
 
 Follow this runbook to successfully build and deploy the BFD Services code to target environment(s).
 
-1. Create a new Github release tag:
+1. Create a new GitHub tag-based Release
+- Visit the [Build Release Job in GitHub Actions](https://github.com/CMSgov/beneficiary-fhir-data/actions/workflows/build-release.yml)
+- Click "Run Workflow" and enter the desired inputs:
+  | Input | Description |
+  |--|--|
+  | Use workflow from | Use `Branch: master` for production deployments |
+  | The branch on which a release is based | Use `master` for production deployments |
+  | Version to be used as tag and release | Enter the version you intend to release today |
+  | Post-release Development version | Enter a _next_ version for development |
+  | AWS Region to upload artifacts to | Use `us-east-1`. Only change in the event of disaster recovery scenarios |
+- Monitor GitHub Actions log output for your Build Release job
+- Upon Completion, this should generate:
+  - a git tag reference that matches the `Version to be used as a tag and release` from above
+  - a _pre-release_ [GitHub Release object](https://github.com/CMSgov/beneficiary-fhir-data/releases) based on this git tag reference
+  - reference artifacts attached to the desired GitHub Release
+  - matching versioned deployable artifacts stored in [AWS Code Artifact](https://us-east-1.console.aws.amazon.com/codesuite/codeartifact/repositories?region=us-east-1) (for disaster recovery: [AWS Code Artifact in us-west-2](https://us-west-2.console.aws.amazon.com/codesuite/codeartifact/repositories?region=us-west-2))
+ 
 
-This can be done manually, or with a script. The scripted approach is recommended for now until an automated solution is in place.
+  
 
-### Scripted Tag Creation + Artifact Upload
-
-Some notes before running the script:
-- Save the below script to your local machine somewhere accessible
-- Make sure the script is runnable (chmod 755 it)
-- Ensure your local BFD repo has the latest master, and you switch to the master branch before running it
-- Change directory to your BFD repo before running the script
-- Run `mvn verify` on the apps directory locally on the tagged branch to create the DD artifacts
-- Rename the generated DD files in the `apps/dist/` folder to remove 1.0-SNAPSHOT and add the current release tag
-
-Create tag script:
-
-```sh
-# Identify the root of the repository as `REPO_ROOT`
-REPO_ROOT="$(git rev-parse --show-toplevel)"
-
-BFD_RELEASE="${BFD_TAG:-$1}"
-
-if [[ -z "$BFD_RELEASE" ]]; then
-  echo "Required parameter for version (fmt: n.n.n, example: 2.38.0)"
-  exit ;
-fi
-
-# Create, push tag reference
-git tag -a "$BFD_RELEASE" -m "v${BFD_RELEASE}"
-git push origin "$BFD_RELEASE"
-
-gh release create "$BFD_RELEASE" "${REPO_ROOT}/dist/"* \
-    --title "v${BFD_RELEASE}" \
-    --generate-notes \
-    --prerelease
-```
-
-After following the preparation steps above, run the script with a single argument passed, the tag to create. Check the list of current github tags (or the latest master tag) to determine what the next tag should be.
-
-Example: If you were making tag 2.50.0, and you had saved the script to `~/Documents/bfd-scripts/create-release-tag.sh`, you would run the following from your local bfd repo directory:
-
-```
-~/Documents/bfd-scripts/create-release-tag.sh 2.50.0
-```
-
-Once run, you should see github output about the new tag created and the output from the data dictionary python scripts.
-
-<details><summary>Manual Tag Creation + Artifact Upload</summary>
-
-This shouldnt be often needed, but these steps may help correct a half-generated tag or release that needs some manual finesse to get it across the line. It is recommended to use the automated script above.
-
-Create the Tag:
-
-- Go to <https://github.com/CMSgov/beneficiary-fhir-data>
-- Click on "Releases" in the right sidebar
-- Click on "Draft a new release" button near the top of the Releases page
-- Click on "Choose a tag" and enter the next numeric release number (for example if the last released tag was 2.37, type in 2.38 into the dropdown's box and click "Create new tag". This will make a new tag once you've submitted the draft release.
-- On the same page, click "Generate release notes" on the right. (This button will be intractable once the tag is entered.) After clicking you should see the release title and description automatically filled in.
-- Scroll down and hit Publish Release to finalize the release. Note that this only creates a release in github for release note purposes; nothing has been set to deploy and the deployment process does not (yet) use this tagged version number.
-
-Update the Data Dictionary and add the artifacts to your new Github release tag:
-
-- Run `mvn verify` on the apps directory locally on the tagged branch
-- Rename the generated DD files in the `apps/dist/` folder to remove 1.0-SNAPSHOT and add the current release tag
-- Run the following commands replacing the {TAG} with the tag name (e.g. 2.49.0) to attach to your created release:
-
-```bash
-python3 "./apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/dd_to_json.py" \
-    --source "./apps/bfd-server/dev/bfd-data-dictionary/data/V1/" \
-    --target "./dist/V1-data-dictionary-{TAG}.json"
-python3 "./apps/bfd-server/dev/bfd-data-dictionary/app/dd-transformer/dd_to_json.py" \
-    --source "./apps/bfd-server/dev/bfd-data-dictionary/data/V2/" \
-    --target "./dist/V2-data-dictionary-{TAG}.json"
-```
-
-- Upload the created artifacts for these data dictionary artifacts as resources of your created release by running commands:
-
-```bash
-gh release upload {tag-version} ./dist/V1-data-dictionary-{tag-version}.csv
-gh release upload {tag-version} ./dist/V2-data-dictionary-{tag-version}.csv
-gh release upload {tag-version} ./dist/V1-data-dictionary-{tag-version}.json
-gh release upload {tag-version} ./dist/V2-data-dictionary-{tag-version}.json
-```
-
-You'll know they were uploaded correctly by navigating to your release tag page in Github and verifying the correct items appear under "Assets" near the bottom of the release page.
-</details>
 
 ---------------
 
