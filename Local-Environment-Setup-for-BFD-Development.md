@@ -121,67 +121,25 @@ You’ll want to properly setup your access key and 2FA in the AWS console as we
 
 AWS uses a temporary credentialing system to restrict access via a token with a short expiry. The long-term credential is connected to your account details, and the other profile (your “short-term” profile) has its credentials generated from a call using the long-term credentials, which only have access to generate a short-term access token. Let's set up the files that will control these credentials locally.
 
-5. Generate an initial dummy aws configuration file by doing `aws configure` on the command line and filling in any value when prompted (we'll replace them shortly)
-6. Open the file in your text editor of choice. The file should have been created at `~/.aws/config`
+5. Next we'll set up AWS vault to store our AWS credentials and profiles.
 
-* In the brackets are the profile names, and below are the parameter key/values for that profile.
-* Delete the dummy data and replace it with two cms profiles "cms" and "cms-long-term" and the region we'll need in both (us-east-1), it should end up like this:
+Install AWS vault: `brew install --cask aws-vault`
 
->
-> [cms]
-> region = us-east-1
->  
-> [cms-long-term]
-> region = us-east-1
->
+Initialize AWS profile files and folders: `aws configure` (fill in anything, it will soon be replaced, we're just getting the .aws directory set up)
 
-7. Save the file with the new profiles
-8. Open/Create a file named credentials in this directory (`~/.aws/`) in your text editor of choice
-9. We'll set up our two profiles in this file as well, which should end up looking like this (if you opened this file, replace whatever was in it):
+Run the first two scripts (sample generated aws-vault configuration and bundle installation) in [the IAM database auth page](https://github.com/CMSgov/beneficiary-fhir-data/wiki/iam-database-auth) page to set up your profiles with aws vault.
 
->
-> [cms]
-> aws_access_key_id = XXXXXXXXXXEXAMPLE
-> aws_secret_access_key = XxXxXxXxEXAMPLE
-> aws_mfa_device = arn:aws:iam::EXAMPLE:mfa/<EUAID>
->  
-> [cms-long-term]
-> aws_arm_mfa = arn:aws:iam::EXAMPLE:mfa/<EUAID>
->
+Set your new default profile as an environment variable: `export AWS_PROFILE=bfd`
 
-Let's go over how to fill the credential file values out:
+This will tell AWS which profile to use, which will align to the profiles the script created.
 
-**aws_access_key_id** - the value of this should be the Access Key ID in the window you left open in step 4
-**aws_secret_access_key** - the value of this should be the one-time-viewable secret in the window you left open in step 4. Reveal this secret, copy it, and paste it as the value for this field. You can now hit the button to complete the setup of the Access Key. It should show up in your AWS console like this:
-![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/ad5093cf-ca72-47a0-91f5-57fa52992c96)
-**aws_mfa_device** - the value of this should be the id for the 2 factor authentication device you set up earlier in step 2. Use the id under Assigned MFA device which starts with arn:aws:iam for this value.
+Now that everything is set up, you can get a temporary token (and test things worked) by entering:
 
-Fill out both profiles as in the example using your values.
+`aws-vault exec bfd -- aws sts get-caller-identity`
 
-Once that setup is done, you’ll need to generate the token for accessing AWS out of the credentials you supplied.
-The aws-mfa tool can help do that. Install it with:
+This will generate the short-term token under your cms profile in the credentials file. Note that this is (by design) a short-term token. After the token expires (after about a day) you'll need to run the command again to generate a new token.
 
-`pip3 install aws-mfa`
-
-This will install the tool on your local machine.
-
-You’ll need to set the profile name to use before we do the final setup stage. Simply do:
-
-`export AWS_PROFILE=cms`
-
-This will tell the script which profile to use, which will align to the profiles we set up earlier.
-
-Now that everything is set up, you can run the script for a temporary token by entering:
-
-`python3 aws-mfa`
-
-This will generate the short-term token under your cms profile in the credentials file. Note that this is (by design) a short-term token. After the token expires (after about a day) you'll need to run the aws-mfa command again to generate a new token.
-
-Once you run this you will be able to use the AWS cli to perform commands; you can test it with
-
-`aws s3 ls`
-
-Which will display a list of files stored in AWS.
+You will likely be prompted for your local machine password, and 2-factor authenticator value. If it worked, you should see output that prints your userId, Account, and arn value. From here you should be able to perform aws cli commands and the token generated will be automatically used until it eventually times out.
 
 ### Postgres
 
@@ -200,20 +158,9 @@ Download/run the DMG, and docker will be installed! (Restart your terminal or op
 
 Let's setup the docker database container which will be helpful in local development.
 
-Postgres is the database variety used in BFD; let's set up a Postgres database with the following command. Data will be persisted between starts and stops in the `bfd_pgdata` volume.
-    > sh
->     docker run \
->       -d \
->       --name 'bfd-db' \
->       -e 'POSTGRES_DB=fhirdb' \
->       -e 'POSTGRES_USER=bfd' \
->       -e 'POSTGRES_PASSWORD=InsecureLocalDev' \
->       -p '5432:5432' \
->       -v 'bfd_pgdata:/var/lib/postgresql/data' \
->       postgres:14 -c max_connections=200
->
+Postgres is the database variety used in BFD.
 
-You can also use the create-bfd-db script located in the bfd repo under apps/utils/scripts to create the db. Apply the latest schema to the db with the run-db-migrator script afterwards.
+We can set up a Postgres database with the create-bfd-db script located in the bfd repo under apps/utils/scripts to create the db. Apply the latest schema to the db with the run-db-migrator script afterwards. This is not needed to run tests or do local development, only if you need to set up a local server for specific manual testing. Our end-to-end tests will automatically create their own DB container when they run.
 
 ### Ansible
 
@@ -248,17 +195,16 @@ Once you've cloned the repo, you'll need to do a few important setup steps:
 
 `cd beneficiary-fhir-data/apps`
 
-`mvn clean install -DskipITs -Dmaven.test.skip=true -Dmaven.build.cache.enabled=false`
+`mvn clean install -DskipITs -DskipTests=true -Dmaven.build.cache.enabled=false`
 
 This will locally install the appropriate hooks to check your commits are clean and valid before pushing a branch. Note if you ever delete and re-clone the repo, this step will need to be run again, as these hooks are dropped in the repo as a local file.
 
-* Change to the `apps/bfd-data-fda` directory and run `mvn clean install`
-  * This builds a dependent artifact that BFD needs to build/run
-* Change to the `apps/bfd-data-npi` directory and run `mvn clean install`
-  * This builds a dependent artifact that BFD needs to build/run
-* Change to the `apps/` directory and `mvn clean install -DskipITs`. The flag to skip the integration tests is important here. You may need to have AWS access for the integration tests to work correctly.
+* Change to the `apps/` directory and `mvn clean install` to run all the tests and ensure your docker environment is set up correctly and everything is good from maven. 
+    * If tests fail (particularly E2E tests) ensure you have docker open and no running containers. The tests will create their own containers when needed, and clean them up after. Having running containers can create port conflicts sometimes. Not having docker open will cause the test to fail as we use containers to run the servers in the end-to-end tests.
 
-At this point, you may wish to test everything is working; see [[Testing Your Local Environment Setup]] for instructions on how to do so.
+* It may also be wise to run an E2E test in your IDE and ensure that everything works from within the IDE too
+
+Although rarely needed, you may wish to test that you can start up a local server/db; see [[Testing Your Local Environment Setup]] for instructions on how to do so.
 
 ### Terraform
 
@@ -286,7 +232,7 @@ First, generate a new RSA key locally (we'll need this later):
 
 `ssh-keygen -t rsa -b 4096 -C <emailaddress> -f ~/.ssh/bfd_aws_id_rsa`
 
-Follow the steps in [How To Setup User SSH Key](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/runbooks/how-to-add-or-remove-user-SSH-access.md#how-to-add-a-new-users-ssh-key-and-configure-access) to add your SSH key to the appropriate location. (If you don't have permissions/access, ask for help on this step.)
+Follow the steps in [How To Setup User SSH Key](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Add-or-Remove-User-SSH-Access) to add your SSH key to the appropriate location. (If you don't have permissions/access, ask for help on this step.)
 
 ### SonarQube
 
@@ -329,13 +275,9 @@ Refer to the README files in that directory for detailed information about the s
 
 #### IntelliJ Tips
 
-**Project Setup** - If you try to load the BFD project with IntelliJ, you may notice some issues when trying to build the project within the IDE. Adjusting your build settings to build with maven is one way to get around this:
+**Project Setup** -
 
-<img width="981" alt="image" src="https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/1dbef99d-a206-4ad9-8610-9be98880c0c1">
-
-Click the checkbox for “Delegate IDE build/run actions to Maven” and add the two properties there to avoid having the build take a long time.
-
-It's also recommended to import the bfd project as a maven project, and import from the "apps" directory to make sure all the projects link their classes correctly.
+It's recommended to import the bfd project as a maven project, and import from the "apps" directory to make sure all the projects link their classes correctly.
 
 #### Checkstyle Plugin
 
