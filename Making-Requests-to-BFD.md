@@ -63,3 +63,11 @@ Some data fields are optional; they're only included when the request is configu
       When set to `true`, BFD will include all of the detailed address data for the requested beneficiary.
       When set to `false`, BFD will not include detailed address data for the requested beneficiary.
       Please note that, even when `false` county and ZIP/postal codes will still be included for the specified beneficiary.
+* HTTP Header: `IncludeTaxNumbers`
+  * Operations: all `/ExplanationOfBenefit` requests
+  * Default value: `false`
+  * Supported values:  `false`, `true`
+  * Description: 
+      When set to `true`, BFD will include the tax numbers for the requested beneficiary.
+      When set to `false`, BFD will not include the tax numbers for the requested beneficiary.
+
