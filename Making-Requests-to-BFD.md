@@ -68,6 +68,6 @@ Some data fields are optional; they're only included when the request is configu
   * Default value: `false`
   * Supported values:  `false`, `true`
   * Description: 
-      When set to `true`, BFD will include the tax numbers for the requested beneficiary.
+      When set to `true`, BFD will include the National Provider Identifier (NPI) tax number(s) of the health care provider of services to a beneficiiary.
       When set to `false`, BFD will not include the tax numbers for the requested beneficiary.
 
