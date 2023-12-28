@@ -44,29 +44,24 @@ Follow this runbook to successfully build and deploy the BFD Services code to ta
 
 8. Find the tag in the list that corresponds to your new tag. Click into it.
 
-9. On the left, click Build. Refresh the page until you see "Build with Parameters" appear on the left side, then cancel the current build.
-    - This is due to some Jenkins quirkiness with the parameters not being initialized properly until a build is generated, and will be fixed in the future.
-
-10. Click "Build with Parameters", which will display a set of parameters that can be applied to the pipeline build. Check the box for `deploy_prod_from_non_master` so that we deploy the tagged release, and hit "Build".
-
-11. When build commences, the `Stage View` is displayed showing the now activated current pipeline processing stage(s). If you need to see more detail of the pipeline build, then click the current build number (under `Build History`). Some useful actions that provide more detailed information and control:
+9. When build commences, the `Stage View` is displayed showing the now activated current pipeline processing stage(s). If you need to see more detail of the pipeline build, then click the current build number (under `Build History`). Some useful actions that provide more detailed information and control:
     - `Console Output` provides a detailed view of the console output log.
     - `Pipeline Steps` provides a dynamic hierarchical view of the pipeline stages.
     - `Pause/resume` allows you to stop (and restart) the pipeline processing.
 
-12. When the build pipeline finishes the deployment to `Test`, the pipeline may pause requesting a `Manual Approval` to proceed on to `prod-sbx, prod`. Select `Proceed` to cause the pipeline to continue its processing to `PROD-SBX` and `PROD` if you determine no manual testing is needed on this release.
+10. When the build pipeline finishes the deployment to `Test`, the pipeline may pause requesting a `Manual Approval` to proceed on to `prod-sbx, prod`. Select `Proceed` to cause the pipeline to continue its processing to `PROD-SBX` and `PROD` if you determine no manual testing is needed on this release.
 
-13. Ensure all environment steps were green (successful).
+11. Ensure all environment steps were green (successful).
     - At the conclusion of a deployment to each of the environments (`prod`, `prod-sbx`, `test`), the pipeline performs a step that runs a regression suite vs. the `BFD API Services`; the intent is to try to proactively verify that no functional or performance regression results from the deployment. It does this by capturing results from the deployment vs. a set of baseline numbers; this has historically been a top contributor to a deployment failures, mainly failing on performance degradation. If an environment fails, more detailed information can be found in:
         - for deployments based on `master`, we visualize historical regression results in `AWS QuickSight` for `test`, `prod-sbx`, and `prod`.
         - for for **all** deployments, `Jenkins` logs point operator to the raw `AWS CloudWatch` stored regression suite results
 
-14. When the pipeline has completed the deploy from `master`, there's a couple of minor tasks that will need to be done:
+12. When the pipeline has completed the deploy from `master`, there's a couple of minor tasks that will need to be done:
     - Release your hold on the `Test` environment in `#bfd-builds` as needed (`/dibs off test`).  
     - Notify our partners that a deployment to `Prod` has been completed; this is done by posting a message to the `#bfd-users` _Slack_ channel. While there is no prescribed content of the message, a best practice is to link to the released tag you created in github which will list out all the changes present in the release:
 
 ![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/f3f8bbfb-3c93-4e29-b6b5-d107f4059cb8)
 
-```bash
+```
 @here :wave: [BFD has deployed release 2.45.0](https://github.com/CMSgov/beneficiary-fhir-data/releases/tag/2.45.0)
 ```
