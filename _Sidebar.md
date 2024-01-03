@@ -19,6 +19,6 @@
 * [[Runbooks]]
 * [[Working with ansible‐vault and Git]]
 * [[SSM Naming Convention]]
-* [[Generating Open API Docs]]
+* [[BFD OpenAPI Docs]]
 
 </details>
