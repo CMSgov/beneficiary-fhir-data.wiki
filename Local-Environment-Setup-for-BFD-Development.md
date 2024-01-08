@@ -133,6 +133,8 @@ Set your new default profile as an environment variable: `export AWS_PROFILE=bfd
 
 This will tell AWS which profile to use, which will align to the profiles the script created.
 
+Run `aws-vault` and add bfd in order to create a new keychain
+
 Now that everything is set up, you can get a temporary token (and test things worked) by entering:
 
 `aws-vault exec bfd -- aws sts get-caller-identity`
@@ -140,6 +142,8 @@ Now that everything is set up, you can get a temporary token (and test things wo
 This will generate the short-term token under your cms profile in the credentials file. Note that this is (by design) a short-term token. After the token expires (after about a day) you'll need to run the command again to generate a new token.
 
 You will likely be prompted for your local machine password, and 2-factor authenticator value. If it worked, you should see output that prints your userId, Account, and arn value. From here you should be able to perform aws cli commands and the token generated will be automatically used until it eventually times out.
+
+Note: You'll need to rotate your aws credentials every 90 days; you can do this at any time easily by using `aws-vault rotate bfd`
 
 ### Postgres
 
