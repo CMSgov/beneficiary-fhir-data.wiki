@@ -70,4 +70,17 @@ Some data fields are optional; they're only included when the request is configu
   * Description: 
       When set to `true`, BFD will include the National Provider Identifier (NPI) tax number(s) of the health care provider of services to a beneficiiary.
       When set to `false`, BFD will not include the tax numbers for the requested beneficiary.
-
+* _elements parameter:
+  * Operations: V2 `/ExplanationOfBenefit` requests using POST only
+  * Supported values: Any element or element path in the response, starting below _entry.resource_
+  * Description:
+      * Must be passed as a POST body parameter to the supported operation request
+          * Attempting to use _elements on GET request will result in a 400 error
+      * Must be a comma separated list of elements to include in the response
+      * All fields in the response below the specified elements will be returned
+      * Element paths are permitted, and all fields _below_ the final node in the path will be returned
+      * Element _value_ filtering is not supported (i.e. filtering on a specific extension url value)
+      * Elements outside the specified requested paths will NOT be returned in the response, except for R4 FHIR spec required fields
+      * In order to return a CARIN compliant response, it is recommended to use the following element paths in addition to your requested filters:
+_identifier.value,identifier.type,status,use,billablePeriod.start,insurer,provider,related.relationship,related.reference,payee.type,payee.party,outcome,careTeam.provider,careTeam.role,supportingInfo,insurance.focal,insurance.coverage,item.sequence,item.noteNumber,item.adjudication,total,payment.type,processNote,patient.meta.lastUpdated,patient.identifier,patient.deceased,patient.address.country_
+      * See https://www.hl7.org/fhir/search.html#elements for an overview of the general functionality in the FHIR spec
