@@ -15,7 +15,7 @@ Follow this runbook to successfully build and deploy the BFD Services code to ta
 - Monitor GitHub Actions log output for your Build Release job
 - Upon Completion, this should generate:
   - a git tag reference that matches the `Version to be used as a tag and release` from above
-  - a _pre-release_ [GitHub Release object](https://github.com/CMSgov/beneficiary-fhir-data/releases) based on this git tag reference
+  - a [release](https://github.com/CMSgov/beneficiary-fhir-data/releases) based on this git tag reference
   - reference artifacts attached to the desired GitHub Release
   - matching versioned deployable artifacts stored in [AWS Code Artifact](https://us-east-1.console.aws.amazon.com/codesuite/codeartifact/repositories?region=us-east-1) (for disaster recovery: [AWS Code Artifact in us-west-2](https://us-west-2.console.aws.amazon.com/codesuite/codeartifact/repositories?region=us-west-2))
  
