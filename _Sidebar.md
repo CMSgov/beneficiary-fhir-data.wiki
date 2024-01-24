@@ -6,6 +6,7 @@
   * Synthetic and Synthea Data
     * [[Synthetic Data Guide]]
     * [[Synthetic Data FAQ]]
+  * [[BFD SAMHSA Filtering]]
 
 <details><summary> For BFD Contributors and Maintainers</summary>
 
