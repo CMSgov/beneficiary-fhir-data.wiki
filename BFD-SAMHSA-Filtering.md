@@ -12,6 +12,8 @@ In accordance with [Federal Law Regarding Drug and Mental Health Diagnosis Confi
 
 BFD applies SAMHSA filtering on both the adjudicated ExplanationOfBenefit endpoint as well as the partially adjudicated Claim and ClaimResponse endpoints by looking for the `excludeSAMHSA` parameter. If the value of `excludeSAMHSA` is `true` on the request, BFD will search specific fields for any SAMHSA related codes and exclude all claims which have those codes in them.
 
+If `excludeSAMHSA` is passed as `false` or the parameter is not included, BFD will include all SAMHSA data in the response.
+
 For adjudicated claims, BFD checks for SAMHSA data in six locations: 
 * DRG codes
 * CPT (HCPCS) codes
