@@ -14,7 +14,6 @@
 - Access to the BFD AWS Account
 - IAM permissions to decrypt sensitive SSM parameters
 - An installation of the AWS CLI that is configured properly for access to the BFD/CMS AWS account
-- An installation of the `ansible` CLI
 - An installation of the `terraform` CLI
   - Using a tool like `tfenv` allows for multiple installations of Terraform and automatic version
     management
