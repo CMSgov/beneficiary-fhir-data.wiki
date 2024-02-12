@@ -36,7 +36,7 @@ Follow this runbook to successfully build and deploy the BFD Services code to ta
 
 5. Ensure no other jobs are currently building or queued up to build; it's also a good practice to check if another developer is performing work in the `Test` environment. This can be done by checking the `Slack` channel `#bfd-builds`. If the `Test` environment is not clear, then one should either postpone the build, or contact the developer to see if they can relinquish their claim to the `Test` environment.
 
-6. While not required, it is convenient to notify BFD developers of the intent to perform a deployment; this can be done by posting a message to the `#bfd-builds` Slack channel.
+6. While not required, it is convenient to notify BFD developers of the intent to perform a deployment; this can be done by posting a message to the `#bfd-builds` Slack channel. NOTE: This message should also be posted for the other environments such as `prod-sbx` & `prod`.
     - post message: `/dibs on test` to stake claim to the test environment.
     - post message: `/dibs off test` to release claim to the test environment.
 
