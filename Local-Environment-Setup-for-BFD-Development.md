@@ -58,6 +58,18 @@ You'll need to configure your maven toolchain to point to your recently installe
 >        </toolchain>
 >     </toolchains>
 
+### gRPC
+
+If you're on a Mac with Apple Silicon, you may run into some build issues with gRPC.
+
+At the time of writing this, [grpc-java currently doesn't publish native binaries for aarch64](https://github.com/grpc/grpc-java/issues/7690). 
+As a result, the x64 binaries will be downloaded even though it may say aarch64 in the executable name.
+To ensure you can run these, make sure you have Rosetta installed. You can install Rosetta via the CLI like this:
+
+```sh
+softwareupdate --install-rosetta
+```
+
 ### Python
 
 Python is a programming language used in ancillary BFD scripting and tool installations.
