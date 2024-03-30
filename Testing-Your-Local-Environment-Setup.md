@@ -31,13 +31,13 @@ This will apply the latest schema to your database and it should be ready to ing
 1. To load one test beneficiary, with your container database running, change directories into `apps/bfd-pipeline/bfd-pipeline-ccw-rif` and run:
 
     ```sh
-    mvn -Dits.db.url="jdbc:postgresql://localhost:5432/fhirdb" -Dits.db.username=bfd -Dits.db.password=InsecureLocalDev -Dit.test=RifLoaderIT#loadSampleA clean verify
+    mvn -Dits.db.url="jdbc:postgresql://localhost:5432/bfd" -Dits.db.username=bfd -Dits.db.password=InsecureLocalDev -Dit.test=RifLoaderIT#loadSampleA clean verify
     ```
 
     This will kick off the integration test `loadSampleA`. After the job completes, you can verify that it ran properly with:
 
     ```sh
-    docker exec bfd-db psql 'postgresql://bfd:InsecureLocalDev@localhost:5432/fhirdb' -c 'SELECT "bene_id" FROM "beneficiaries" LIMIT 1;'
+    docker exec bfd-db psql 'postgresql://bfd:InsecureLocalDev@localhost:5432/bfd' -c 'SELECT "bene_id" FROM "beneficiaries" LIMIT 1;'
     ```
 
 1. Now it's time to start the server up. Change to `apps/utils/scripts`. If this is your first time running this script, you will be prompted to set a couple environment variables:
