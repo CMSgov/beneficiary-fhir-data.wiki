@@ -71,14 +71,14 @@
    ```
 
 6. Ensure you are authenticated with AWS and are able to run AWS CLI commands
-7. Open the encrypted yaml `mgmt.eyaml` for editing using the `edit-eyaml.sh` script using the
-   commands below. This will decrypt the encrypted `mgmt.eyaml` file and open it in your defined
+7. Open the encrypted yaml `mgmt.yaml` for editing using the `edit-yaml.sh` script using the
+   commands below. This will decrypt the encrypted `mgmt.yaml` file and open it in your defined
    `EDITOR`. The script will wait until the file is _closed_ by your editor, at which point it will
-   re-encrypt `mgmt.eyaml` with your changes and save it
+   re-encrypt `mgmt.yaml` with your changes and save it
 
    ```bash
-   chmod +x scripts/edit-eyaml.sh
-   scripts/edit-eyaml.sh mgmt
+   chmod +x scripts/edit-yaml.sh
+   scripts/edit-yaml.sh mgmt
    ```
 
 8. You will see many keys grouped together in the format shown below. In the example below, `....`
@@ -108,7 +108,7 @@
    `ssh_default_access`, and `ssh_default_sudoer` values (depending on their required level of
    access) to the end of the block associated with SSH. Remember, you will need the user's EUA as it
    is part of the SSM parameter's path
-10. Close the file. This should immediately update the encrypted `mgmt.eyaml` with your new changes
+10. Close the file. This should immediately update the encrypted `mgmt.yaml` with your new changes
 11. Return to the `mgmt` module:
 
     ```bash
@@ -152,12 +152,12 @@
     terraform plan
     ```
 
-18. Similarly to step #7, use the `edit-eyaml.sh` to open the corresponding environment's `.eyaml`
+18. Similarly to step #7, use the `edit-yaml.sh` to open the corresponding environment's `.yaml`
     in your defined `EDITOR`:
 
     ```bash
-    chmod +x scripts/edit-eyaml.sh
-    scripts/edit-eyaml.sh <prod|prod-sbx|test>
+    chmod +x scripts/edit-yaml.sh
+    scripts/edit-yaml.sh <prod|prod-sbx|test>
     ```
 
 19. Find the block of SSM keys corresponding to SSH, or, if the block of keys do not yet exist,
@@ -273,14 +273,14 @@
    ```
 
 6. Ensure you are authenticated with AWS and are able to run AWS CLI commands
-7. Open the encrypted yaml `mgmt.eyaml` for editing using the `edit-eyaml.sh` script using the
-   commands below. This will decrypt the encrypted `mgmt.eyaml` file and open it in your defined
+7. Open the encrypted yaml `mgmt.yaml` for editing using the `edit-yaml.sh` script using the
+   commands below. This will decrypt the encrypted `mgmt.yaml` file and open it in your defined
    `EDITOR`. The script will wait until the file is _closed_ by your editor, at which point it will
-   re-encrypt `mgmt.eyaml` with your changes and save it
+   re-encrypt `mgmt.yaml` with your changes and save it
 
    ```bash
-   chmod +x scripts/edit-eyaml.sh
-   scripts/edit-eyaml.sh mgmt
+   chmod +x scripts/edit-yaml.sh
+   scripts/edit-yaml.sh mgmt
    ```
 
 8. You will see many keys grouped together in the format shown below. In the example below, `....`
@@ -314,7 +314,7 @@
    2. Set `ssh_default_access` to `false`. This will disable _default_ access, so you will still
       need to follow the proceeding steps to modify `ssh_access` in all established environments
       to remove their access completely
-10. Close the file. This should immediately update the encrypted `mgmt.eyaml` with your new changes
+10. Close the file. This should immediately update the encrypted `mgmt.yaml` with your new changes
 11. Return to the `mgmt` module:
 
     ```bash
@@ -356,12 +356,12 @@
     terraform plan
     ```
 
-18. Similarly to step #7, use the `edit-eyaml.sh` to open the corresponding environment's `.eyaml`
+18. Similarly to step #7, use the `edit-yaml.sh` to open the corresponding environment's `.yaml`
     in your defined `EDITOR`:
 
     ```bash
-    chmod +x scripts/edit-eyaml.sh
-    scripts/edit-eyaml.sh <prod|prod-sbx|test>
+    chmod +x scripts/edit-yaml.sh
+    scripts/edit-yaml.sh <prod|prod-sbx|test>
     ```
 
 19. Find the block of SSM keys corresponding to SSH, or, if the block of keys do not yet exist, you
