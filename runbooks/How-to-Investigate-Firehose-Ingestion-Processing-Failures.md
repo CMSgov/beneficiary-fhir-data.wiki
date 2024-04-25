@@ -30,10 +30,7 @@ sub-paragraphs. Since this is a living document, this section should be added to
 In this process, the Lambda that _transforms_ the incoming data before submitting it to the Delivery
 Stream is responsible for determining whether the incoming data is able to be processed or not. As
 of writing there is only a single Lambda used by BFD Insights that transforms, or _processes_, data
-prior to Delivery Stream submission, and this Lambda's source code is available (relative to
-repository root) at
-`insights/terraform/projects/bfd/api-requests/lambda_src/bfd-cw-to-flattened-json.py`. This Lambda
-is based upon the AWS-provided `kinesis-firehose-cloudwatch-logs-processor-python` Lambda Blueprint
+prior to Delivery Stream submission. This Lambda is supported by [bfd-cw-to-flattened-json.py](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/ops/terraform/services/server/insights/api-requests/lambda_src/bfd-cw-to-flattened-json.py) which encodes the function's logic. Additionally, it's based on the AWS-provided `kinesis-firehose-cloudwatch-logs-processor-python` Lambda Blueprint
 and it is likely that future BFD Insights Lambdas will be based upon the very same Blueprint.
 
 So, for Lambdas based upon the `kinesis-firehose-cloudwatch-logs-processor-python` Lambda Blueprint,
