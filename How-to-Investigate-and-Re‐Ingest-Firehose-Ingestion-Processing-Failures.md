@@ -66,7 +66,7 @@ Note that all `ProcessingFailed` batches from September 2022 through June 2024 h
 - The following Python helper script downloaded locally as `firehose_helper.py`:
 
   <details>
-  <summary>`firehose_helper.py`</summary>
+  <summary>firehose_helper.py</summary>
 
   ```python
   import argparse
@@ -339,17 +339,23 @@ Note that all `ProcessingFailed` batches from September 2022 through June 2024 h
                                   Records=[{"Data": x.compressed_data} for x in batch_part],
                               )
                           except Exception:
-                              print(f"\tPutRecordBatch failed (try #{i + 1}/3), retrying...")
-                              print(traceback.format_exc())
+                              print(
+                                  f"\t{current_part_num}/{total_parts}: PutRecordBatch failed"
+                                  f" (try #{i + 1}/3), retrying..."
+                              )
+                              print("\n\t".join(traceback.format_exc().splitlines()))
 
                               continue
 
                           if not firehose_resp:
                               print(
-                                  f"\tUnable to re-ingest batch partition #{current_part_num} from"
-                                  f" {file}"
+                                  f"\t{current_part_num}/{total_parts}: Unable to re-ingest batch"
+                                  f" partition #{current_part_num} from {file}"
                               )
-                              print("\tWriting failing batch partition to disk for manual processing")
+                              print(
+                                  f"\t{current_part_num}/{total_parts}: Writing failing batch"
+                                  " partition to disk for manual processing"
+                              )
 
                               failed_batch_part_file = (
                                   str(file.stem) + f".part{current_part_num}.failed.json"
@@ -358,8 +364,8 @@ Note that all `ProcessingFailed` batches from September 2022 through June 2024 h
                                   json.dumps([{"Data": x.b64_compressed_data} for x in batch_part])
                               )
                               print(
-                                  f"\tWrote failing batch partition to"
-                                  f" {failed_batch_part_file!s}. Continuing..."
+                                  f"\t{current_part_num}/{total_parts}: Wrote failing batch partition"
+                                  f" to {failed_batch_part_file!s}. Continuing..."
                               )
                               break
 
@@ -418,7 +424,6 @@ Note that all `ProcessingFailed` batches from September 2022 through June 2024 h
       main()
 
   ```
-
   </details>
 
 ## Instructions
