@@ -4,24 +4,21 @@ Follow this runbook to successfully build and deploy the BFD Services code to ta
 
 1. Create a new GitHub tag-based Release
 - Visit the [Build Release Job in GitHub Actions](https://github.com/CMSgov/beneficiary-fhir-data/actions/workflows/build-release.yml)
-- Click "Run Workflow" and enter the desired inputs:
-  | Input | Description |
-  |--|--|
-  | Use workflow from | Use `Branch: master` for production deployments |
-  | The branch on which a release is based | Use `master` for production deployments |
-  | Version to be used as tag and release | Enter the version you intend to release today |
-  | Post-release Development version | Enter a _next_ version for development |
-  | AWS Region to upload artifacts to | Use `us-east-1`. Only change in the event of disaster recovery scenarios |
+- Click "Run Workflow". The following overrides are available and are **not required for the vast majority of releases**.
+  Aside from the workflow selection branch, each override has sufficient documentation in the manual dispatch workflow interface as seen by clicking the "Run Workflow" button:
+  | Override             | Description                                                                                                                                              |
+  |----------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+  | "Use workflow from"  | The targeted workflow branch. Defaults to `Branch: master`                                                                                               |
+  | `releaseBranch`      | Defaults to whatever is selected in the above "Use workflow from"                                                                                        |
+  | `releaseVersion`     | Defaults to _promoting_ the SNAPSHOT version found in the [bfd-parent pom.xml](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/pom.xml) |
+  | `developmentVersion` | Defaults to incrementing the `releaseVersion` and appending "SNAPSHOT"                                                                                   |
+  | `awsRegion`          | Defaults to `us-east-1`                                                                                                                                  |
+  | `forceRelease`       | Defaults to creating a GitHub release object for non pre-release builds, identified by appearance of a '-' in the release version                        |
 - Monitor GitHub Actions log output for your Build Release job
-- Upon Completion, this should generate:
-  - a git tag reference that matches the `Version to be used as a tag and release` from above
-  - a [release](https://github.com/CMSgov/beneficiary-fhir-data/releases) based on this git tag reference
-  - reference artifacts attached to the desired GitHub Release
+- Upon Completion, this workflow's output should include:
+  - a git tag reference [appearing here](https://github.com/CMSgov/beneficiary-fhir-data/tags) matching the expected `releaseVersion`
+  - a [GitHub Release](https://github.com/CMSgov/beneficiary-fhir-data/releases) based on this git tag reference with _attached_ reference artifacts, e.g. data dictionary
   - matching versioned deployable artifacts stored in [AWS Code Artifact](https://us-east-1.console.aws.amazon.com/codesuite/codeartifact/repositories?region=us-east-1) (for disaster recovery: [AWS Code Artifact in us-west-2](https://us-west-2.console.aws.amazon.com/codesuite/codeartifact/repositories?region=us-west-2))
- 
-
-  
-
 
 ---------------
 
