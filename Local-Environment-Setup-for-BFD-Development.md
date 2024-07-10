@@ -163,20 +163,53 @@ Postgres is a database tool used for creating/managing the database flavor we us
 
 `brew install postgresql`
 
-### Docker
+### Podman
 
-Docker is used to create containers that run applications in sandboxes. This can be used initially to run your code locally by emulating some of the AWS pieces, and is used by the end-to-end tests to spin up mock servers.
+Podman is used to create containers that run applications in sandboxes. This can be used initially to run your code locally by emulating some of the AWS pieces, and is used by the end-to-end tests to spin up mock servers.
 
-Easy to install here:
-<https://docs.docker.com/desktop/mac/install/>
+You can alternatively use some other container runtime if you'd prefer. But **do not install Docker Desktop as we do not have a license for it.**
 
-Download/run the DMG, and docker will be installed! (Restart your terminal or open a new tab to be able to use docker from the command line after this.)
+#### Installation
+
+[Install Podman](https://podman-desktop.io/docs/installation/macos-install) using the instructions provided.
+We recommend installing from homebrew as that will ensure the package will be kept up-to-date. Installing Podman Desktop is optional if you prefer to use GUI tools.
+
+#### Setup
+
+By default, Podman will run in rootless mode. Unfortunately, this doesn't seem to be compatible with our setup.
+
+Disable rootless mode by running `podman machine set --rootful`.
+
+You will also need to enable Docker compatibility mode. Install [`podman-mac-helper`](https://podman-desktop.io/docs/migrating-from-docker/using-podman-mac-helper) and follow the instructions listed.
+
+You also need to create a script so that `docker` commands will be correctly routed to `podman`. Create a script called `docker` with the following contents and make sure it's on your `PATH`:
+
+```bash
+#!/usr/bin/env bash
+
+podman "$@"
+```
 
 Let's setup the docker database container which will be helpful in local development.
 
 Postgres is the database variety used in BFD.
 
 We can set up a Postgres database with the create-bfd-db script located in the bfd repo under apps/utils/scripts to create the db. Apply the latest schema to the db with the run-db-migrator script afterwards. This is not needed to run tests or do local development, only if you need to set up a local server for specific manual testing. Our end-to-end tests will automatically create their own DB container when they run.
+
+### localstack
+
+You will need to have [localstack](https://www.localstack.cloud) running if you wish to run the application completely locally with no connections into AWS. See [installation instructions](https://docs.localstack.cloud/getting-started/installation).
+
+If you're using Podman, the normal `localstack start` command won't quite work properly. Create a script with the following contents and save it somewhere on your `PATH`
+
+```sh
+#!/usr/bin/env bash
+
+podman run --rm --name localstack_main -p 4566:4566 -p 4571:4571 -e DEFAULT_REGION=us-east-1 -e DEBUG=1  -e TEST_AWS_ACCOUNT_ID=000000000000  --privileged localstack/localstack
+```
+
+If you want to easily use the AWS CLI with localstack, you may want to install [awslocal](https://formulae.brew.sh/formula/awscli-local).
+This is a simple wrapper around the AWS CLI that will route requests to localstack. Instead of `aws <command>`, just run `awslocal <command>`.
 
 ### Ansible
 
