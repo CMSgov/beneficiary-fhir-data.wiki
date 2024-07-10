@@ -205,7 +205,13 @@ If you're using Podman, the normal `localstack start` command won't quite work p
 ```sh
 #!/usr/bin/env bash
 
-podman run --rm --name localstack_main -p 4566:4566 -p 4571:4571 -e DEFAULT_REGION=us-east-1 -e DEBUG=1  -e TEST_AWS_ACCOUNT_ID=000000000000  --privileged localstack/localstack
+podman run --rm --name localstack_main -p 4566:4566 -p 4571:4571 \
+        -e DEBUG=1 \
+        -e TEST_AWS_ACCOUNT_ID=000000000000 \
+        -e DOCKER_HOST=unix:///var/run/docker.sock \
+        -v /var/run/docker.sock:/var/run/docker.sock \
+        --privileged \
+        localstack/localstack
 ```
 
 If you want to easily use the AWS CLI with localstack, you may want to install [awslocal](https://formulae.brew.sh/formula/awscli-local).
