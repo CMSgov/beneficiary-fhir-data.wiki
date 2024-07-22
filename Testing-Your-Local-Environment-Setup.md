@@ -37,7 +37,7 @@ This will apply the latest schema to your database and it should be ready to ing
     This will kick off the integration test `loadSampleA`. After the job completes, you can verify that it ran properly with:
 
     ```sh
-    docker exec bfd-db psql 'postgresql://bfd:InsecureLocalDev@localhost:5432/bfd' -c 'SELECT "bene_id" FROM "ccw.beneficiaries" LIMIT 1;'
+    docker exec bfd-db psql 'postgresql://bfd:InsecureLocalDev@localhost:5432/bfd' -c 'SELECT bene_id FROM ccw.beneficiaries LIMIT 1;'
     ```
 
 1. Now it's time to start the server up. Change to `apps/utils/scripts`. If this is your first time running this script, you will be prompted to set a couple environment variables:
