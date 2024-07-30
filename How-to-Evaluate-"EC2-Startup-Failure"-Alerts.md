@@ -15,7 +15,7 @@
 aws logs filter-log-events --log-group-name /aws/ec2/var/log/cloud-init-output.log --filter-pattern "%failed=[1-9]%" --start-time $(( $(( $(date +%s) - 3600 )) * 1000 )) | jq  '[ .events[] | { logStreamName, message }]' | jq '.[].logStreamName' | sed 's/"//g' | awk -F'.' '{ print $1; }' | sed 's/-/./g' | awk -F'.' '{printf "%d.%d.%d.%d\n",$2,$3,$4,$5;}' | while read ipaddr; do   echo "$ipaddr"; aws ec2 describe-instances --filters "Name=network-interface.addresses.private-ip-address,Values=$ipaddr"; done;
 `
 
-Note: The above command will output a detailed JSON object of all of the EC2 instances, preceded by the assigned private IPv4 address, that failed any startup scripts within the past hour (adjust '3600' seconds accordingly if necessary); if the JSON object is nothing more than "Reservations[]" then the instance was automatically terminated.
+Note: The above command queries log group /aws/ec2/var/log/cloud-init-output.log for the past hour ((date +%s) - 3600) for specified filter pattern that matches the associated Alert pattern. That result set interpolates from the log stream name to the private IPv4 address of the EC2 instance and issues a corresponding describe-instances query. If the JSON response is nothing more than "Reservations[]" then the instance was automatically terminated.
 
 ### Investigation
 1. Review the Cloudwatch log stream associated with each specified Private IPv4 address in order to determine which AMI profile was leveraged for deployment.
