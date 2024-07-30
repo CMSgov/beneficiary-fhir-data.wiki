@@ -1,12 +1,5 @@
-### Glossary
 
-***
-Term | Definition
-Established Environment | Any of prod, prod-sbx, or test
-
-***
-
-## PreRequisites
+## Pre-Requisites
 * Access to CMS VPN
 * Access to BFD/CMS AWS account(s)
 * Installation of AWS CLI, properly configured for access to BFD/CMS AWS account
