@@ -30,9 +30,9 @@ For prod/prod-sbx loads, we need to publish the results to our consumers, so som
 2. Ensure you have Python3 installed, and also psycopg2 and boto3 (Python libraries) installed, as the script will need them
 3. Ensure you're connected to the VPN, as you'll need access to the database to run the script
 4. Run the script locally. It takes three parameters:
-        - bene_id_start: this is the bene id the generation started at, which will be printed in the Jenkins log when you run the job
-        - bene_id_end: this is the bene id the generation ended at, which will be printed in the Jenkins log when you run the job
-        - output location: the local directory the characteristics file should be written to
+    - `bene_id_start`: this is the bene id the generation started at, which will be printed in the Jenkins log when you run the job
+    - `bene_id_end`: this is the bene id the generation ended at, which will be printed in the Jenkins log when you run the job
+    - `output_path`: the local directory the characteristics file should be written to
 5. Once the script runs, a file should be output called characteristics.csv at the location you specified in parameter 3
 6. Create a folder in the bfd project under apps/bfd-model/bfd-model-rif-samples/dev/synthea_releases with the date of generation, and add this file to that location, then open a PR to merge this change so that the file is publicly available to our partners
 7. Next we need to update the github wiki page: [Synthetic Data Guide](https://github.com/CMSgov/beneficiary-fhir-data/wiki/Synthetic-Data-Guide)
