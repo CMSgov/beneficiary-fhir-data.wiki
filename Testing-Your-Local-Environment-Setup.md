@@ -31,7 +31,7 @@ This will apply the latest schema to your database and it should be ready to ing
 1. To load one test beneficiary, with your container database running, change directories into `apps/bfd-pipeline/bfd-pipeline-ccw-rif` and run:
 
     ```sh
-    mvn -Dits.db.url="jdbc:postgresql://localhost:5432/bfd" -Dits.db.username=bfd -Dits.db.password=InsecureLocalDev -Dit.test=RifLoaderIT#loadSampleA clean verify
+    mvn -Dits.db.url="jdbc:postgresql://localhost:5432/bfd" -Dits.db.username=bfd -Dits.db.password=InsecureLocalDev -Dit.test=RifLoaderIT#loadSampleA -Dmaven.build.cache.enabled=false clean verify
     ```
 
     This will kick off the integration test `loadSampleA`. After the job completes, you can verify that it ran properly with:
