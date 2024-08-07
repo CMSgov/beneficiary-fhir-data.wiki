@@ -1,4 +1,4 @@
-**Note: this procedure should only be ran on an ephemeral environment**
+# **WARNING: this procedure causes data loss and should only be ran on an ephemeral environment**
 
 It may be useful to test pipeline updates in an ephemeral environment to ensure everything is functioning properly.
 
