@@ -86,6 +86,7 @@ function rds-sql {
   PGDATABASE=fhirdb
   PGSSLROOTCERT="${HOME}/.config/global-bundle.pem"
   PGSSLMODE=verify-full
+  PGGSSENCMODE=disable
 
   if PGPASSWORD="$(aws-vault exec "${BFD_ENV}-rds" -- aws rds generate-db-auth-token --hostname "$PGHOST" --port "$PGPORT" --username "$PGUSER")"; then
     export BFD_ENV PGHOST PGPORT PGUSER PGPASSWORD PGDATABASE PGSSLROOTCERT #PGSSLMODE
