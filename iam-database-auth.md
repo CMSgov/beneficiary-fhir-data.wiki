@@ -31,19 +31,21 @@ region=us-east-1
 cli_pager=
 
 [profile bfd]
-include_profile=default
 
 [profile test-rds]
 role_arn=arn:aws:iam::${AWS_ACCOUNT_ID}:role/bfd-fhirdb-test-auth
-include_profile=bfd
+role_session_name=${CMS_EUA_ID}
+source_profile=bfd
 
 [profile prod-sbx-rds]
-include_profile=bfd
 role_arn=arn:aws:iam::${AWS_ACCOUNT_ID}:role/bfd-fhirdb-prod-sbx-auth
+role_session_name=${CMS_EUA_ID}
+source_profile=bfd
 
 [profile prod-rds]
-include_profile=bfd
 role_arn=arn:aws:iam::${AWS_ACCOUNT_ID}:role/bfd-fhirdb-prod-auth
+role_session_name=${CMS_EUA_ID}
+source_profile=bfd
 EOF
 fi
 ```
