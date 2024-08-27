@@ -12,20 +12,35 @@ Installation of jq, sed, awk
 Save the following bash script with execute permissions to your local environment after connecting to CMS VPN:
 
 `#!/bin/bash`
+
 `## set Cloudwatch Metrics Query`
+
 `LAMBDAERRORMETRICSRCH=$(`
+
 `cat  <<EOF`
+
 `[ { "Id": "e1", "Expression": "SEARCH('{AWS/Lambda,FunctionName} (\"Errors\")', 'Sum', 300)", "Label": "Expression1", "ReturnData": true } ]`
+
 `EOF`
+
 `)`
+
 `## set start and end time window for Metrics Query`
+
 `STARTTS=$(date -u -v-1d "+%Y-%m-%dT%H:%M:%S")`
+
 `ENDTS=$(date -u "+%Y-%m-%dT%H:%M:%S")`
+
 `## set temp file for JQ summary of Metrics Query and set trap for exit on failure`
+
 `JQRYEX=$(mktemp -q /tmp/jqry.XXXXXX.jq || exit 1)`
+
 `trap 'rm -f -- "${JQRYEX}"' EXIT`
+
 `## construct JQ expression`
+
 `cat > ${JQRYEX}  <<EOF2`
+
 `.MetricDataResults`
 `| map({`
   `Lambda: (.Label | ltrimstr("Expression1 ")),`
