@@ -11,19 +11,43 @@
     - `UPDATE_END_STATE_S3`: In order to avoid collisions in fields which have unique database constraints, we keep a file called "end state" in S3. This file keeps track of the current last generated value of all synthetic constrained fields so we can continue incrementing them in the next load without conflicting with previous values. If this checkbox is checked, it will update the file with the load's new latest state.
         - Basically this should always be checked if you intend to load the generated data into any environment. The only time this should not be checked is if you're _reloading_ data that exists (using idempotent mode in the pipeline) or creating a "test batch" to verify something but do not intend to load the data into BFD.
 4. Once the parameters are as you'd like then, click Build to begin the process
-5. The Jenkins pipeline will begin going through the steps to generate the data
-6. Once the data is generated, the output will be automatically uploaded to S3 in the [Output Directory](https://s3.console.aws.amazon.com/s3/buckets/bfd-mgmt-synthea?region=us-east-1&prefix=generated/&showversions=false)
-7. To load this data into an environment, some manual steps are currently required (everything can be done from the AWS console)
-    - Find your generated data in the output directory in S3. It should have the date and time it was created on the S3 'folder'
-    - Within your generated data, follow the directory down into output/bfd/
-    - Create a folder in the environment's ETL Synthetic/Incoming with the timestamp found in the manifest.xml file for this load
-    - Copy the csv files and manifest (ignore folders if any for now) into the timestamped folder(s) you just created
-      - You can ignore the following when copying, as these files are not needed: end state properties, export summary, npi.tsv
-    - Lastly, once all the files are copied to the timestamped folder in each environment you wish you load, edit the names of the manifest files in the timestamped folders to be "0_manifest.xml" instead of "manifest.xml". This signals to the pipeline to try loading the files.
-      - This a safety mechanism to ensure that all the files have been copied before attempting to load, to ensure loading does not begin while file transfer is still occurring
-    - If you generated any future data, you'll see a number of folders at the top of output/bfd/ with timestamps
-      - If you wish to have your synthetic data "update" weekly, move these folders into the appropriate environment's ETL Synthetic/Incoming folder in AWS
-
+5. Once the data is generated, the output will be automatically uploaded to S3 in the [Output Directory](https://s3.console.aws.amazon.com/s3/buckets/bfd-mgmt-synthea?region=us-east-1&prefix=generated/&showversions=false)
+6. To load a generated dataset into an environment, the following instructions apply but depend on whether the selected dataset was generated with a zero vs non-zero `NUM_FUTURE_MONTHS` figure
+  - For _simple_ datasets (those generated with `NUM_FUTURE_MONTHS` set to 0), use [the load-dataset.sh script](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/ops/ccs-ops-misc/synthetic-data/scripts/synthea-manual/load-dataset.sh) to load the data in a single step. Loading the data with invocations of `./load-dataset.sh <target-bucket> <dataset>` will look like `./load-dataset.sh bfd-3460-prod-etl20240603193725757700000001 generated-2024-08-06_12-07-34/`
+  - For datasets containing _rolling claims_ or _recurring beneficiaries_ (generated with a `NUM_FUTURE_MONTHS` figure greater than 0), loading datasets is only a little more involved:
+    1. Verify (with the `--dryrun` flag) that the output of the following `aws s3 sync` between the specific folder for your dataset and the target ETL bucket is as you'd expect it:
+    ```sh
+    # Replace the <dataset> with the generated-yyyy-MM-dd_HH-mm-ss formatted folder name
+    # Replace <target-bucket> with the desired ETL bucket name
+    aws s3 sync "s3://bfd-mgmt-synthea/generated/<dataset>/output/" \
+      s3://<target-bucket>/Synthetic/Incoming/ \
+      --exclude "end_state*" \
+      --exclude "missing_codes.csv" \
+      --exclude "npi.tsv" \
+      --exclude "export_summary.csv" \
+      --exclude "bfd*" \
+      --exclude "metadata*" \
+      --dryrun
+    ```
+    2. Once verified, run the same command as above **without** the `--dryrun` flag:
+    ```sh
+    aws s3 sync "s3://bfd-mgmt-synthea/generated/<dataset>/output/" \
+      s3://<target-bucket>/Synthetic/Incoming/ \
+      --exclude "end_state*" \
+      --exclude "missing_codes.csv" \
+      --exclude "npi.tsv" \
+      --exclude "export_summary.csv" \
+      --exclude "bfd*" \
+      --exclude "metadata*"
+    ```
+    3. When this is complete, identify the earliest timestamped folder for this dataset in the target ETL bucket. This will contain both claims data **and** beneficiary demographics data that subsequent separated data loads from this dataset will depend on. 
+    4. Rename (move) the `manifest.xml` object contained within the identified earliest timestamped folder to `0_manifest.xml`. This sets the conditions for the ETL process to proceed in the given environment, e.g.
+    ```sh
+    # Replace <target-bucket> with the ETL bucket name you've partially loaded the data into from the previous steps
+    # Replace <earliest-timestamped-dataset-folder> with the earliest, yyyy-MM-ddTHH:mm:ssZ formatted folder in this dataset
+    aws s3 mv s3://<target-bucket>/Synthetic/Incoming/<earliest-timestamped-dataset-folder>/manifest.xml \
+      s3://<target-bucket>/Synthetic/Incoming/<earliest-timestamped-dataset-folder>/0_manifest.xml
+    ```
 ## Prod Load Additional Steps
 
 For prod/prod-sbx loads, we need to publish the results to our consumers, so some additional steps are required.
