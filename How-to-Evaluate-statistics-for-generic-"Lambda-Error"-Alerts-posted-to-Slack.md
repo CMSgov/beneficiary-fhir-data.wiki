@@ -41,8 +41,8 @@ Save the following bash script with execute permissions to your local environmen
 
 `cat > ${JQRYEX}  <<EOF2`
 
-`.MetricDataResults`
-`| map({`
+`.MetricDataResults
+| map({`
   `Lambda: (.Label | ltrimstr("Expression1 ")),`
   `HitsInUTC: [`
    `.Timestamps as \$ts`
