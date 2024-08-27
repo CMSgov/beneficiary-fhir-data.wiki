@@ -1,9 +1,9 @@
 ## Pre-Requisites
 
-Access to CMS VPN
-Access to BFD/CMS AWS account(s)
-Installation of AWS CLI, properly configured for access to BFD/CMS AWS account
-Installation of jq
+* Access to CMS VPN
+* Access to BFD/CMS AWS account(s)
+* Installation of AWS CLI, properly configured for access to BFD/CMS AWS account
+* Installation of jq
 
 ## Instructions
 
