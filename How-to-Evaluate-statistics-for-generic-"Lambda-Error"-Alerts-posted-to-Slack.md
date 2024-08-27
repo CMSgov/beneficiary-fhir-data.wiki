@@ -42,25 +42,32 @@ Save the following bash script with execute permissions to your local environmen
 `cat > ${JQRYEX}  <<EOF2`
 
 `.MetricDataResults
-| map({`
-  `Lambda: (.Label | ltrimstr("Expression1 ")),`
-  `HitsInUTC: [`
-   `.Timestamps as \$ts`
-   `| .Values as \$vals`
-   `| [`
-       `range(0; \$ts | length)`
-       `| select (\$vals[.] > 0)`
-       `| { (\$ts[.]) : \$vals[.]}`
-     `] | add`
-  `]`
- `})`
-`| .[] | select(.HitsInUTC[])`
+| map({
+  Lambda: (.Label | ltrimstr("Expression1 ")),
+  HitsInUTC: [
+   .Timestamps as \$ts
+   | .Values as \$vals
+   | [
+       range(0; \$ts | length)
+       | select (\$vals[.] > 0)
+       | { (\$ts[.]) : \$vals[.]}
+     ] | add
+  ]
+ })
+| .[] | select(.HitsInUTC[])`
+
 `EOF2`
+
 `## Query Cloudwatch Metrics`
+
 `aws cloudwatch get-metric-data --metric-data-queries "${LAMBDAERRORMETRICSRCH}" --start-time "${STARTTS}" --end-time "${ENDTS}" --output json | jq -f ${JQRYEX} | jq -s .`
+
 `## temp file cleanup`
+
 `rm -f -- "${JQRYEX}"`
+
 `trap - EXIT`
+
 `exit`
 
 Note: The above script queries the AWS/Lambda Cloudwatch Metrics for the past 24 hours (date -u -v-1d "+%Y-%m-%dT%H:%M:%S"). That result set is filtered and sorted by the corresponding JQ query (JQRYEX) for output to be evaluated by the engineer.
