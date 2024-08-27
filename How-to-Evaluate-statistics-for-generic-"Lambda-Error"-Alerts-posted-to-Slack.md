@@ -3,7 +3,7 @@
 Access to CMS VPN
 Access to BFD/CMS AWS account(s)
 Installation of AWS CLI, properly configured for access to BFD/CMS AWS account
-Installation of jq, sed, awk
+Installation of jq
 
 ## Instructions
 
