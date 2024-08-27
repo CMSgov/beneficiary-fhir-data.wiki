@@ -72,6 +72,6 @@ Save the following bash script with execute permissions to your local environmen
 
 Note: The above script queries the AWS/Lambda Cloudwatch Metrics for the past 24 hours (date -u -v-1d "+%Y-%m-%dT%H:%M:%S"). That result set is filtered and sorted by the corresponding JQ query (JQRYEX) for output to be evaluated by the engineer.
 
-Investigation
+### Investigation
 
 Execute the saved script and proceed with further detailed investigation as warranted; feel free to customize as needed.
