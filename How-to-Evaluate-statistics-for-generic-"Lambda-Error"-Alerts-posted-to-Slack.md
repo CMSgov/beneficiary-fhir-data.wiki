@@ -25,9 +25,19 @@ Save the following bash script with execute permissions to your local environmen
 
 `)`
 
+`DAYSTOREVIEW=1`
+
+`if [ ! -z $1 ] && [ $1 -gt 0 ]`
+
+`then`
+
+`  DAYSTOREVIEW=$1`
+
+`fi`
+
 `## set start and end time window for Metrics Query`
 
-`STARTTS=$(date -u -v-1d "+%Y-%m-%dT%H:%M:%S")`
+`STARTTS=$(date -u -v-${DAYSTOREVIEW}d "+%Y-%m-%dT%H:%M:%S")`
 
 `ENDTS=$(date -u "+%Y-%m-%dT%H:%M:%S")`
 
