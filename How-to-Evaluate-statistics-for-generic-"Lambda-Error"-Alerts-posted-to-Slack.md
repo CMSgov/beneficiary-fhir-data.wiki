@@ -7,7 +7,7 @@
 
 ## Instructions
 
-### Determine which alarms have been tripped within the past 24h:
+### Determine which alarms have been tripped within the past N days (24h is default):
 
 Save the following bash script with execute permissions to your local environment after connecting to CMS VPN:
 
@@ -88,8 +88,14 @@ Save the following bash script with execute permissions to your local environmen
 
 `exit`
 
-Note: The above script queries the AWS/Lambda Cloudwatch Metrics for the past 24 hours (date -u -v-1d "+%Y-%m-%dT%H:%M:%S"). That result set is filtered and sorted by the corresponding JQ query (JQRYEX) for output to be evaluated by the engineer.
+Note: The above script queries the AWS/Lambda Cloudwatch Metrics for the specified DAYSTOREVIEW (date -u -v-${DAYSTOREVIEW}d "+%Y-%m-%dT%H:%M:%S"). That result set is filtered and sorted by the corresponding JQ query (JQRYEX) for output to be evaluated by the engineer.
 
 ### Investigation
 
-Execute the saved script and proceed with further detailed investigation as warranted; feel free to customize as needed.
+Execute the saved script and proceed with further detailed investigation as warranted; feel free to customize as needed; optionally, add an argument for the number of days passed for which to evaluate alarms.
+
+### Example 1: 1 day of metrics
+`$ scripts/lambda-errors-metrics-pull.sh`
+
+### Example 2: 3 days of metrics
+`$ scripts/lambda-errors-metrics-pull.sh 3`
