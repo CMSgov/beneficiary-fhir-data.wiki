@@ -33,7 +33,7 @@ Save the following bash script with execute permissions to your local environmen
 
 `  newarg=$(expr $1 + 0 2>/dev/null)`
 
-  `if [ ! -z "$newarg" ] && [ $newarg -gt 0 ]`
+`  if [ ! -z "$newarg" ] && [ $newarg -gt 0 ]`
 
 `  then`
 
