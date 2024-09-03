@@ -27,11 +27,19 @@ Save the following bash script with execute permissions to your local environmen
 
 `DAYSTOREVIEW=1`
 
-`if [ ! -z $1 ] && [ $1 -gt 0 ]`
+`if [ $# -ne 0 ]`
 
 `then`
 
-`  DAYSTOREVIEW=$1`
+`  newarg=$(expr $1 + 0 2>/dev/null)`
+
+  `if [ ! -z "$newarg" ] && [ $newarg -gt 0 ]`
+
+`  then`
+
+`    DAYSTOREVIEW=$newarg`
+
+`  fi`
 
 `fi`
 
