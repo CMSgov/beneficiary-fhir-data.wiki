@@ -92,7 +92,7 @@ Note: The above script queries the AWS/Lambda Cloudwatch Metrics for the specifi
 
 ### Investigation
 
-Execute the saved script and proceed with further detailed investigation as warranted; feel free to customize as needed; optionally, add an argument for the number of days passed for which to evaluate alarms.
+Execute the saved script and proceed with further detailed investigation as warranted; feel free to customize as needed; optionally, add an argument for the number of historical days from current day for which to evaluate alarms.
 
 ### Example 1: 1 day of metrics
 `$ scripts/lambda-errors-metrics-pull.sh`
