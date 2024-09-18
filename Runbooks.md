@@ -14,7 +14,7 @@ Table of Contents
 * [How to Resolve SNYK Report Findings](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Resolve-Snyk-Report-Findings)
 * [How to Detach BFD Server Instances for Development or Debugging](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Detach-BFD-Server-Instances-for-Development-or-Debugging)
 * [How to Perform a BFD Deployment](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-do-a-Deployment)
-* [How to Manage SonarQube Service Account](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Manage-Sonarqube-Service-Account)
+* [How to Manage the SonarQube Service Account](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Manage-the-Sonarqube-Service-Account)
 * [How to Load Cloudwatch Historical Data](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Load-Cloudwatch-Historical-Data)
 * [How to Add or Remove Users' SSH Access](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Add-or-Remove-User-SSH-Access)
 * [Recreating server-regression QuickSight Dashboards](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Create-Server-Regression-Dashboards)
