@@ -34,3 +34,36 @@ As a result, `test` can also be used as a performance testing environment.
 ## Ephemeral Environments
 
 ### Constraints
+
+Ephemeral environments leverage one of the established environments as the baseline to evaluate updates. Ephemeral environments are created via terraform workspaces. For instance, if Jira ticket 1001 needed to evaluate the impact of a core infrastructure change for BFD-Server, starting from `prod-sbx`, the process to create a corresponding ephemeral environment would be the following, if the current working branch was `BFD-1001`:
+
+```
+cd ops/terraform/services/base
+terraform workspace new 1001-prod-sbx
+terraform workspace select 1001-prod-sbx
+terraform plan && terraform apply
+cd ../common
+terraform workspace new 1001-prod-sbx
+terraform workspace select 1001-prod-sbx
+terraform plan && terraform apply
+cd ../server
+terraform workspace new 1001-prod-sbx
+terraform workspace select 1001-prod-sbx
+terraform plan && terraform apply
+
+```
+
+For destroying the same Ephemeral environment, the abbreviated process would be executed in reverse:
+
+```
+cd ops/terraform/services/server
+terraform workspace select 1001-prod-sbx
+terraform destroy
+cd ../common
+terraform workspace select 1001-prod-sbx
+terraform destroy
+cd ../base
+terraform workspace select 1001-prod-sbx
+terraform destroy
+
+```
