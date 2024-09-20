@@ -59,11 +59,17 @@ For destroying the same Ephemeral environment, the abbreviated process would be 
 cd ops/terraform/services/server
 terraform workspace select 1001-prod-sbx
 terraform destroy
+terraform workspace select test
+terraform workspace delete 1001-prod-sbx
 cd ../common
 terraform workspace select 1001-prod-sbx
 terraform destroy
+terraform workspace select test
+terraform workspace delete 1001-prod-sbx
 cd ../base
 terraform workspace select 1001-prod-sbx
 terraform destroy
+terraform workspace select test
+terraform workspace delete 1001-prod-sbx
 
 ```
