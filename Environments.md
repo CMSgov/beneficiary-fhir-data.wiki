@@ -73,3 +73,18 @@ terraform workspace select test
 terraform workspace delete 1001-prod-sbx
 
 ```
+
+### Exceptional Cleanup
+
+If fundamental IaC changes are implemented beneath longer-lived ephemeral environments, it is inevitable that latest changes will introduce incompatibilities and prevent `terraform`'s three-way diff to function correctly.
+
+For any problem in an ephemeral terraservice where starting over from the latest, good configuration is the best approach: 
+
+1. Set working directory inside of the terraservice directory of interest, with the desired workspace selected
+2. `git checkout master` (or similar, e.g. rebase, merge, etc) to use the latest changes from the trunk
+3. `rm *.tf` to prepare a signal to terraform that you're no longer managing any resources stored in the remote state
+4. `git checkout terraform.tf` to restore the provider configurations, etc.
+5. delete `default_tags` values from any/all provider blocks in the terraform.tf file
+6. `terraform apply` to destroy all resources tracked by the remote state; unlike executing `terraform destroy` with the IaC present, this method allows one to avoid some of checks that can fail under certain types of changes during the three-way reconciliation between the desired configuration (IaC), the remote state, and the infrastructure.
+7. `git restore .` to restore the IaC for the current terraservice
+8. `terraform apply` to apply the latest changes from IaC
