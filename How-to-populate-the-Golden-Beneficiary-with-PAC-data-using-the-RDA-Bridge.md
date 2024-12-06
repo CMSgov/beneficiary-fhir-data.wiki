@@ -16,6 +16,23 @@ Review and manually adjust the beneficiary data in files like beneficiaries.csv,
 Once the data is ready and the Golden Beneficiary details are updated, run the RDA Bridge to generate the necessary dJSON files for the MCS and FISS claims.
 Follow the documentation on [How to Run rda-bridge](https://github.com/CMSgov/beneficiary-fhir-data/tree/master/apps/bfd-pipeline/bfd-pipeline-rda-bridge) for setup and execution.
 
+This parameters are enough to generate the ndjson files. Other parameters are optional 
+
+```shell
+/run_bridge.sh /Users/42454/Downloads/888888-2 \
+   -o /Users/42454/Downloads/888888-2 \
+   -s 50001 \
+   -z 19001 \
+   -b beneficiaries.csv \
+   -f inpatient.csv \
+   -f outpatient.csv \
+   -f hospice.csv \
+   -f snf.csv \
+   -f hha.csv \
+   -m carrier.csv \
+   -m dme.csv
+```
+
 Note: In command to run the RDA Bridge, ensure that the -s and -z parameter values (for the sequence) are not already used in the rda.claim_message_meta_data.
 
 ### **5. Gzip the dJSON Files**
