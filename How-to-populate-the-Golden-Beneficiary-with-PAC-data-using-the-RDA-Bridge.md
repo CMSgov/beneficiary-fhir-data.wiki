@@ -1,4 +1,4 @@
-# Steps to Generate and Process Synthea Data for Golden Beneficiary
+# Steps to Generate and Process Synthea PAC data for Golden Beneficiary
 
 ###  **1. Generate Data with Synthea**
 Run Synthea to generate beneficiary and claims data for multiple years. You can execute Synthea via Jenkins.
