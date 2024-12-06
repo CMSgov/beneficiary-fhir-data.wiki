@@ -19,10 +19,10 @@ Follow the documentation on [How to Run rda-bridge](https://github.com/CMSgov/be
 This parameters are enough to generate the ndjson files. Other parameters are optional 
 
 ```shell
-/run_bridge.sh /Users/42454/Downloads/888888-2 \
-   -o /Users/42454/Downloads/888888-2 \
-   -s 50001 \
-   -z 19001 \
+./run_bridge.sh path/to/rif/ \
+   -o output/ \
+   -s 10000 \
+   -z 8000 \
    -b beneficiaries.csv \
    -f inpatient.csv \
    -f outpatient.csv \
