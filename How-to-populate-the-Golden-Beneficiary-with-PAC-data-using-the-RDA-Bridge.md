@@ -33,7 +33,7 @@ This parameters are enough to generate the ndjson files. Other parameters are op
    -m dme.csv
 ```
 
-Note: In command to run the RDA Bridge, ensure that the -s and -z parameter values (for the sequence) are not already used in the rda.claim_message_meta_data.
+Note: In command to run the RDA Bridge, ensure that the -s and -z parameter values (for the sequence) are not already used in the `rda.claim_message_meta_data`.
 
 ### **5. Gzip the dJSON Files**
 Once the dJSON files are generated, gzip them using the following command:
