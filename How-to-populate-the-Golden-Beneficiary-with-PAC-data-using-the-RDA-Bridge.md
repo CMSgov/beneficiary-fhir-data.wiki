@@ -8,7 +8,6 @@ The output will be a set of beneficiary and claims files, which are stored in an
 ### **2. Select a Beneficiary for Transformation**
 Choose a beneficiary from the generated files that has a variety of claims (preferably all or most claim types).
 Transform this beneficiary into the Golden Beneficiary by editing their bene_id and MBI across all relevant files.
-Golden Beneficiary Details:
 
 ### **3. Edit Data Manually**
 Review and manually adjust the beneficiary data in files like beneficiaries.csv, claims.csv, etc., to ensure it aligns with the Golden Beneficiary's details.
