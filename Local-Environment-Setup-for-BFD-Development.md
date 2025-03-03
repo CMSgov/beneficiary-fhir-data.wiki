@@ -157,6 +157,288 @@ You will likely be prompted for your local machine password, and 2-factor authen
 
 Note: You'll need to rotate your aws credentials every 90 days; you can do this at any time easily by using `aws-vault rotate bfd`
 
+### KION Programmatic & AWS Access (Vault-Alternative and mandatory for greenfield)
+
+#### Programmatic Access
+> **Note**: Your cloud access role must have access to generate API keys. This is granted by the KION Support team and you can request this via Jira ticket using similar steps found later in this document. 
+
+[CMS Kion Documentation](https://cloud.cms.gov/kion-api-cli-and-programmatic-access) - Programmatic Access Setup
+
+Programmatic access for KION has a few distinct steps. In order for programmatic access to work, you must already have a Cloud access role, the process for receiving one of these is found above. 
+
+#### Setup the Kion CLI
+1. Review and follow the steps on github for setting up the [Kion CLI](https://github.com/kionsoftware/kion-cli)
+
+> **Note**: The kion CLI has several optional steps. It's highly recommended you setup ZSH completion AND a kion configuration file.
+
+Your API key used in the configuration file will expire every 7 days and must be regenerated. A script exists that will do this rotation for you. Steps to generate and rotate your API key will follow these setup instructions.
+
+2. For the KION configuration file, you will need several details. The configuration file should look something like the following:
+```
+kion:
+  url: https://cloudtamer.cms.gov
+  api_key:
+favorites:
+  - name: (Project Name)
+    account: (aws_account_id)
+    region: us-east-1
+    cloud_access_role: (KION Cloud access role name)
+ Setup your AWS credentials file with the following:
+[profile one]
+credential_process = /path/to/kion stak --credential-process --account 121212121212 --car DevOps
+ 
+[profile two]
+credential_process = /path/to/kion favorite --credential-process MyFavorite
+```
+This will automate the process of rotating your short lived access credentials. Kion will generate short lived access credentials for the defined Cloud access role specified under the "–car" command. This will use your KION configuration file and API key to generate the short lived access keys, if your API key is expired, this process will error. These short lived credentials will generate only when the prior set of credentials expire.
+
+3. Run AWS Commands!
+
+
+Example Kion Commands:
+
+
+```
+# open the sandbox AWS console favorited in the config above
+kion fav sandbox
+ 
+# generate and print keys for an AWS account
+kion stak --print --account 121212121212 --car Admin
+ 
+# start a sub-shell authenticated into an account
+kion stak --account 121212121212 --car Admin
+ 
+# start a sub-shell authenticated into an account via an account alias
+# NOTE: that account alias only supports Kion versions 3.9.9 and 3.10.2 and up
+kion stak --alias Prod --car Admin
+ 
+# start a sub-shell using a wizard to select a target account and Cloud Rule
+kion stak
+ 
+# federate into a web console using a wizard to select a target account and Cloud Rule
+# NOTE: that Firefox users will have to approve pop-ups on the first run
+kion console
+ 
+# federate into a web console using an alias
+# NOTE: that Firefox users will have to approve pop-ups on the first run
+# NOTE: that account alias only supports Kion versions 3.9.9 and 3.10.2 and up
+kion console --alias Prod --car Admin
+ 
+# federate into a web console using an account number
+kion console --account 111122223333 --car Admin
+```
+
+#### Generating and Managing API Keys
+
+> **Note**: Your cloud access role must have access to generate API keys. This is granted by the KION Support team and you can request this via Jira ticket using similar steps found later in this document. 
+
+> **Note**: You must be on Zscaler in order to login to Kion
+
+1. Login to [Kion](https://cloudtamer.cms.gov/)
+2. Find your profile and click on it. Locate the "App API Key" option. If this option is not available, none of your current cloud access roles have access to generate api keys.
+3. Click "App API Keys"
+4. Click "Add"
+5. Name your API key something unique to what it is used for. 
+
+
+#### API Key Renewal and Expiration:
+
+API keys will automatically expire every 7 days. This means that your local configuration will work for 1 week and then need an API key refreshed. You can automate this process using a script provided below. We recommend setting this script to run on a CRON schedule as your API key will be removed from your user on the 7th day. This should run on the 6th day ideally. 
+
+
+
+1. Download and inspect the python script below. 
+<details>
+  <summary>Click to expand the Python code</summary>
+
+```python
+# cloudtamer.io app API key rotator
+#
+# This script creates a new API key within cloudtamer.io, and then deletes the
+# previous one.
+#
+# It outputs the new key and it's ID to a local file named ct_apikey_data.json
+# The format in this file is exactly what is returned from cloudtamer.io.
+# Here is a sample:
+# {"id": 38, "key": ""}
+#
+# You can then use jq to parse the API key out of this file, for example:
+# jq .key ct_apikey_data.json | tr -d "\""
+#
+# To run this script the first time, you'll need to create an initial API key and enter it
+# as the value to the initial_apikey variable below.
+#
+# You may also want to edit the api_key_name_prefix variable to be more descriptive for your application.
+
+# Example usage: python3 app_api_key_rotator.py --ct-url $CT_URL --initial-key $OLD --name-prefix $CT_PREFIX --user-id $USER_ID 
+# NEW="$(jq .key ct_apikey_data.json | tr -d "\"")" 
+# echo $NEW
+
+
+import sys
+import json
+import argparse
+import requests
+import datetime
+
+PARSER = argparse.ArgumentParser(description='Rotate cloudtamer app API keys')
+PARSER.add_argument('--ct-url', type=str, required=True, help='URL to cloudtamer, without trailing slash.')
+PARSER.add_argument('--initial-key', type=str, help='The initial key from which to start rotation.')
+PARSER.add_argument('--name-prefix', type=str, help='Prefix added to the API key name.')
+PARSER.add_argument('--user-id', type=str, help='User ID for the user.')
+ARGS = PARSER.parse_args()
+
+def main():
+
+    # init URLs
+    ct_url = ARGS.ct_url
+    create_url = "%s/api/v3/app-api-key" % ct_url
+    existing_keys_url = "%s/api/v3/app-api-key/user/%s" % (ct_url, ARGS.user_id)
+
+    if ARGS.initial_key:
+        initial_apikey = ARGS.initial_key
+        initial_run = True
+
+    # file for storing key data moving forward
+    datafile = 'ct_apikey_data.json'
+    api_data = {}
+
+    # prefix for the created api key names
+    api_key_name_prefix = ARGS.name_prefix
+
+    # If datafile isn't found, assume this is the initial run
+    try:
+        # load current key data
+        with open(datafile) as data:
+            api_data = json.load(data)
+    except:
+        initial_run = True
+        api_data['key'] = initial_apikey
+        print("Initial run")
+
+    # init headers now that the API key has been set
+    headers = {"accept": "application/json", "Authorization": "Bearer " + api_data['key']}
+
+    # need to get the id of this initial key
+    # so that we can delete it
+    if initial_run:
+        keys = []
+
+        response = requests.get(url=existing_keys_url, headers=headers).json()
+
+        if response['status'] == 200:
+            keys = response['data']
+            # remove all keys without the api_key_name_prefix so we only consider a
+            # subset for the rotation; allows  users to have keys for multiple services
+            keys = list(filter(lambda key: key['name'].startswith(api_key_name_prefix), keys))
+
+            if len(keys) == 1:
+                api_data['id'] = keys[0]['id']
+            else:
+                # found more than 1 key, should be no more than 2
+                # delete the oldest one. the remaining one should be
+                # the one we currently are using
+                print("found multiple keys. will delete the oldest one")
+                # set original oldest date to today
+                # will compare creation dates of the keys to this
+                oldest_date = datetime.datetime.utcnow()
+                print("now %s" % oldest_date)
+                oldest_id = ''
+
+                for key in keys:
+                    date = key['created_at']
+                    year = int(date[0:4])
+                    month = int(date[5:7])
+                    day = int(date[8:10])
+                    hour = int(date[11:13])
+                    minute = int(date[14:16])
+                    sec = int(date[17:19])
+                    creation_date = datetime.datetime(year, month, day, hour, minute, sec)
+                    print("key %s created at %s" % (key['id'], creation_date))
+                    if creation_date < oldest_date:
+                        print("key %s is current oldest - created on %s" % (key['id'], creation_date))
+                        oldest_date = creation_date
+                        oldest_id = key['id']
+
+                delete_url = "%s/api/v3/app-api-key/%s" % (ct_url, oldest_id)
+                print("will delete oldest key id %s" % oldest_id)
+
+                response = requests.delete(url=delete_url, headers=headers).json()
+                if response['status'] == 200:
+                    print("successfully deleted oldest key with id %s" % oldest_id)
+                else:
+                    print('failed deleting oldest key. the rest of the script may fail')
+                    print(response)
+
+                # now set the key ID that we will rotate later on
+                # its the one we didn't just delete
+                for key in keys:
+                    if key['id'] != oldest_id:
+                        api_data['id'] = key['id']
+                        print("key to rotate later is %s" % api_data['id'])
+
+        else:
+            print("Failed getting API keys from cloudtamer")
+            sys.exit(response)
+
+    # set the delete_url after finding the ID of the initial key
+    # or pulling it out of datafile
+    delete_url = "%s/api/v3/app-api-key/%s" % (ct_url, api_data['id'])
+
+    # now create a new key
+    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    new_key_name = "%s_%s" % (api_key_name_prefix, timestamp)
+    data = {'name': new_key_name}
+    response = requests.post(url=create_url, headers=headers, json=data).json()
+
+    if response['status'] == 201:
+        print("Generated new API key")
+
+        # save to file for storage
+        with open(datafile, 'w') as outfile:
+            json.dump(response['data'], outfile)
+
+        # now delete the old one using the new one
+        headers = {"accept": "application/json", "Authorization": "Bearer " + response['data']['key']}
+        requests.delete(url=delete_url, headers=headers).json()
+        print("Deleted old key")
+        print("Finished key rotation")
+    else:
+        print("Error creating new API key")
+        sys.exit(response)
+
+if __name__ == "__main__":
+   main()
+```
+</details>
+
+
+2. Run this python script locally providing the required arguments.
+
+    Example usage: 
+    ```
+    python3 kion_app_api_key_rotator.py --ct-url https://cloudtamer.cms.gov --initial-key (old-api-key) --name-prefix "" --user-id ""
+    ```
+
+> **Note**: Name prefix needs to match the existing key name in your account. If you have a key named "test-api-key". The name prefix needs to be "test".
+
+> **Note**: The user-id field is a number associated with your KION user account. You can locate this by navigating to your profile and looking at the URL on your logged in kion session.
+
+3. This will create a file at the location you ran the script named: ct_apikey_data.json
+You will need to take this value and put it into your .kion.yml to update the configuration.
+
+4. Put the new API key to a variable value by running the following command:
+
+    ```NEW="$(jq .key ct_apikey_data.json | tr -d "\"")"```
+ 
+5. Replace the value in your .kion.yml by running: 
+
+    ```sed -i '' "s/api_key: .*/api_key: $NEW/" .kion.yml```
+
+
+
+
+
 ### Postgres
 
 Postgres is a database tool used for creating/managing the database flavor we use in BFD. We can easily install this with homebrew:
