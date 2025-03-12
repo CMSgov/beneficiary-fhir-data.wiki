@@ -12,3 +12,5 @@
   - If the ASG has running instances
     - Click **edit** on the top right of the page
     - Set **desired capacity** and **min desired capacity** to 0
+
+To re-enable everything, applying Terraform is likely the easiest option.
