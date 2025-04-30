@@ -65,3 +65,5 @@
 - `git reset abc1234` - remove all commits until we reach `abc1234`
 - `git reset --hard HEAD~1` remove latest commit and wipe all changes
 - `git reset --soft HEAD~1` remove latest commit and keep changes
+
+(Images courtesy of Atlassian)
