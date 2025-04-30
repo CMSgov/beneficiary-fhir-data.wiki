@@ -14,6 +14,7 @@
 * [[Testing Your Local Environment Setup]]
 * [[iam database auth]]
 * [[BFD Code Style Guide]]
+* [[Git Guide]]
 * [[CARIN Conformance]]
 * [[SonarQube Setup and Upload Results]]
 * [[Environments]]
