@@ -50,7 +50,7 @@ Please note that, while we are working to improve the coverage and quality of ou
 | Initial load 2017 | -20000000000001 TO -20000000010000 | | N/A | |
 | Initial load 2017 | -20140000000001 TO -20140000010000 | | N/A | |
 | Golden Beneficiary | -88888888888888 | Should contain all fields | N/A | |
-| Initial load 2025 PAC  | -10000014285110 -10000014349666  |[Beneficiary characteristics file](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-model/bfd-model-rif-samples/dev/synthea_releases/2021-08-16/characteristics.csv)| N/A | |
+| Initial load 2025 PAC  | -10000014285110 -10000014349666  |[Beneficiary characteristics file](https://github.com/CMSgov/beneficiary-fhir-data/blob/master/apps/bfd-model/bfd-model-rif-samples/dev/synthea_releases/04-23-2025/characteristics.csv)| N/A | |
 
 ## Special Beneficiary Test Cases
 
