@@ -168,31 +168,63 @@ Note: You'll need to rotate your aws credentials every 90 days; you can do this 
 
 Programmatic access for KION has a few distinct steps. In order for programmatic access to work, you must already have a Cloud access role, the process for receiving one of these is found above. 
 
-#### Setup the Kion CLI
-1. Review and follow the steps on github for setting up the [Kion CLI](https://github.com/kionsoftware/kion-cli)
+## Install kion-cli
 
-> **Note**: The kion CLI has several optional steps. It's highly recommended you setup ZSH completion AND a kion configuration file.
-
-Your API key used in the configuration file will expire every 7 days and must be regenerated. A script exists that will do this rotation for you. Steps to generate and rotate your API key will follow these setup instructions.
-
-2. For the KION configuration file, you will need several details. The configuration file should look something like the following:
+```sh
+brew install kionsoftware/tap/kion-cli
 ```
+
+## Configure Kion-CLI at `~/.kion.yml`
+
+Configure `kion` in the file located in your home directory, `~/.kion.yml` as below:
+
+```yaml
+---
 kion:
   url: https://cloudtamer.cms.gov
-  api_key:
+  username: ABCD # <- Your EUA
+  idms_id: 2 # `idms_id` maps to "CMS Cloud Services" in the cloudtamer.cms.gov for EUA authentication. I think.
+
+# Set the following to use firefox (because you really want to use multi-account containers)
+browser:
+  firefox_containers: true
+
+# Favorites for use in e.g. a notional `foo-bar` favorite accessible on the command line with `kion f foo-bar`
 favorites:
-  - name: (Project Name)
-    account: (aws_account_id)
+  - name: foo-bar # Just a friendly name for your own use
+    account: <account id> # Use `kion stak` if you're unclear which account number you'd like
     region: us-east-1
-    cloud_access_role: (KION Cloud access role name)
- Setup your AWS credentials file with the following:
-[profile one]
-credential_process = /path/to/kion stak --credential-process --account 121212121212 --car DevOps
- 
-[profile two]
-credential_process = /path/to/kion favorite --credential-process MyFavorite
+    cloud_access_role: <Cloud Access role name> # Again, use interactive `kion stak` command to find the name of the access role,
+                                                # e.g. for "Blue Button Application Admin (1005)", use "Blue Button Application Admin" sans "(1005)".
+    browser: firefox # Use firefox
 ```
-This will automate the process of rotating your short lived access credentials. Kion will generate short lived access credentials for the defined Cloud access role specified under the "–car" command. This will use your KION configuration file and API key to generate the short lived access keys, if your API key is expired, this process will error. These short lived credentials will generate only when the prior set of credentials expire.
+
+Once this is in place, try running `kion s` (or `kion stak`) and you will be prompted for your EUA password.
+After authenticating, follow the tui/cli prompts to select your Kion Project, Account, and the Cloud Access Role.
+
+## Configure your aws cli at `~/.aws/config`?
+- This isn't strictly necessary if you wrap your aws commands in a `kion stak` or `kion fav foo-bar` session...
+- This is just an example for your `foo-bar` favorite
+```ini
+[profile foo-bar]
+region=us-east-1
+cli_pager=
+credential_process=/opt/homebrew/bin/kion favorite --credential-process foo-bar
+```
+
+**Do familiarize yourself with e.g. `--credential-process` to produce a json object for use in various applications outside of the `aws` cli.**
+
+## Multi-Account Containers in Firefox
+If you choose to use Firefox multi-account containers...
+
+### Install Firefox
+```sh
+brew install --cask firefox
+```
+
+### Install Necessary Firefox Extensions
+- [Multi-Account Containers](https://addons.mozilla.org/en-US/firefox/addon/multi-account-containers/)
+- [Open URL in Container](https://addons.mozilla.org/en-US/firefox/addon/open-url-in-container/)
 
 3. Run AWS Commands!
 
@@ -200,7 +232,7 @@ This will automate the process of rotating your short lived access credentials. 
 Example Kion Commands:
 
 
-```
+```sh
 # open the sandbox AWS console favorited in the config above
 kion fav sandbox
  
