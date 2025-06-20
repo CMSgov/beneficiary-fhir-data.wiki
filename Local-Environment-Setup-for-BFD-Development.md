@@ -78,7 +78,7 @@ Your mac may come installed with python 3, but if not we will need the ability t
 
 `brew install python`
 
-### Git/Github
+## 🔧 Git/Github
 
 You’ll need to grab git locally as well to start downloading/working on any code.
 
@@ -86,23 +86,83 @@ You’ll need to grab git locally as well to start downloading/working on any co
 
 After installing this, you’ll need to locate your github account (or create one if you don’t have one.) It would be a good idea at this point to adjust your github account to have your real name in your profile if it’s not set up.
 
+### BFD Repo
+
+You'll need to download the bfd repository once you have Git installed.
+
+First, create a directory to store your Git projects:
+
+`mkdir -p ~/git/`
+
+Once you have this directory, clone the BFD repository into it:
+
+`git clone git@github.com:CMSgov/beneficiary-fhir-data.git ~/git/beneficiary-fhir-data.git`
+
+Once cloned, install pre-commit and pre-push hooks by running Maven from the apps/ folder. These ensure clean, valid commits before pushing:
+
+Once you've cloned the repo, you'll need to do a few important setup steps:
+
+* Install pre-commit and pre-push hooks by building the repo from the apps folder (we can skip tests for now):
+
+```
+cd beneficiary-fhir-data/apps
+mvn clean install -DskipITs -DskipTests=true -Dmaven.build.cache.enabled=false
+```
+
+> **Note:** if you ever delete and re-clone the repo, this step will need to be run again, as these hooks are dropped in the repo as a local file.
+
+* Change to the `apps/` directory and `mvn clean install` to run all the tests and ensure your docker environment is set up correctly and everything is good from maven. 
+    * If tests fail (particularly E2E tests) ensure you have docker open and no running containers. The tests will create their own containers when needed, and clean them up after. Having running containers can create port conflicts sometimes. Not having docker open will cause the test to fail as we use containers to run the servers in the end-to-end tests.
+
+* It may also be wise to run an E2E test in your IDE and ensure that everything works from within the IDE too
+
+Although rarely needed, you may wish to test that you can start up a local server/db; see [[Testing Your Local Environment Setup]] for instructions on how to do so.
+
+### 👥 Contributing to the Repo
+
 You’ll need to set up a few things to connect your environment to the CMS repository in github:
 
-* SSH - This key is used to encrypt the data between your computer and github. [Adding a new SSH key to your GitHub account](https://docs.github.com/en/enterprise-server@3.0/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
-* GPG - This is a key that tells github you are who you say you are when you make a commit. See GPG below for installing GPG and generating
-a key. [Adding a new GPG key to your GitHub account](https://docs.github.com/en/authentication/managing-commit-signature-verification/adding-a-new-gpg-key-to-your-github-account)
-* PAT (Personal Access Token) - This must be used in place of a password when authenticating your push actions in the CMS repo. [Creating a personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
-* Set up your 2-factor authentication on github as it is required by the CMS organization for access. You can/should use Google Authenticator (phone app) for this and any other 2FA you can use it for at Ad Hoc. [Configuring two-factor authentication](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication)
+☑ **SSH** — This key is used to encrypt the data between your computer and github. [Adding a new SSH key to your GitHub account](https://docs.github.com/en/enterprise-server@3.0/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
 
-### GPG
+☑ **GPG** - This is a key that tells github you are who you say you are when you make a commit. See GPG below for installing GPG and generating
+a key. [Adding a new GPG key to your GitHub account](https://docs.github.com/en/authentication/managing-commit-signature-verification/adding-a-new-gpg-key-to-your-github-account)
+
+☑ **PAT (Personal Access Token)** - This must be used in place of a password when authenticating your push actions in the CMS repo. [Creating a personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/creating-a-personal-access-token)
+
+☑ **2-factor authentication** is required by the CMS organization for access. You can/should use Google Authenticator (phone app) for this and any other 2FA you can use it for at Ad Hoc. [Configuring two-factor authentication](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication)
+
+### ✅ Committing
+
+Committing to the repository requires the following tools:
+
+```
+brew install gitleaks
+brew install shellcheck
+```
+
+These will be used by the pre-commit hooks to catch secret leaks and shell script issues.
+
+### 🔐 GPG
 
 You’ll need GPG to generate a key to sign commits with.
 
-`brew install gpg`
+```
+brew install gpg
+gpg --full-generate-key
+```
 
-`gpg --full-generate-key`
+Hit return/enter to accept default values. When prompted for an email, **use the email associated with your GitHub account**.
 
-Hit return/enter to accept default values. Make sure that the email address you use for the key matches the email address you have in GitHub.
+### 🔐 Accesses
+
+To get access to push to the CMS GitHub repo:
+* Open a JIRA ticket to be added to the CMS GitHub organization.
+    - Example ticket: [WHSD-39857](<https://jira.cms.gov/browse/WHSD-39857>)
+* You will also need to be added to the <https://github.com/orgs/CMSgov/teams/beneficiary-fhir-data-staff/members> team
+
+Once added to the organization, navigate to the team link above and click the “Request Team Access” button located at the upper right corner of the roster.
+
+Once you have the organization added to your account, are included in the above group, and have github set up with the appropriate keys, you should be able to push to the main repo.
 
 ### AWS
 
@@ -543,35 +603,6 @@ And encrypt files similarly:
 
 Running these commands will ask for a password to use. This password can be found in Box and is rotated on a schedule. This password should be used when encrypting and decrypting files.
 
-### BFD Repo
-
-You'll need to download the bfd repository once you have Git installed.
-
-First make a directory on your machine where you will story your Git projects; something like this command will create one.
-
-`mkdir -p ~/git/`
-
-Once you have this directory created, clone the bfd repository into this location.
-
-`git clone git@github.com:CMSgov/beneficiary-fhir-data.git ~/git/beneficiary-fhir-data.git`
-
-Once you've cloned the repo, you'll need to do a few important setup steps:
-
-* Install pre-commit and pre-push hooks by building the repo from the apps folder (we can skip tests for now):
-
-`cd beneficiary-fhir-data/apps`
-
-`mvn clean install -DskipITs -DskipTests=true -Dmaven.build.cache.enabled=false`
-
-This will locally install the appropriate hooks to check your commits are clean and valid before pushing a branch. Note if you ever delete and re-clone the repo, this step will need to be run again, as these hooks are dropped in the repo as a local file.
-
-* Change to the `apps/` directory and `mvn clean install` to run all the tests and ensure your docker environment is set up correctly and everything is good from maven. 
-    * If tests fail (particularly E2E tests) ensure you have docker open and no running containers. The tests will create their own containers when needed, and clean them up after. Having running containers can create port conflicts sometimes. Not having docker open will cause the test to fail as we use containers to run the servers in the end-to-end tests.
-
-* It may also be wise to run an E2E test in your IDE and ensure that everything works from within the IDE too
-
-Although rarely needed, you may wish to test that you can start up a local server/db; see [[Testing Your Local Environment Setup]] for instructions on how to do so.
-
 ### Terraform
 
 Terraform is used to automate the creation of cloud resources like provisioning infrastructure. This is used in many of our deployment flows and automates the creation of many permissions and AWS resources so they are easily recreated if needed.
@@ -668,13 +699,3 @@ Set imports such that the IDE does not automatically use *imports; this can be b
 ![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/eabe4800-3003-48d5-bf8c-356e929001ac)
 
 The rest of the standard Code Style default in IntelliJ should be ok.
-
-## Accesses
-
-To get access to push to the CMS github repo a ticket will need to be opened to add you to the CMSGov github organization. You will also need to be added to the <https://github.com/orgs/CMSgov/teams/beneficiary-fhir-data-staff/members> team. Here’s an example:
-
-<https://jira.cms.gov/browse/WHSD-39857>
-
-Once added to the organization, navigate to the team link above and click the “Request Team Access” button located at the upper right corner of the roster.
-
-Once you have the organization added to your account, are included in the above group, and have github set up with the appropriate keys, you should be able to push to the main repo.
