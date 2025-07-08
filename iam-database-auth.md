@@ -38,12 +38,15 @@
         cloud_access_role:
           BFD Database Administrator
     ```
+1. Define an environment variable named `CMS_EUA_ID` in your shell's configuration (e.g. `~/.zshrc`, `~/.bashrc`, etc.) corresponding to your EUA ID:
+    ```sh
+    export CMS_EUA_ID=XXXX
+    ``` 
 
-1. Run the following Bash snippet in your terminal to install helper functions for connecting to the databases:
+1. Add the following helper functions to your `~/.zshrc`:
 
     ```sh
     ## Requires CMS_EUA_ID is defined, and can easily reside in e.g. the user's .zshrc, as below
-    cat <<"EOF" >> "${HOME}/.zshrc"
     function locust-conn-string {
       if [ "$1" = "" ]; then
         echo 'Empty positional environment argument $1' 1>&2
@@ -60,7 +63,7 @@
       fi
 
       unset BFD_SEED_ENV BFD_ENV PGHOST PGPORT PGUSER PGPASSWORD PGDATABASE PGSSLROOTCERT PGSSLMODE PGGSSENCMODE
-      BFD_SEED_ENV="$(echo "$1" | grep -oE "(test|prod-sbx|prod)" | head -n 1)"
+      BFD_SEED_ENV="$(echo "$1" | rg -o "(test|sandbox|prod)" | head -n 1)"
       KION_FAV_NAME=""
       if [[ "$BFD_SEED_ENV" == "prod" || "$BFD_SEED_ENV" == "sandbox" ]]; then
         KION_FAV_NAME="bfd-db-prod"
@@ -127,10 +130,9 @@
         return 1
       fi
     }
-    EOF
     ```
 
-1. Restart your terminal session to reload your `~/.zshrc` or `exec zsh`
+1. Restart your terminal session to reload your `~/.zshrc` (or other shell equivalent) or `exec zsh`
 1. Attempt to connect to the `test` database:
 
    ```sh
