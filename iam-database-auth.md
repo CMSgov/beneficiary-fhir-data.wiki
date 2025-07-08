@@ -71,7 +71,7 @@
         KION_FAV_NAME="bfd-db-non-prod"
       fi
       BFD_ENV="$1"
-      PGHOST="$(aws rds describe-db-clusters --query "${ENDPOINT_QUERY}" --db-cluster-identifier "bfd-${BFD_ENV}-aurora-cluster" --output text)"
+      PGHOST="$(kion run -f "$KION_FAV_NAME" -- aws rds describe-db-clusters --query "${ENDPOINT_QUERY}" --db-cluster-identifier "bfd-${BFD_ENV}-aurora-cluster" --output text)"
       PGPORT=5432
       PGUSER="$CMS_EUA_ID"
       PGDATABASE=fhirdb
@@ -110,7 +110,7 @@
       else
         KION_FAV_NAME="bfd-db-non-prod"
       fi
-      PGHOST="$(aws rds describe-db-clusters --query "${ENDPOINT_QUERY}" --db-cluster-identifier "bfd-$1-aurora-cluster" --output text)"
+      PGHOST="$(kion run -f "$KION_FAV_NAME" -- aws rds describe-db-clusters --query "${ENDPOINT_QUERY}" --db-cluster-identifier "bfd-$1-aurora-cluster" --output text)"
       BFD_DB_ENDPOINT="$PGHOST"
       PGPORT=5432
       PGUSER="$CMS_EUA_ID"
