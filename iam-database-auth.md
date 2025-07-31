@@ -23,7 +23,7 @@
     curl -o "${HOME}/.config/global-bundle.pem" https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem -s
     ```
 
-1. Configure Kion (`~/.kion.yml`) with **2 favorites** named `bfd-db-non-prod` and `bfd-db-prod` that assumes the `BFD Database Admin` Role (get the account ID by going to the AWS Console in non-prod and clicking on the navbar on the top-right with your Role name):
+1. Configure Kion (`~/.kion.yml`) with **2 favorites** named `bfd-db-non-prod` and `bfd-db-prod` that assumes the ~~`BFD Database Admin`~~ `BFD Application Admin` Role (temporary workaround) (get the account ID by going to the AWS Console in non-prod and clicking on the navbar on the top-right with your Role name):
 
     ```yaml
     favorites:
@@ -31,12 +31,12 @@
         account: <BFD_NON_PROD_ACCOUNT_ID>
         region: us-east-1
         cloud_access_role:
-          BFD Database Administrator
+          BFD Application Admin
       - name: bfd-db-prod
         account: <BFD_PROD_ACCOUNT_ID>
         region: us-east-1
         cloud_access_role:
-          BFD Database Administrator
+          BFD Application Admin
     ```
 1. Define an environment variable named `CMS_EUA_ID` in your shell's configuration (e.g. `~/.zshrc`, `~/.bashrc`, etc.) corresponding to your EUA ID:
     ```sh
