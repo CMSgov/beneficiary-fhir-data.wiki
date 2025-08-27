@@ -40,6 +40,7 @@ Some resource-specific notes are below.
 * Coverage resources now conform with C4BB 2.1.0, as well as US Core 6.1.0.  
 * Rx elements from Part D plans are present in the Part D coverage resource  
 * Additional Coverage resource for Dual Medicare-Medicaid eligibility status
+* Reference year + reference month concepts deprecated in favor of start and end dates for individual coverages
 
 ### ExplanationOfBenefit
 
