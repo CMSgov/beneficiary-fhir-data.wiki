@@ -134,6 +134,21 @@ BFD handles deduplication of claims automatically (within reason). This includes
 
 To de-duplicate an individual’s claims, the CLM-CNTL-NUM identifier (ExplanationOfBenefit.identifier.where(‘system’=’[https://bluebutton.cms.gov/fhir/CodeSystem/CLM-CNTL-NUM](https://bluebutton.cms.gov/fhir/CodeSystem/CLM-CNTL-NUM)’)) can be used to identify, within a claim type, which claims are the same. 
 
+Additionally, if a claim receives a new claim control number, the previous claim control number will be available in ExplanationOfBenefit.related, and can be used to de-duplicate claims even if the claim control number has changed.
+
+There may be some instances where a claim is not able to be de-duplicated via the CLM-CNTL-NUM. This occurs infrequently, but most often when a claim is originally submitted incorrectly or goes through a significant number of revisions. Some elements that may help in determining "are these two claims actually the same claim," broken down by claim domain, are:
+Institutional Claims:
+billablePeriod.start
+billablePeriod.end
+provider's NPI
+
+Professional Claims:
+These should always able to be deduplicated by the CLM-CNTL-NUM on a per-enrollee basis.
+
+Part D Claims:
+These should always able to be deduplicated by the CLM-CNTL-NUM on a per-enrollee basis.
+
+
 For claims that have been previously submitted, when a new claim control number is obtained, the prior one is available in the EOB.related element. **Of note, this relationship is only one level deep.** If a claim has been re-submitted multiple times, and a consumer only has the first and final versions of a claim, using the CLM-CNTL-NUM will not work to fully populate the linked list of claim control numbers. Other fields can be used for this purpose (insert the CCLF grouping logic here??? As hints???). In practice, this will only really affect institutional claims. 
 
 One note:
