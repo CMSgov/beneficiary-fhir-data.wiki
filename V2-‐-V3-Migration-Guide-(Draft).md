@@ -1,3 +1,22 @@
+# Index
+- [What is BFD V3?](#what-is-bfd-v3)
+  - [Development Process](#development-process)
+  - [Deprecation of v1/v2](#deprecation-of-v1v2)
+- [Field Mappings and Data Element Changes from v2 -> V3](#field-mappings-and-data-element-changes-from-v2---v3)
+  - [Patient](#patient)
+  - [Coverage](#coverage)
+  - [ExplanationOfBenefit](#explanationofbenefit)
+- [Patient Merge](#patient-merge)
+- [FHIR Conformance](#fhir-conformance)
+  - [Extension/Terminology changes CodeSystem/StructureDefinition resources](#extensionterminology-changes-codesystemstructuredefinition-resources-sub-header-of-conformance)
+- [Data Ingestion Frequency in BFD V3](#data-ingestion-frequency-in-bfd-v3)
+- [Synthetic Data Notes](#synthetic-data-notes)
+- [Extracting Data Elements from BFD data](#extracting-data-elements-from-bfd-data)
+- [Partially-Adjudictated Claims Data in BFD V3](#partially-adjudictated-claims-data-in-bfd-v3)
+- [Deduplicating Claims and Identifying Duplicates](#deduplicating-claims-and-identifying-duplicates)
+
+---
+
 ## What is BFD V3?
 
 Beneficiary FHIR Database (BFD) is the FHIR server powering CMS’ [Blue Button 2.0](https://bluebutton.cms.gov/), [AB2D](https://ab2d.cms.gov), [BCDA](https://bcda.cms.gov), and [DPC](https://dpc.cms.gov) APIs. BFD V3 is the next iteration of BFD, powered by the CMS’ Integrated Data Repository (IDR). BFD V1/V2 are powered by the CMS’ Chronic Conditions Warehouse (CCW), with partially-adjudicated claims data provided by the Replicated Data Access API (RDA). Some advantages of using the IDR, and changes from V2 -> V3 in general, are:  
