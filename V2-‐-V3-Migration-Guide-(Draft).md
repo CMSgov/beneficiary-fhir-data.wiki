@@ -104,7 +104,7 @@ Some notes on partially-adjudicated claims:
 
 * Data quality is lower than in adjudicated claims. Especially claims with a claim type code of 1XXX.   
 * The Meta.tag key can be used to determine if a claim is considered adjudicated or partially-adjudicated in the eyes of CMS.   
-* Not all fields are available in partially-adjudicated claims. Most of these relate to 
+* Not all fields are available in partially-adjudicated claims. Most of these relate to benefit balance information that is not available until a claim has been fully adjudicated.
 
 ## Deduplicating Claims and Identifying Duplicates
 
