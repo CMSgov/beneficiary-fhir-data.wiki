@@ -15,7 +15,7 @@ BFD V3 is in active development, and mappings can change at any time. Mappings w
 
 ### Deprecation of v1/v2
 
-After a period of time, BFD v1/v2 will be deprecated, along with the corresponding versions of APIs dependent upon BFD v1/v2. BFD v1/v2 are currently scheduled to be available until at least 12/31/2026. After this time, there is no guarantee that data will be loaded/available in v1/v2. 
+After a period of time, BFD v1/v2 will be deprecated, along with the corresponding versions of APIs dependent upon BFD v1/v2. BFD v1/v2 are currently scheduled to be available until at least 12/31/2026. 
 
 ## Field Mappings and Data Element Changes from v2 -> v3
 
