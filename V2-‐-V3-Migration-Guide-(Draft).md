@@ -1,0 +1,118 @@
+## What is BFD V3?
+
+Beneficiary FHIR Database (BFD) is the FHIR server powering CMS’ Blue Button 2.0, AB2D, BCDA, and DPC APIs. BFD V3 is the next iteration of BFD, powered by the CMS’ Integrated Data Repository (IDR). BFD V1/V2 are powered by the CMS’ Chronic Conditions Warehouse (CCW), with partially-adjudicated claims data provided by the Replicated Data Access API (RDA). Some advantages of using the IDR, and changes from V2 -> V3 in general, are:  
+[Improved data refresh rates](#data-ingestion-frequency-in-bfd-v3)  
+[Utilizing a consistent source between partially and fully-adjudicated claims](#partially-adjudictated-claims-data-in-bfd-v3)  
+[Reduced/elimination of instances of missing beneficiaries](#patient)  
+[Additional information for Part D](#coverage)  
+[Improved FHIR Conformance](#fhir-conformance)  
+[Addition of StructureDefinition and CodeSystem resources](#extensionterminology-changes-codesystemstructuredefinition-resources-sub-header-of-conformance)  
+[Verified FHIRPath for each data element to ease extraction of data](#extracting-data-elements-from-bfd-data)  
+
+### Development Process 
+
+BFD V3 is in active development, and mappings can change at any time. Mappings will be current with the BFD v3 data dictionary. When BFD v3 is considered “stable,” an announcement will be made. 
+
+### Deprecation of v1/v2
+
+After a period of time, BFD v1/v2 will be deprecated, along with the corresponding versions of APIs dependent upon BFD v1/v2. BFD v1/v2 are currently scheduled to be available until at least 12/31/2026. After this time, there is no guarantee that data will be loaded/available in v1/v2. 
+
+## Field Mappings and Data Element Changes from v2 -> v3
+
+The BFD team has created a comprehensive data dictionary for individual data elements, including the element name, description, FHIRPath expressions, and other information such as which Code Systems are applicable (for CMS-specific terminology).   
+(link to DD, omitted for now while DD is updated.)
+
+Some resource-specific notes are below. 
+
+### Patient
+
+* The Patient resource conforms to C4BB 2.1.0  
+* The Patient resource populates the US Core Sex Extension to represent Sex  
+* The extensions for Medicare-Medicaid dual status eligibility have been removed from the Patient resource (now on Coverage)  
+* “Member Number” now refers to an individual’s MBI  
+* **Patient Resource IDs are different between v2 and v3.**   
+* Patient Merge Implemented - See dedicated section below
+
+### Coverage
+
+* All extensions replaced with FHIR-conformant extensions + proper code systems  
+* Coverage resources now conform with C4BB 2.1.0, as well as US Core 6.1.0.  
+* Rx elements from Part D plans are present in the Part D coverage resource  
+* Additional Coverage resource for Dual Medicare-Medicaid eligibility status
+
+### ExplanationOfBenefit
+
+* All extensions replaced with FHIR-conformant extensions + proper code systems  
+* Claims are mapped to conform with C4BB 2.1.0  
+* DME claims have been re-mapped to the proper profile (Professional)  
+* Partially-adjudicated claims are represented using the ExplanationOfBenefit resource. These claims may not be available in all APIs.   
+* New metadata fields: source indicates the system at CMS the specific information was sourced from. For example NCH = National Claims History (All adjudicated claims),  FISS = Fiscal Intermediary Shared System (Partially-Adjudicated Institutional Claims), MCS = Multi Carrier System (Partially-Adjudicated Professional Claims), VIPS = Viable Information Processing Systems (Partially-Adjudicated DME claims)  
+* Tags & security elements. Blue Button 2.0 will return a security tag (42CFRPart2) if an item is determined to be sensitive under an inter-agency agreement with SAMHSA. partially-adjudicated and fully-adjudicated data will have tags to that effect.   
+* Information related to cost information that does not relate to an actual “benefit” beyond payment has been moved from ExplanationOfBenefit.benefitBalance to ExplanationOfBenefit.total. Other fields remain unchanged. For example, “lifetime reserve days” remain under benefitBalance.   
+* [Addition of claim control numbers to track prior versions of a claim](#deduplicating-claims-and-identifying-duplicates)
+
+## Patient Merge
+Patient merge is implemented in BFD v3. A downstream consumer (Blue Button 2.0 or CMS Bulk API) can query BFD using either an old or a new *MBI* for an individual, and the current patient resource will be returned. If a beneficiary record is merged, the Patient.link element will be populated with the correct directionality (replaces or replaced-by). Claims are automatically re-mapped to the surviving Patient record.
+?do we want an example here?
+
+## FHIR Conformance
+
+BFD V3 resources conform with CARIN for Blue Button version 2.1.0, which itself builds upon US Core 6.1.0. 
+
+### Extension/Terminology changes CodeSystem/StructureDefinition resources (sub header of Conformance)
+
+Additionally, BFD V3 retires the usage of [http://bluebutton.cms.gov/resources/](http://bluebutton.cms.gov/resources/)<X> to represent extensions and CodeSystems. Instead, these are properly represented in V3 using StructureDefinition and CodeSystem resources.  
+Example: In V2, the “Near Line record identification code” uses an extension with the url:  
+[https://bluebutton.cms.gov/resources/variables/nch_near_line_rec_ident_cd/](https://bluebutton.cms.gov/resources/variables/nch_near_line_rec_ident_cd/) that also references a code system with the same url. In V3, the extension has a url of  
+[https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-NRLN-RIC-CD](https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-NRLN-RIC-CD), is represented as a StructureDefinition, and references a FHIR CodeSystem resource:  
+[https://bluebutton.cms.gov/fhir/CodeSystem/CLM-NRLN-RIC-CD](https://bluebutton.cms.gov/fhir/CodeSystem/CLM-NRLN-RIC-CD)   
+In the BFD data dictionary, fields that are populated by a CMS code system have a link to the CodeSystem url in the referenceTable column, for easy reference. FHIRPath expressions for extracting these fields also reference the extension urls to help target extraction of individual resources.
+
+There is one instance where BFD deliberately breaks the C4BB specification: there is an error in the published C4BB 2.1.0 Inpatient Institutional profile that disallows Practitioner resources for rendering providers. In CMS data, the overwhelming majority of inpatient institutional claims have an individual as a rendering provider. 
+
+## Data Ingestion Frequency in BFD v3
+
+In BFD v1/v2, there can be a several month delay between when a beneficiary’s information is created and when it is received by BFD. Based upon internal testing, this lag time has been reduced to zero in BFD v3. Often, a beneficiary’s information will be present in BFD several months before Medicare coverage starts. 
+
+| Resource | V2 | V3 |
+| :---- | :---- | :---- |
+| Patient | Weekly, on Friday | 6x/week, on Sunday-Friday |
+| Coverage | Weekly, on Friday | 6x/week, on Sunday-Friday |
+| ExplanationOfBenefit - Part A/B (Adjudicated) | Weekly, on Friday Data is loaded the Friday after it is loaded into source system.  1-2 weeks from “adjudication” **→** BFD ingestion) | Weekly, on Tuesday Data is loaded the Tuesday after it is loaded into source system.  0-7 days from “adjudication” **→** BFD ingestion) |
+| ExplanationOfBenefit - Part D | Weekly, on Friday (1 week lag, same as Part A/B above) | 5x/week on Sun, M, Tu, W, Th |
+| ExplanationOfBenefit - Part A/B (Partially-Adjudicated) | 4x/week on Tu, W, Th, Sun (BCDA-only) | 4x/week on Tu, W, Th, Sun |
+
+## Synthetic Data Notes
+
+Synthetic data in BFD v2 was generated using Synthea. V3 does not currently use Synthea, but there are plans for our upstream data source (the IDR) to generate synthetic data using Synthea in the future, at which point the sample data will have improved realism. Synthetic data in V3 today is representative of how individual fields may populate, but does not necessarily represent a longitudinal progression of an individual’s life. If there are specific issues with the synthetic data, please feel free to reach out to the API that you received a given resource from. We love customer interaction!
+
+## Extracting Data Elements from BFD data
+
+BFD recommends the use of FHIRPath expressions to extract discrete data elements. FHIRPath expressions are populated in the BFD data dictionary. FHIRPath is a specification that provides path-based navigation and is uniquely suited to provide a consistent way to recommend isolation of specific elements with minimal code. See: [https://hl7.org/fhirpath/N1/](https://hl7.org/fhirpath/N1/) for the specification.
+
+To properly resolve references to contained resources, ensure that your FHIRPath implementation is context-aware. The BFD Data Dictionary itself populates examples using [fhirpath.js](https://github.com/hl7/fhirpath.js/), but additional implementations are listed at [https://confluence.hl7.org/spaces/FHIRI/pages/161060129/FHIRPath+Implementations](https://confluence.hl7.org/spaces/FHIRI/pages/161060129/FHIRPath+Implementations) . 
+
+FHIRPath expressions can be conveniently used to create ViewDefinitions for use with SQL on FHIR ([https://build.fhir.org/ig/FHIR/sql-on-fhir-v2/](https://build.fhir.org/ig/FHIR/sql-on-fhir-v2/)). 
+
+## Partially-Adjudictated Claims Data in BFD v3
+
+Partially-adjudicated claims are limited to certain APIs. For questions about the availability of partially-adjudicated claims within v3 for a given CMS API, please contact that API team via their google group. 
+
+BFD v3 enables more widespread availability of partially-adjudicated claim elements, and more consistency with adjudicated claims compared to v2. They are represented using the ExplanationOfBenefit resource, and are profiled to CARIN for Blue Button 2.1.0 profiles.   
+Some notes on partially-adjudicated claims:
+
+* Data quality is lower than in adjudicated claims. Especially claims with a claim type code of 1XXX.   
+* The Meta.tag key can be used to determine if a claim is considered adjudicated or partially-adjudicated in the eyes of CMS.   
+* Not all fields are available in partially-adjudicated claims. Most of these relate to 
+
+## Deduplicating Claims and Identifying Duplicates
+
+BFD handles deduplication of claims automatically (within reason). This includes removal of partially-adjudicated versions of claims that become fully-adjudicated. Since it’s inefficient to perform full pulls for each patient each time, and to enable comparison to other formats such as CCLF, we have tested a way to de-duplicate claims. 
+
+To de-duplicate an individual’s claims, the CLM-CNTL-NUM identifier (ExplanationOfBenefit.identifier.where(‘system’=’[https://bluebutton.cms.gov/fhir/CodeSystem/CLM-CNTL-NUM](https://bluebutton.cms.gov/fhir/CodeSystem/CLM-CNTL-NUM)’)) can be used to identify, within a claim type, which claims are the same. 
+
+For claims that have been previously submitted, when a new claim control number is obtained, the prior one is available in the EOB.related element. **Of note, this relationship is only one level deep.** If a claim has been re-submitted multiple times, and a consumer only has the first and final versions of a claim, using the CLM-CNTL-NUM will not work to fully populate the linked list of claim control numbers. Other fields can be used for this purpose (insert the CCLF grouping logic here??? As hints???). In practice, this will only really affect institutional claims. 
+
+One note:
+
+* Phase 1 (claim type code 1XXX) claims can contain many duplicates that may not be marked as related upstream of BFD, meaning BFD cannot de-duplicate them with the claim that eventually gets processed. In claims processing, these claims are abandoned. To avoid leaving duplicates forever, any partially-adjudicated claim that has no updates for 60 days will be deleted from BFD. This is most common with institutional claims, and can generally be inferred by a significant number of fields for two resources being the exact same in everything except payment and CLM-CNTL-NUM. 
