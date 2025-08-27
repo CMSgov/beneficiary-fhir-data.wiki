@@ -95,7 +95,9 @@ There is one instance where BFD deliberately breaks the C4BB specification: ther
 
 In BFD v1/v2, there can be a several month delay between when a enrollee's information is created and when it is received by BFD. Based upon internal testing, this lag time has been reduced to zero in BFD V3. Often, a enrollee's information will be present in BFD several months before Medicare coverage starts. 
 
-| Resource | V2 | V3 |
+The table below shows the frequency of updates for data ingested into BFD in each version of BFD. 
+
+| Resource | v2 | V3 |
 | :---- | :---- | :---- |
 | Patient | Weekly, on Friday | 6x/week, on Sunday-Friday |
 | Coverage | Weekly, on Friday | 6x/week, on Sunday-Friday |
