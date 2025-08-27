@@ -21,6 +21,7 @@ After a period of time, BFD v1/v2 will be deprecated, along with the correspondi
 
 The BFD team has created a comprehensive data dictionary for individual data elements, including the element name, description, FHIRPath expressions, and other information such as which Code Systems are applicable (for CMS-specific terminology).   
 (link to DD, omitted for now while DD is updated.)
+**There will be a dedicated section on specific v2->v3 field mappings in a separate update**
 
 Some resource-specific notes are below. 
 
