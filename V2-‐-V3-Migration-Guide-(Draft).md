@@ -2,7 +2,7 @@
 - [What is BFD V3?](#what-is-bfd-v3)
   - [Development Process](#development-process)
   - [Deprecation of v1/v2](#deprecation-of-v1v2)
-- [Field Mappings and Data Element Changes from v2 -> V3](#field-mappings-and-data-element-changes-from-v2---v3)
+- [Field Mappings and Data Element Changes from v2 -> V3](#transitioning-from-bfd-v1v2-to-bfd-v3)
   - [Patient](#patient)
   - [Coverage](#coverage)
   - [ExplanationOfBenefit](#explanationofbenefit)
