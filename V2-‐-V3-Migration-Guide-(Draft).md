@@ -19,7 +19,7 @@
 
 ## What is BFD V3?
 
-Beneficiary FHIR Database (BFD) is the FHIR server powering CMS’ [Blue Button 2.0](https://bluebutton.cms.gov/), [AB2D](https://ab2d.cms.gov), [BCDA](https://bcda.cms.gov), and [DPC](https://dpc.cms.gov) APIs. BFD V3 is the next iteration of BFD, powered by the CMS’ Integrated Data Repository (IDR). BFD V1/V2 are powered by the CMS’ Chronic Conditions Warehouse (CCW), with partially-adjudicated claims data provided by the Replicated Data Access API (RDA). Some advantages of using the IDR, and changes from V2 -> V3 in general, are:  
+Beneficiary FHIR Database (BFD) is the FHIR server powering CMS’ [Blue Button 2.0](https://bluebutton.cms.gov/), [Claims Data to Part D Sponsors API](https://ab2d.cms.gov), [Beneficiary Claims Data API](https://bcda.cms.gov), and [Data at the Point of Care](https://dpc.cms.gov) APIs. BFD V3 is the next iteration of BFD, powered by the CMS’ Integrated Data Repository (IDR). BFD V1/V2 are powered by the CMS’ Chronic Conditions Warehouse (CCW), with partially-adjudicated claims data provided by the Replicated Data Access API (RDA). Some advantages of using the IDR, and changes from V2 -> V3 in general, are:  
 * [Improved data refresh rates](#data-ingestion-frequency-in-bfd-v3)  
 * [Utilizing a consistent source between partially and fully-adjudicated claims](#partially-adjudictated-claims-data-in-bfd-v3)  
 * [Reduced/elimination of instances of missing enrollees](#patient)  
@@ -50,7 +50,7 @@ Some resource-specific notes are below.
 * The Patient resource populates the US Core Sex Extension to represent Sex  
 * The extensions for Medicare-Medicaid dual status eligibility have been removed from the Patient resource (now on Coverage)  
 * “Member Number” now refers to an individual’s MBI  
-* **Patient Resource IDs are different between v2 and V3.**   
+* **Patient Resource IDs are different between v2 and V3.** In V3, the resource ID of patient resources has no intrinsic meaning and is unrelated to the v2 resource ID.  
 * Patient Merge Implemented - See dedicated section below
 
 ### Coverage
@@ -83,7 +83,8 @@ BFD V3 resources conform with CARIN for Blue Button version 2.1.0, which itself 
 ### Extension/Terminology changes CodeSystem/StructureDefinition resources (sub header of Conformance)
 
 Additionally, BFD V3 retires the usage of [http://bluebutton.cms.gov/resources/](http://bluebutton.cms.gov/resources/)<X> to represent extensions and CodeSystems. Instead, these are properly represented in V3 using StructureDefinition and CodeSystem resources.  
-Example: In v2, the “Near Line record identification code” uses an extension with the url:  
+Example:  
+> In v2, the “Near Line record identification code” uses an extension with the url:  
 [https://bluebutton.cms.gov/resources/variables/nch_near_line_rec_ident_cd/](https://bluebutton.cms.gov/resources/variables/nch_near_line_rec_ident_cd/) that also references a code system with the same url. In V3, the extension has a url of  
 [https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-NRLN-RIC-CD](https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-NRLN-RIC-CD), is represented as a StructureDefinition, and references a FHIR CodeSystem resource:  
 [https://bluebutton.cms.gov/fhir/CodeSystem/CLM-NRLN-RIC-CD](https://bluebutton.cms.gov/fhir/CodeSystem/CLM-NRLN-RIC-CD)   
