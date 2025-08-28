@@ -1,7 +1,7 @@
 # Index
 - [What is BFD V3?](#what-is-bfd-v3)
   - [Development Process](#development-process)
-  - [Deprecation of v1/v2](#transitioning-from-bfd-v1v2-to-bfd-v3)
+  - [Transitioning from BFD v1/v2 to BFD V3](#transitioning-from-bfd-v1v2-to-bfd-v3)
 - [Field Mappings and Data Element Changes from v2 -> V3](#field-mappings-and-data-element-changes-from-v2---v3)
   - [Patient](#patient)
   - [Coverage](#coverage)
