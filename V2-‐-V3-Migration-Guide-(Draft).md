@@ -83,7 +83,7 @@ Patient merge is implemented in BFD V3. A downstream consumer (Blue Button 2.0 o
 
 ## FHIR Conformance
 
-BFD V3 resources conform with CARIN for Blue Button version 2.1.0, which itself builds upon US Core 6.1.0. BFD v3 supports FHIR R4.
+BFD V3 resources conform with CARIN for Blue Button version 2.1.0, which itself builds upon US Core 6.1.0. BFD V3 supports FHIR R4.
 
 ### Extension/Terminology changes CodeSystem/StructureDefinition resources (sub header of Conformance)
 
