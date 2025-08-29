@@ -33,7 +33,7 @@ Beneficiary FHIR Database (BFD) is the FHIR server powering CMS’ [Blue Button 
 BFD V3 is in active development, and mappings can change at any time. Mappings will be current with the BFD V3 data dictionary. When BFD V3 is considered “stable,” an announcement will be made. 
 BFD V3 is currently under active development and subject to change.
 * All mappings will align with the BFD V3 data dictionary
-* Users should expect potential frequent updates and modifications until BFD V3 is stable
+* Users should expect frequent updates and modifications until BFD V3 is stable
 * An official announcement will be made when BFD V3 transitions from active development to a stable release
 * Monitor for official announcements regarding BFD V3 stability before implementing in production environments
 
