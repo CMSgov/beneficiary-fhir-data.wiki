@@ -1,25 +1,25 @@
 # Index
-- [What is BFD V3?](#what-is-bfd-v3)
+- [What is BFD v3?](#what-is-bfd-v3)
   - [Development Process](#development-process)
-  - [Transitioning from BFD v1/v2 to BFD V3](#transitioning-from-bfd-v1v2-to-bfd-v3)
-- [Field Mappings and Data Element Changes from v2 -> V3](#field-mappings-and-data-element-changes-from-v2---v3)
+  - [Transitioning from BFD v1/v2 to BFD v3](#transitioning-from-bfd-v1v2-to-bfd-v3)
+- [Field Mappings and Data Element Changes from v2 -> v3](#field-mappings-and-data-element-changes-from-v2---v3)
   - [Patient](#patient)
   - [Coverage](#coverage)
   - [ExplanationOfBenefit](#explanationofbenefit)
 - [Patient Merge](#patient-merge)
 - [FHIR Conformance](#fhir-conformance)
   - [Extension/Terminology changes CodeSystem/StructureDefinition resources](#extensionterminology-changes-codesystemstructuredefinition-resources-sub-header-of-conformance)
-- [Data Ingestion Frequency in BFD V3](#data-ingestion-frequency-in-bfd-v3)
+- [Data Ingestion Frequency in BFD v3](#data-ingestion-frequency-in-bfd-v3)
 - [Synthetic Data Notes](#synthetic-data-notes)
 - [Extracting Data Elements from BFD data](#extracting-data-elements-from-bfd-data)
-- [Partially-Adjudictated Claims Data in BFD V3](#partially-adjudictated-claims-data-in-bfd-v3)
+- [Partially-Adjudictated Claims Data in BFD v3](#partially-adjudictated-claims-data-in-bfd-v3)
 - [Deduplicating Claims and Identifying Duplicates](#deduplicating-claims-and-identifying-duplicates)
 
 ---
 
-## What is BFD V3?
+## What is BFD v3?
 
-Beneficiary FHIR Database (BFD) is the FHIR server powering CMS’ [Blue Button 2.0](https://bluebutton.cms.gov/), [Claims Data to Part D Sponsors API](https://ab2d.cms.gov), [Beneficiary Claims Data API](https://bcda.cms.gov), and [Data at the Point of Care](https://dpc.cms.gov) APIs. BFD V3 is the next iteration of BFD, powered by the CMS’ Integrated Data Repository (IDR). BFD v1/v2 are powered by the CMS’ Chronic Conditions Warehouse (CCW), with partially-adjudicated claims data provided by the Replicated Data Access API (RDA). Some advantages of using the IDR, and changes from v2 -> V3 in general, are:  
+Beneficiary FHIR Database (BFD) is the FHIR server powering CMS’ [Blue Button 2.0](https://bluebutton.cms.gov/), [Claims Data to Part D Sponsors API](https://ab2d.cms.gov), [Beneficiary Claims Data API](https://bcda.cms.gov), and [Data at the Point of Care](https://dpc.cms.gov) APIs. BFD v3 is the next iteration of BFD, powered by the CMS’ Integrated Data Repository (IDR). BFD v1/v2 are powered by the CMS’ Chronic Conditions Warehouse (CCW), with partially-adjudicated claims data provided by the Replicated Data Access API (RDA). Some advantages of using the IDR, and changes from v2 -> v3 in general, are:  
 * [Improved data refresh rates](#data-ingestion-frequency-in-bfd-v3)  
 * [Utilizing a consistent source between partially and fully-adjudicated claims](#partially-adjudictated-claims-data-in-bfd-v3)  
 * [Reduced/elimination of instances of missing enrollees](#patient)  
@@ -30,22 +30,22 @@ Beneficiary FHIR Database (BFD) is the FHIR server powering CMS’ [Blue Button 
 
 ### Development Process 
 
-BFD V3 is in active development, and mappings can change at any time. Mappings will be current with the BFD V3 data dictionary. When BFD V3 is considered “stable,” an announcement will be made. 
-BFD V3 is currently under active development and subject to change.
-* All mappings will align with the BFD V3 data dictionary
-* Users should expect frequent updates and modifications until BFD V3 is stable
-* An official announcement will be made when BFD V3 transitions from active development to a stable release
-* Monitor for official announcements regarding BFD V3 stability before implementing in production environments
+BFD v3 is in active development, and mappings can change at any time. Mappings will be current with the BFD v3 data dictionary. When BFD v3 is considered “stable,” an announcement will be made. 
+BFD v3 is currently under active development and subject to change.
+* All mappings will align with the BFD v3 data dictionary
+* Users should expect frequent updates and modifications until BFD v3 is stable
+* An official announcement will be made when BFD v3 transitions from active development to a stable release
+* Monitor for official announcements regarding BFD v3 stability before implementing in production environments
 
-### Transitioning from BFD v1/v2 to BFD V3
+### Transitioning from BFD v1/v2 to BFD v3
 
-BFD v1/v2 will remain fully operational and supported through at least December 31, 2026. This transition to V3 won’t just affect the core BFD v1/v2 system —all APIs that depend on these versions will also be migrated to V3 simultaneously. This coordinated approach ensures consistency across the entire ecosystem and prevents orphaned dependencies that could cause integration issues.
+BFD v1/v2 will remain fully operational and supported through at least December 31, 2026. This transition to v3 won’t just affect the core BFD v1/v2 system —all APIs that depend on these versions will also be migrated to v3 simultaneously. This coordinated approach ensures consistency across the entire ecosystem and prevents orphaned dependencies that could cause integration issues.
 
-## Field Mappings and Data Element Changes from v2 -> V3
+## Field Mappings and Data Element Changes from v2 -> v3
 
 The BFD team has created a comprehensive data dictionary for individual data elements, including the element name, description, FHIRPath expressions, and other information such as which Code Systems are applicable (for CMS-specific terminology).   
 (link to DD, omitted for now while DD is updated.)
-**There will be a dedicated section on specific v2 -> V3 field mappings in a separate update**
+**There will be a dedicated section on specific v2 -> v3 field mappings in a separate update**
 
 Some resource-specific notes are below. 
 
@@ -55,7 +55,7 @@ Some resource-specific notes are below.
 * The Patient resource populates the US Core Sex Extension to represent Sex  
 * The extensions for Medicare-Medicaid dual status eligibility have been removed from the Patient resource (now on Coverage)  
 * “Member Number” now refers to an individual’s MBI  
-* **Patient Resource IDs are different between v2 and V3.** In V3, the resource ID of patient resources has no intrinsic meaning and is unrelated to the v2 resource ID.  
+* **Patient Resource IDs are different between v2 and v3.** In v3, the resource ID of patient resources has no intrinsic meaning and is unrelated to the v2 resource ID.  
 * Patient Merge Implemented - See dedicated section below
 
 ### Coverage
@@ -78,32 +78,32 @@ Some resource-specific notes are below.
 * [Addition of claim control numbers to track prior versions of a claim](#deduplicating-claims-and-identifying-duplicates)
 
 ## Patient Merge
-Patient merge is implemented in BFD V3. A downstream consumer (Blue Button 2.0 or CMS Bulk API) can query BFD using either an old or a new *MBI* for an individual, and the current patient resource will be returned. If a enrollee record is merged, the Patient.link element will be populated with the correct directionality (replaces or replaced-by). Claims are automatically re-mapped to the surviving Patient record.
+Patient merge is implemented in BFD v3. A downstream consumer (Blue Button 2.0 or CMS Bulk API) can query BFD using either an old or a new *MBI* for an individual, and the current patient resource will be returned. If a enrollee record is merged, the Patient.link element will be populated with the correct directionality (replaces or replaced-by). Claims are automatically re-mapped to the surviving Patient record.
 ?do we want an example here?
 
 ## FHIR Conformance
 
-BFD V3 resources conform with CARIN for Blue Button version 2.1.0, which itself builds upon US Core 6.1.0. BFD V3 supports FHIR R4.
+BFD v3 resources conform with CARIN for Blue Button version 2.1.0, which itself builds upon US Core 6.1.0. BFD v3 supports FHIR R4.
 
 ### Extension/Terminology changes CodeSystem/StructureDefinition resources (sub header of Conformance)
 
-Additionally, BFD V3 retires the usage of [http://bluebutton.cms.gov/resources/](http://bluebutton.cms.gov/resources/)<X> to represent extensions and CodeSystems. Instead, these are properly represented in V3 using StructureDefinition and CodeSystem resources.  
+Additionally, BFD v3 retires the usage of [http://bluebutton.cms.gov/resources/](http://bluebutton.cms.gov/resources/)<X> to represent extensions and CodeSystems. Instead, these are properly represented in v3 using StructureDefinition and CodeSystem resources.  
 Example:  
 > In v2, the “Near Line record identification code” uses an extension with the url:  
-[https://bluebutton.cms.gov/resources/variables/nch_near_line_rec_ident_cd/](https://bluebutton.cms.gov/resources/variables/nch_near_line_rec_ident_cd/) that also references a code system with the same url. In V3, the extension has a url of  
+[https://bluebutton.cms.gov/resources/variables/nch_near_line_rec_ident_cd/](https://bluebutton.cms.gov/resources/variables/nch_near_line_rec_ident_cd/) that also references a code system with the same url. In v3, the extension has a url of  
 [https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-NRLN-RIC-CD](https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-NRLN-RIC-CD), is represented as a StructureDefinition, and references a FHIR CodeSystem resource:  
 [https://bluebutton.cms.gov/fhir/CodeSystem/CLM-NRLN-RIC-CD](https://bluebutton.cms.gov/fhir/CodeSystem/CLM-NRLN-RIC-CD)   
 In the BFD data dictionary, fields that are populated by a CMS code system have a link to the CodeSystem url in the referenceTable column, for easy reference. FHIRPath expressions for extracting these fields also reference the extension urls to help target extraction of individual resources.
 
 There is one instance where BFD deliberately breaks the C4BB specification: there is an error in the published C4BB 2.1.0 Inpatient Institutional profile that disallows Practitioner resources for rendering providers. In CMS data, the overwhelming majority of inpatient institutional claims have an individual as a rendering provider. 
 
-## Data Ingestion Frequency in BFD V3
+## Data Ingestion Frequency in BFD v3
 
-In BFD v1/v2, there can be a several month delay between when a enrollee's information is created and when it is received by BFD. Based upon internal testing, this lag time has been reduced to zero in BFD V3. Often, a enrollee's information will be present in BFD several months before Medicare coverage starts. 
+In BFD v1/v2, there can be a several month delay between when a enrollee's information is created and when it is received by BFD. Based upon internal testing, this lag time has been reduced to zero in BFD v3. Often, a enrollee's information will be present in BFD several months before Medicare coverage starts. 
 
 The table below shows the frequency of updates for data ingested into BFD in each version of BFD. 
 
-| Resource | v2 | V3 |
+| Resource | v1/v2 | v3 |
 | :---- | :---- | :---- |
 | Patient | Weekly, on Friday | 6x/week, on Sunday-Friday |
 | Coverage | Weekly, on Friday | 6x/week, on Sunday-Friday |
@@ -113,7 +113,7 @@ The table below shows the frequency of updates for data ingested into BFD in eac
 
 ## Synthetic Data Notes
 
-Synthetic data in BFD v2 was generated using Synthea. V3 does not currently use Synthea, but there are plans for our upstream data source (the IDR) to generate synthetic data using Synthea in the future, at which point the sample data will have improved realism. Synthetic data in V3 today is representative of how individual fields may populate, but does not necessarily represent a longitudinal progression of an individual’s life. If there are specific issues with the synthetic data, please feel free to reach out to the API that you received a given resource from. We love customer interaction!
+Synthetic data in BFD v2 was generated using Synthea. v3 does not currently use Synthea, but there are plans for our upstream data source (the IDR) to generate synthetic data using Synthea in the future, at which point the sample data will have improved realism. Synthetic data in v3 today is representative of how individual fields may populate, but does not necessarily represent a longitudinal progression of an individual’s life. If there are specific issues with the synthetic data, please feel free to reach out to the API that you received a given resource from. We love customer interaction!
 
 ## Extracting Data Elements from BFD data
 
@@ -123,11 +123,11 @@ To properly resolve references to contained resources, ensure that your FHIRPath
 
 FHIRPath expressions can be conveniently used to create ViewDefinitions for use with SQL on FHIR ([https://build.fhir.org/ig/FHIR/sql-on-fhir-v2/](https://build.fhir.org/ig/FHIR/sql-on-fhir-v2/)). 
 
-## Partially-Adjudictated Claims Data in BFD V3
+## Partially-Adjudictated Claims Data in BFD v3
 
-Partially-adjudicated claims are limited to certain APIs. For questions about the availability of partially-adjudicated claims within V3 for a given CMS API, please contact that API team via their google group. 
+Partially-adjudicated claims are limited to certain APIs. For questions about the availability of partially-adjudicated claims within v3 for a given CMS API, please contact that API team via their google group. 
 
-BFD V3 enables more widespread availability of partially-adjudicated claim elements, and more consistency with adjudicated claims compared to v2. They are represented using the ExplanationOfBenefit resource, and are profiled to CARIN for Blue Button 2.1.0 profiles.   
+BFD v3 enables more widespread availability of partially-adjudicated claim elements, and more consistency with adjudicated claims compared to v2. They are represented using the ExplanationOfBenefit resource, and are profiled to CARIN for Blue Button 2.1.0 profiles.   
 Some notes on partially-adjudicated claims:
 
 * Data quality is lower than in adjudicated claims. Especially claims with a claim type code of 1XXX.   
