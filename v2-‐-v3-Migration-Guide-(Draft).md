@@ -53,32 +53,33 @@ Some resource-specific notes are below.
 
 * The Patient resource conforms to C4BB 2.1.0  
 * The Patient resource populates the US Core Sex Extension to represent Sex  
-* The extensions for Medicare-Medicaid dual status eligibility have been removed from the Patient resource (now on Coverage)  
+* Dual eligibility status extensions have been removed from the Patient resource and this information is now available through the Coverage resource  
 * “Member Number” now refers to an individual’s MBI  
-* **Patient Resource IDs are different between v2 and v3.** In v3, the resource ID of patient resources has no intrinsic meaning and is unrelated to the v2 resource ID.  
+* **Patient Resource IDs are different between v2 and v3.** In v3, the resource ID of Patient resources has no intrinsic meaning and is unrelated to the v2 resource ID  
 * Patient Merge Implemented - See dedicated section below
 
 ### Coverage
 
-* All extensions replaced with FHIR-conformant extensions + proper code systems  
+* All extensions replaced with FHIR-conformant extensions + proper CodeSystems  
 * Coverage resources now conform with C4BB 2.1.0, as well as US Core 6.1.0.  
-* Rx elements from Part D plans are present in the Part D coverage resource  
+* Rx elements from Part D plans are present in the Part D Coverage resource  
 * Additional Coverage resource for Dual Medicare-Medicaid eligibility status
-* Reference year + reference month concepts deprecated in favor of start and end dates for individual coverages
+* Reference year + reference month concepts deprecated in favor of start and end dates for individual Coverage resources
 
 ### ExplanationOfBenefit
 
 * All extensions replaced with FHIR-conformant extensions + proper code systems  
 * Claims are mapped to conform with C4BB 2.1.0  
-* DME claims have been re-mapped to the proper profile (Professional)  
+* DME claims now correctly use the Professional profile
 * Partially-adjudicated claims are represented using the ExplanationOfBenefit resource. These claims may not be available in all APIs.   
-* New metadata fields: source indicates the system at CMS the specific information was sourced from. For example NCH = National Claims History (All adjudicated claims),  FISS = Fiscal Intermediary Shared System (Partially-Adjudicated Institutional Claims), MCS = Multi Carrier System (Partially-Adjudicated Professional Claims), VIPS = Viable Information Processing Systems (Partially-Adjudicated DME claims)  
-* Tags & security elements. Blue Button 2.0 will return a security tag (42CFRPart2) if an item is determined to be sensitive under an inter-agency agreement with SAMHSA. partially-adjudicated and fully-adjudicated data will have tags to that effect.   
+* A new metadata field called 'source' has been added to identify the specific CMS system the information originated from. For example NCH = National Claims History (All adjudicated claims),  FISS = Fiscal Intermediary Shared System (Partially-Adjudicated Institutional Claims), MCS = Multi-Carrier System (Partially-Adjudicated Professional Claims), VMS = Viable Information Processing Systems (ViPS) Medicare Shared System (Partially-Adjudicated DME claims)  
+* A new metadata field called 'tag' will be populated to indicate whether an ExplanationOfBenefit is partially-adjudicated or fully-adjudicated
+* Metadata security labels have been added in BFD v3: BFD will return a security tag (42CFRPart2) if an item is determined to be sensitive under an inter-agency agreement with SAMHSA. Partially-adjudicated and fully-adjudicated data will have tags to that effect.  
 * Information related to cost information that does not relate to an actual “benefit” beyond payment has been moved from ExplanationOfBenefit.benefitBalance to ExplanationOfBenefit.total. Other fields remain unchanged. For example, “lifetime reserve days” remain under benefitBalance.   
 * [Addition of claim control numbers to track prior versions of a claim](#deduplicating-claims-and-identifying-duplicates)
 
 ## Patient Merge
-Patient merge is implemented in BFD v3. A downstream consumer (Blue Button 2.0 or CMS Bulk API) can query BFD using either an old or a new *MBI* for an individual, and the current patient resource will be returned. If a enrollee record is merged, the Patient.link element will be populated with the correct directionality (replaces or replaced-by). Claims are automatically re-mapped to the surviving Patient record.
+BFD v3 implements patient merge. This feature addresses situations where duplicate patient records exist or when patient information requires consolidation. Blue Button 2.0 and the CMS Bulk APIs can search for patients using any Medicare Beneficiary Identifier (MBI), regardless of whether it's a previous or current identifier. The system will always return the active patient record, ensuring consistent access to patient information. The Patient.link element captures the relationship between merged records, showing the directional flow of the merge (whether a record "replaces" another or was "replaced-by" another).
 ?do we want an example here?
 
 ## FHIR Conformance
@@ -87,15 +88,16 @@ BFD v3 resources conform with CARIN for Blue Button version 2.1.0, which itself 
 
 ### Extension/Terminology changes CodeSystem/StructureDefinition resources (sub header of Conformance)
 
-Additionally, BFD v3 retires the usage of [http://bluebutton.cms.gov/resources/](http://bluebutton.cms.gov/resources/)<X> to represent extensions and CodeSystems. Instead, these are properly represented in v3 using StructureDefinition and CodeSystem resources.  
+BFD v3 retires the usage of [http://bluebutton.cms.gov/resources/](http://bluebutton.cms.gov/resources/)<X> to represent extensions and CodeSystems. Instead, these are properly represented in v3 using StructureDefinition and CodeSystem resources.  
 Example:  
-> In v2, the “Near Line record identification code” uses an extension with the url:  
-[https://bluebutton.cms.gov/resources/variables/nch_near_line_rec_ident_cd/](https://bluebutton.cms.gov/resources/variables/nch_near_line_rec_ident_cd/) that also references a code system with the same url. In v3, the extension has a url of  
+> In v2, the “Near Line Record Identification Code” uses an extension with the url:  
+[https://bluebutton.cms.gov/resources/variables/nch_near_line_rec_ident_cd/](https://bluebutton.cms.gov/resources/variables/nch_near_line_rec_ident_cd/) that also references a code system with the same URL. In v3, the extension has a url of  
 [https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-NRLN-RIC-CD](https://bluebutton.cms.gov/fhir/StructureDefinition/CLM-NRLN-RIC-CD), is represented as a StructureDefinition, and references a FHIR CodeSystem resource:  
 [https://bluebutton.cms.gov/fhir/CodeSystem/CLM-NRLN-RIC-CD](https://bluebutton.cms.gov/fhir/CodeSystem/CLM-NRLN-RIC-CD)   
-In the BFD data dictionary, fields that are populated by a CMS code system have a link to the CodeSystem url in the referenceTable column, for easy reference. FHIRPath expressions for extracting these fields also reference the extension urls to help target extraction of individual resources.
+In the BFD data dictionary, fields that are populated by a CMS code system have a link to the CodeSystem URL in the referenceTable column, for easy reference. FHIRPath expressions for extracting these fields also reference the extension urls to help target extraction of individual resources.
 
-There is one instance where BFD deliberately breaks the C4BB specification: there is an error in the published C4BB 2.1.0 Inpatient Institutional profile that disallows Practitioner resources for rendering providers. In CMS data, the overwhelming majority of inpatient institutional claims have an individual as a rendering provider. 
+There is one instance where BFD deliberately breaks the C4BB specification: The published C4BB 2.1.0 Inpatient Institutional profile disallows Practitioner resources for rendering providers. In CMS data, the overwhelming majority of inpatient institutional claims have an individual as a rendering provider.
+
 
 ## Data Ingestion Frequency in BFD v3
 
