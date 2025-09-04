@@ -110,12 +110,12 @@ The table below shows the frequency of updates for data ingested into BFD in eac
 | Patient | Weekly, on Friday | 6x/week, on Sunday-Friday |
 | Coverage | Weekly, on Friday | 6x/week, on Sunday-Friday |
 | ExplanationOfBenefit - Part A/B (Adjudicated) | Weekly, on Friday Data is loaded the Friday after it is loaded into source system.  1-2 weeks from “adjudication” **→** BFD ingestion) | Weekly, on Tuesday Data is loaded the Tuesday after it is loaded into source system.  0-7 days from “adjudication” **→** BFD ingestion) |
-| ExplanationOfBenefit - Part D | Weekly, on Friday (1 week lag, same as Part A/B above) | 5x/week on Sun, M, Tu, W, Th |
-| ExplanationOfBenefit - Part A/B (Partially-Adjudicated) | 4x/week on Tu, W, Th, Sun (BCDA-only) | 4x/week on Tu, W, Th, Sun |
+| ExplanationOfBenefit - Part D | Weekly, on Friday (1 week lag, same as Part A/B above) | 5x/week on Sunday - Thursday |
+| ExplanationOfBenefit - Part A/B (Partially-Adjudicated) | 4x/week on Tuesday - Thursday and Sunday (BCDA-only) | 4x/week on Tuesday - Thursday and Sunday  |
 
 ## Synthetic Data Notes
 
-Synthetic data in BFD v2 was generated using Synthea. v3 does not currently use Synthea, but there are plans for our upstream data source (the IDR) to generate synthetic data using Synthea in the future, at which point the sample data will have improved realism. Synthetic data in v3 today is representative of how individual fields may populate, but does not necessarily represent a longitudinal progression of an individual’s life. If there are specific issues with the synthetic data, please feel free to reach out to the API that you received a given resource from. We love customer interaction!
+Synthetic data in BFD v2 was generated using Synthea (https://synthetichealth.github.io/synthea/#home) to approximate the mathematical and statistical properties of real data. Synthetic data in v3 today is representative of how individual fields may populate, but does not necessarily represent a longitudinal progression of an individual’s life. There are future plans to regenerate synthtic data using Synthea but there is no timeline for this effort. If there are specific issues with the synthetic data in v3, please feel free to reach out to the API that you received a given resource from. We love customer interaction!
 
 ## Extracting Data Elements from BFD data
 
