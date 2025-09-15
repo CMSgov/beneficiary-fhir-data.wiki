@@ -51,8 +51,8 @@ The BFD team has created a comprehensive data dictionary for individual data ele
 
 The BFD Data Dictionary is the authoritative source for mappings between BFD's upstream data source (the IDR) and BFD's representation of them using FHIR. The data dictionary also contains mappings from CCLF to FHIR, as well as the CCW column (from the BFD v1/v2 data dictionary) to the FHIR element in v3. Not all elements are an exact match, and there has been consolidation of elements where possible. 
 Some examples of improvements in BFD v3:
-* In BFD v1/v2, there are 37 separately-defined extensions to represent "present on admission" indicators for a diagnosis. BFD v3 eliminates all of these extensions by using the ExplanationOfBenefit.diagnosis.onAdmission field with the industry-standard "CMS Present On Admission Indicator Codes Value Set"
-* In BFD v1/v2, fields from the CCW such as BENE_PTNT_STUS_CD and NCH_PTNT_STATUS_IND_CD are present, but are duplicative. The data dictionary in v3 notes that these fields are consolidated and represented by BENE_PTNT_STUS_CD alone
+* In BFD v1/v2, there are 37 separately-defined extensions to represent "present on admission" indicators for a diagnosis. BFD v3 eliminates all of these extensions by using the ExplanationOfBenefit.diagnosis.onAdmission field with the industry-standard "CMS Present On Admission Indicator Codes Value Set".
+* In BFD v1/v2, fields from the CCW such as BENE_PTNT_STUS_CD and NCH_PTNT_STATUS_IND_CD are present, but are duplicative. The data dictionary in v3 notes that these fields are consolidated and represented by BENE_PTNT_STUS_CD alone.
 * In BFD v1/v2, fields such as CST_SHR_GRP_CD_01 are represented using 13 extensions that are co-dependent. In BFD v3, the concept of the cost sharing group is represented by multiple extensions, but has no monthly component to it, rather it's tied to the currently active coverage. 
 
 BFD will continually update the "notes" column for each field to address questions about the appropriate usage of each field, and it is strongly recommended to reference the data dictionary while migrating from v1/v2 to v3. 
