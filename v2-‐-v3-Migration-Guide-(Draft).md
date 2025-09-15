@@ -3,6 +3,7 @@
   - [Development Process](#development-process)
   - [Transitioning from BFD v1/v2 to BFD v3](#transitioning-from-bfd-v1v2-to-bfd-v3)
 - [Field Mappings and Data Element Changes from v2 -> v3](#field-mappings-and-data-element-changes-from-v2---v3)
+  - [BFD Data Dictionary](#bfd-data-dictionary)
   - [Patient](#patient)
   - [Coverage](#coverage)
   - [ExplanationOfBenefit](#explanationofbenefit)
@@ -19,7 +20,7 @@
 
 ## What is BFD v3?
 
-Beneficiary FHIR Database (BFD) is the FHIR server powering CMS’ [Blue Button 2.0](https://bluebutton.cms.gov/), [Claims Data to Part D Sponsors API](https://ab2d.cms.gov), [Beneficiary Claims Data API](https://bcda.cms.gov), and [Data at the Point of Care](https://dpc.cms.gov) APIs. BFD v3 is the next iteration of BFD, powered by the CMS’ Integrated Data Repository (IDR). BFD v1/v2 are powered by the CMS’ Chronic Conditions Warehouse (CCW), with partially-adjudicated claims data provided by the Replicated Data Access API (RDA). Some advantages of using the IDR, and changes from v2 -> v3 in general, are:  
+Beneficiary FHIR Database (BFD) is the FHIR server powering CMS’ [Blue Button 2.0](https://bluebutton.cms.gov/), [Claims Data to Part D Sponsors API](https://ab2d.cms.gov), [Beneficiary Claims Data API](https://bcda.cms.gov), and [Data at the Point of Care](https://dpc.cms.gov) APIs. BFD v3 is the next iteration of BFD, a FHIR R4 server powered by the CMS’ Integrated Data Repository (IDR). BFD v1/v2 are powered by the CMS’ Chronic Conditions Warehouse (CCW), with partially-adjudicated claims data provided by the Replicated Data Access API (RDA). Some advantages of using the IDR, and changes from v2 -> v3 in general, are:  
 * [Improved data refresh rates](#data-ingestion-frequency-in-bfd-v3)  
 * [Utilizing a consistent source between partially and fully-adjudicated claims](#partially-adjudictated-claims-data-in-bfd-v3)  
 * [Reduced/elimination of instances of missing enrollees](#patient)  
@@ -45,7 +46,16 @@ BFD v1/v2 will remain fully operational and supported through at least December 
 
 The BFD team has created a comprehensive data dictionary for individual data elements, including the element name, description, FHIRPath expressions, and other information such as which Code Systems are applicable (for CMS-specific terminology).   
 (link to DD, omitted for now while DD is updated.)
-**There will be a dedicated section on specific v2 -> v3 field mappings in a separate update**
+
+### BFD Data Dictionary
+
+The BFD Data Dictionary is the authoritative source for mappings between BFD's upstream data source (the IDR) and BFD's representation of them using FHIR. The data dictionary also contains mappings from CCLF to FHIR, as well as the CCW column (from the BFD v1/v2 data dictionary) to the FHIR element in v3. Not all elements are an exact match, and there has been consolidation of elements where possible. 
+Some examples of improvements in BFD v3:
+* In BFD v1/v2, there are 37 separately-defined extensions to represent "present on admission" indicators for a diagnosis. BFD v3 eliminates all of these extensions by using the ExplanationOfBenefit.diagnosis.onAdmission field with the industry-standard "CMS Present On Admission Indicator Codes Value Set"
+* In BFD v1/v2, fields from the CCW such as BENE_PTNT_STUS_CD and NCH_PTNT_STATUS_IND_CD are present, but are duplicative. The data dictionary in v3 notes that these fields are consolidated and represented by BENE_PTNT_STUS_CD alone
+* In BFD v1/v2, fields such as CST_SHR_GRP_CD_01 are represented using 13 extensions that are co-dependent. In BFD v3, the concept of the cost sharing group is represented by multiple extensions, but has no monthly component to it, rather it's tied to the currently active coverage. 
+
+BFD will continually update the "notes" column for each field to address questions about the appropriate usage of each field, and it is strongly recommended to reference the data dictionary while migrating from v1/v2 to v3. 
 
 Some resource-specific notes are below. 
 
@@ -68,10 +78,11 @@ Some resource-specific notes are below.
 
 ### ExplanationOfBenefit
 
-* All extensions replaced with FHIR-conformant extensions + proper code systems  
-* Claims are mapped to conform with C4BB 2.1.0  
-* DME claims now correctly use the Professional profile
-* Partially-adjudicated claims are represented using the ExplanationOfBenefit resource. These claims may not be available in all APIs.   
+* All extensions replaced with FHIR-conformant extensions + proper code systems.  
+* Claims are mapped to conform with C4BB 2.1.0.  
+* DME claims now correctly use the Professional profile.  
+* Partially-adjudicated claims are represented using the ExplanationOfBenefit resource. These claims may not be available in all APIs.  
+* Notice of hospice election is available in BFD v3, with claim types 1900 and 2900. These claims do not receive an adjudicated version, but are almost always followed up with a submitted hospice claim several weeks after the notice of election is available.  
 * A new metadata field called 'source' has been added to identify the specific CMS system the information originated from. For example NCH = National Claims History (All adjudicated claims),  FISS = Fiscal Intermediary Shared System (Partially-Adjudicated Institutional Claims), MCS = Multi-Carrier System (Partially-Adjudicated Professional Claims), VMS = Viable Information Processing Systems (ViPS) Medicare Shared System (Partially-Adjudicated DME claims)  
 * A new metadata field called 'tag' will be populated to indicate whether an ExplanationOfBenefit is partially-adjudicated or fully-adjudicated
 * Metadata security labels have been added in BFD v3: BFD will return a security tag (42CFRPart2) if an item is determined to be sensitive under an inter-agency agreement with SAMHSA. Partially-adjudicated and fully-adjudicated data will have tags to that effect.  
