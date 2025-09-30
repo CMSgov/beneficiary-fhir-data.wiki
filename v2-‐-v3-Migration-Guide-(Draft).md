@@ -13,7 +13,7 @@
 - [Data Ingestion Frequency in BFD v3](#data-ingestion-frequency-in-bfd-v3)
 - [Synthetic Data Notes](#synthetic-data-notes)
 - [Extracting Data Elements from BFD data](#extracting-data-elements-from-bfd-data)
-- [Partially-Adjudictated Claims Data in BFD v3](#partially-adjudictated-claims-data-in-bfd-v3)
+- [Partially-Adjudicated Claims Data in BFD v3](#partially-adjudicated-claims-data-in-bfd-v3)
 - [Deduplicating Claims and Identifying Duplicates](#deduplicating-claims-and-identifying-duplicates)
 
 ---
@@ -22,7 +22,7 @@
 
 Beneficiary FHIR Database (BFD) is the FHIR server powering CMS’ [Blue Button 2.0](https://bluebutton.cms.gov/), [Claims Data to Part D Sponsors API](https://ab2d.cms.gov), [Beneficiary Claims Data API](https://bcda.cms.gov), and [Data at the Point of Care](https://dpc.cms.gov) APIs. BFD v3 is the next iteration of BFD, a FHIR R4 server powered by the CMS’ Integrated Data Repository (IDR). BFD v1/v2 are powered by the CMS’ Chronic Conditions Warehouse (CCW), with partially-adjudicated claims data provided by the Replicated Data Access API (RDA). Some advantages of using the IDR, and changes from v2 -> v3 in general, are:  
 * [Improved data refresh rates](#data-ingestion-frequency-in-bfd-v3)  
-* [Utilizing a consistent source between partially and fully-adjudicated claims](#partially-adjudictated-claims-data-in-bfd-v3)  
+* [Utilizing a consistent source between partially and fully-adjudicated claims](#partially-adjudicated-claims-data-in-bfd-v3)  
 * [Reduced/elimination of instances of missing enrollees](#patient)  
 * [Additional information for Part D](#coverage)  
 * [Improved FHIR Conformance](#fhir-conformance)  
@@ -136,7 +136,7 @@ To properly resolve references to contained resources, ensure that your FHIRPath
 
 FHIRPath expressions can be conveniently used to create ViewDefinitions for use with SQL on FHIR ([https://build.fhir.org/ig/FHIR/sql-on-fhir-v2/](https://build.fhir.org/ig/FHIR/sql-on-fhir-v2/)). 
 
-## Partially-Adjudictated Claims Data in BFD v3
+## Partially-Adjudicated Claims Data in BFD v3
 
 Partially-adjudicated claims are limited to certain APIs. For questions about the availability of partially-adjudicated claims within v3 for a given CMS API, please contact that API team via their google group. 
 
