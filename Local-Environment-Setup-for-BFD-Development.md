@@ -164,61 +164,6 @@ Once added to the organization, navigate to the team link above and click the �
 
 Once you have the organization added to your account, are included in the above group, and have github set up with the appropriate keys, you should be able to push to the main repo.
 
-### AWS
-
-Amazon Web Services (AWS) are heavily used in the project. The command line tool (CLI) lets you communicate with AWS with easy terminal commands and is occasionally useful for transferring files to and from your local machine during development.
-
-Follow the instructions here to install the CLI:
-<https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html>
-
-You should just need to download/run the PKG, but you can also install via the command line if you’d like.
-
-Initially, you won’t have an AWS account to connect to and use AWS. Get an account by following the instructions here under “VPN and AWS”:
-<https://confluence.cms.gov/pages/viewpage.action?pageId=302580951>
-
-Once you have an AWS account, you can log into AWS console site, which is used to manage the databases, load files, and other aspects of the deployed application environments.
-
-You’ll want to properly setup your access key and 2FA in the AWS console as well:
-
-1. Log into AWS (and proceed to security credentials) via <https://console.aws.amazon.com/iam/home?#/security_credentials>
-2. Set up your 2 factor authentication by following the steps here: [Enabling a virtual multi-factor authentication (MFA) device (console) - AWS Identity and Access Management](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa_enable_virtual.html#enable-virt-mfa-for-iam-user)
-
-* It is recommended to use Google Authenticator for this.
-* Once set up, your device should appear on the security credentials page at the bottom like this, with a unique device ID for your device:
-![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/e69e6748-ff86-4834-bc03-a1cba48d945f)
-
-3. Click “Create Access Key”
-<img width="1233" alt="image" src="https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/d98312e8-e557-49fc-ad6b-55827b864109">
-4. Once clicked, it will create an access key and allow you to get the secret value once. Leave this window open (dont complete the setup of the key yet)
-
-AWS uses a temporary credentialing system to restrict access via a token with a short expiry. The long-term credential is connected to your account details, and the other profile (your “short-term” profile) has its credentials generated from a call using the long-term credentials, which only have access to generate a short-term access token. Let's set up the files that will control these credentials locally.
-
-5. Next we'll set up AWS vault to store our AWS credentials and profiles.
-
-Install AWS vault: `brew install --cask aws-vault`
-
-Initialize AWS profile files and folders: `aws configure` (fill in anything, it will soon be replaced, we're just getting the .aws directory set up)
-
-Run the first two scripts (sample generated aws-vault configuration and bundle installation) in [the IAM database auth page](https://github.com/CMSgov/beneficiary-fhir-data/wiki/iam-database-auth) page to set up your profiles with aws vault.
-
-Set your new default profile as an environment variable: `export AWS_PROFILE=bfd`
-
-This will tell AWS which profile to use, which will align to the profiles the script created.
-
-Run `aws-vault` and add bfd in order to create a new keychain
-
-Now that everything is set up, you can get a temporary token (and test things worked) by entering:
-
-`aws-vault exec bfd -- aws sts get-caller-identity`
-
-This will generate the short-term token under your cms profile in the credentials file. Note that this is (by design) a short-term token. After the token expires (after about a day) you'll need to run the command again to generate a new token.
-
-You will likely be prompted for your local machine password, and 2-factor authenticator value. If it worked, you should see output that prints your userId, Account, and arn value. From here you should be able to perform aws cli commands and the token generated will be automatically used until it eventually times out.
-
-Note: You'll need to rotate your aws credentials every 90 days; you can do this at any time easily by using `aws-vault rotate bfd`
-
-
-
 ### KION Programmatic & AWS Access (Vault-Alternative and mandatory for greenfield)
 
 #### Programmatic Access
