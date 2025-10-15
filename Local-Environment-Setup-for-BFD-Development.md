@@ -18,18 +18,51 @@ Homebrew allows very easy installation of things with simple commands like `brew
 
 ### Java
 
-BFD is currently using Java 21. There are many ways to get the SDK for java installed on your machine. BFD currently recommends the amazon corretto SDK, to align with our deployed SDK versions.
-<https://docs.aws.amazon.com/corretto/latest/corretto-21-ug/macos-install.html>
+> **⚠️ Important Update:** BFD has been upgraded from Java 21 to **Java 25** (Amazon Corretto).
 
-Another option is to use openJdk with brew:
+BFD is currently using **Amazon Corretto JDK 25**. There are several ways to install the SDK on your machine.
 
-`brew install openjdk@21`
+#### Option 1: Amazon Corretto 25 (Recommended)
 
-Either SDK should be functionally equivalent, but corretto may have minor bugfixes and performance improvements over openJdk.
+Download and install Amazon Corretto 25 from the official Amazon website:
+<https://docs.aws.amazon.com/corretto/latest/corretto-25-ug/downloads-list.html>
 
-After installing Java, set your JAVA_HOME environment variable in the terminal:
+#### Option 2: Homebrew Installation
 
-`export JAVA_HOME="$(/usr/libexec/java_home)"`
+You can also install Java 25 using Homebrew:
+
+```sh
+brew install openjdk@25
+```
+
+Or use Amazon Corretto via Homebrew Cask:
+
+```sh
+brew install --cask corretto25
+```
+
+#### Setting JAVA_HOME
+
+After installing Java 25, set your JAVA_HOME environment variable in the terminal:
+
+```sh
+# If Amazon Corretto 25 is installed via the macOS JDK installer
+export JAVA_HOME=$(/usr/libexec/java_home -v 25)
+export PATH="$JAVA_HOME/bin:$PATH"
+
+# Verify the installation
+java -version
+mvn -v
+```
+
+If you installed Corretto using a package that created a JVM under `/Library/Java/JavaVirtualMachines/`, you can set `JAVA_HOME` directly:
+
+```sh
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/amazon-corretto-25.jdk/Contents/Home
+export PATH="$JAVA_HOME/bin:$PATH"
+```
+
+**Tip:** Add these export commands to your `~/.zshrc` or `~/.bash_profile` to make them permanent.
 
 ### Maven
 
@@ -37,26 +70,35 @@ Maven is used to manage building the application and artifacts/dependencies. Ins
 
 `brew install maven`
 
-Once installed you can test it with mvn -version which should look something like this:
+Once installed you can test it with `mvn -version` which should look something like this:
 
 ![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/1af1b89a-476e-4044-bdc4-24dab1bc0a86)
 
-You'll need to configure your maven toolchain to point to your recently installed Java SDK. Configure your `~/.m2/toolchains.xml` file to look like the following (change the jdkHome and version as needed to match your setup):
-    xml
-    > <?xml version="1.0" encoding="UTF8"?>
->     <toolchains>
->       <!-- JDK toolchains -->
->       <toolchain>
->         <type>jdk</type>
->         <provides>
->            <version>21</version>
->            <vendor>sun</vendor>
->         </provides>
->         <configuration>
->             <jdkHome>/Library/Java/JavaVirtualMachines/amazon-corretto-21.jdk/Contents/Home</jdkHome>
->         </configuration>
->        </toolchain>
->     </toolchains>
+#### Maven Toolchains Configuration
+
+You'll need to configure your maven toolchain to point to your recently installed **Java 25 SDK**. Configure your `~/.m2/toolchains.xml` file to look like the following:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<toolchains>
+  <!-- JDK toolchains -->
+  <toolchain>
+    <type>jdk</type>
+    <provides>
+      <version>25</version>
+    </provides>
+    <configuration>
+      <jdkHome>/Library/Java/JavaVirtualMachines/amazon-corretto-25.jdk/Contents/Home</jdkHome>
+    </configuration>
+  </toolchain>
+</toolchains>
+```
+
+**Note:** Update the `<jdkHome>` path to match your actual Java 25 installation location. You can find this by running:
+
+```sh
+/usr/libexec/java_home -v 25
+```
 
 ### gRPC
 
