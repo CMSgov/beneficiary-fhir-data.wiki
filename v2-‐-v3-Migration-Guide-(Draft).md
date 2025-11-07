@@ -12,6 +12,7 @@
   - [Extension/Terminology changes CodeSystem/StructureDefinition resources](#extensionterminology-changes-codesystemstructuredefinition-resources-sub-header-of-conformance)
 - [Data Ingestion Frequency in BFD v3](#data-ingestion-frequency-in-bfd-v3)
 - [Synthetic Data Notes](#synthetic-data-notes)
+- [Data for Medicare Advantage Beneficiaries](#data-for-medicare-advantage-beneficiaries)
 - [Extracting Data Elements from BFD data](#extracting-data-elements-from-bfd-data)
 - [Partially-Adjudicated Claims Data in BFD v3](#partially-adjudicated-claims-data-in-bfd-v3)
 - [Deduplicating Claims and Identifying Duplicates](#deduplicating-claims-and-identifying-duplicates)
@@ -127,6 +128,10 @@ The table below shows the frequency of updates for data ingested into BFD in eac
 ## Synthetic Data Notes
 
 Synthetic data in BFD v2 was generated using Synthea (https://synthetichealth.github.io/synthea/#home) to approximate the mathematical and statistical properties of real data. Synthetic data in v3 today is representative of how individual fields may populate, but does not necessarily represent a longitudinal progression of an individual’s life. There are future plans to regenerate synthtic data using Synthea but there is no timeline for this effort. If there are specific issues with the synthetic data in v3, please feel free to reach out to the API that you received a given resource from. We love customer interaction!
+
+## Data for Medicare Advantage Beneficiaries
+
+Like BFD v2, BFD v3 surfaces some claims for beneficiaries that are submitted while they are covered by a Medicare Advantage (Part C) plan. In v2, these claims are generally limited to certain SNF claims, hospice claims, and professional / carrier claims for MA enrollees enrolled in research studies, as well as those during a 30 month transition period for ESRD. v3 adds information-only inpatient claims to this list. If a beneficiary enrolled in a Medicare Advantage plan has an inpatient stay at a facility that participates in the IPPS (https://www.cms.gov/cms-guide-medical-technology-companies-and-other-interested-parties/payment/ipps), the facility will submit two claims: one to the Medicare Advantage plan, and a copy to the MAC, marked as "no bill". These claims will have a CLM_RLT_COND_CD value of 04 (indicating information only.) These claims also have claim type codes of 61, 62, 63, or 64. 
 
 ## Extracting Data Elements from BFD data
 
