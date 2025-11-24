@@ -463,7 +463,9 @@ BFD uses checkstyle to keep documentation consistent and does automatic checks o
 
 ![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/7f1ad8b1-469e-4590-9855-22afef093bfb)
 
-Once installed, point it at the BFD checkstyle file which can be found at the root level of the apps folder. The checkstyle plugin settings can be found in Settings > Tools > Checkstyle. Add the file with the + under configuration file. Note that you must change your Checkstyle version to an older version - most of the team uses 10.17.0. Using the latest version will *not work*.
+Once installed, point it at the BFD checkstyle file which can be found at the root level of the apps folder. The checkstyle plugin settings can be found in Settings > Tools > Checkstyle. Add the file with the + under configuration file.
+
+Note that you must change your Checkstyle version to an older version - most of the team uses 10.17.0. Using the latest version will *not work*.
 
 ![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/73daf568-1679-4c3d-8722-57ef771a1e8a)
 
