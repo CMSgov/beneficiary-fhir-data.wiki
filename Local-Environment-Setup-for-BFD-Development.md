@@ -469,6 +469,21 @@ Note that you must change your Checkstyle version to an older version - most of 
 
 ![image](https://github.com/CMSgov/beneficiary-fhir-data/assets/1200656/73daf568-1679-4c3d-8722-57ef771a1e8a)
 
+#### google-java-format Plugin
+
+BFD uses google-java-format for formatting Java code properly. Install the google-java-format plugin in the IntelliJ plugin marketplace. It will require a restart of the IDE, and then will require some additional steps in order to add the additional classes for formatting. To do that, go to `Help→Edit Custom VM Options...` and paste in these lines:
+
+```
+--add-exports=jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED
+--add-exports=jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED
+--add-exports=jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED
+--add-exports=jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED
+--add-exports=jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED
+--add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED
+```
+
+Restart, and it should be working properly.
+
 #### Java Formatting
 
 The main IntelliJ styling matches the codebase pretty well, but a couple adjustments will help avoid some common pitfalls:
