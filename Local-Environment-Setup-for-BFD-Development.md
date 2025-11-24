@@ -482,7 +482,7 @@ BFD uses google-java-format for formatting Java code properly. Install the googl
 --add-exports=jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED
 ```
 
-Restart, and it should be working properly.
+Restart your IDE again, and it should be working properly.
 
 #### Java Formatting
 
