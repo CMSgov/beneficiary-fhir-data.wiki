@@ -33,12 +33,12 @@
 Created by Centers for Medicare & Medicaid Services (CMS), Beneficiary FHIR Data server (BFD) helps a variety of healthcare organizations better serve the health and health information needs of Medicare beneficiaries. BFD powers CMS’ [Blue Button 2.0](https://bluebutton.cms.gov/), [Claims Data to Part D Sponsors API](https://ab2d.cms.gov/), [Beneficiary Claims Data API](https://bcda.cms.gov/), and [Data at the Point of Care](https://dpc.cms.gov/) APIs, which share healthcare data with app developers, insurers, healthcare providers, and provider groups. BFD uses [Fast Healthcare Interoperability Resources (FHIR)](https://hl7.org/fhir/?utm_referrer=https%3A%2F%2Fwww.hl7.org%2F) to make sure beneficiary data is shared securely in standard formats accessible to a wide range of systems.
 
 ## What is BFD version 3 (v3)?
-BFD was created in 2020 In v3, BFD has made improvements including:
+BFD was created in 2020. In v3, BFD has made improvements including:
 * [Improved data refresh rates](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#data-ingestion-frequency-in-bfd-v3)
 * [Utilizing a consistent source between partially and fully adjudicated claims](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#partially-adjudicated-claims-data-in-bfd-v3)
 * [Reduced/elimination of instances of missing enrollees](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#patient)
 * [Additional information for Part D](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#coverage)
-* [Improved FHIR cConformance](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#fhir-conformance)
+* [Improved FHIR Conformance](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#fhir-conformance)
 * [Addition of StructureDefinition and CodeSystem resources](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#extensionterminology-changes-codesystemstructuredefinition-resources-sub-header-of-conformance)
 * [Verified FHIRPath for each data element to ease extraction of data](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#extracting-data-elements-from-bfd-data)
 
@@ -58,7 +58,7 @@ Like BFD v2, v3 surfaces claims for beneficiaries covered by a Medicare Advantag
 
 #### v3 additions to available data
 
- v3 makes data from information-only inpatient available to organizations. . If a beneficiary enrolled in a Medicare Advantage plan has an inpatient stay at a facility using the [Inpatient Prospective Payment System (IPPS)](https://www.cms.gov/cms-guide-medical-technology-companies-and-other-interested-parties/payment/ipps), 
+ v3 makes data from information-only inpatient available to organizations. If a beneficiary enrolled in a Medicare Advantage plan has an inpatient stay at a facility using the [Inpatient Prospective Payment System (IPPS)](https://www.cms.gov/cms-guide-medical-technology-companies-and-other-interested-parties/payment/ipps), 
 ), the facility will submit claims to:
 
 * The Medicare Advantage plan
@@ -76,7 +76,7 @@ BFD v3 is currently under active development and subject to change. appings can 
 Watch for official announcements r before implementing v3 in production environments
 
 ## Transitioning from BFD v1/v2 to BFD v3
-BFD v1 and v2 will remain operational and be supported through at least December 31, 2026. This transition to v3 won’t just affect the core BFD v1/v2 system. AllAPIs that depend on these versions will also be migrated to v3 simultaneously. This coordinated approach ensures consistency across the ecosystem and prevents orphaned dependencies that could cause integration issues.
+BFD v1 and v2 will remain operational and be supported through at least December 31, 2026. This transition to v3 won’t just affect the core BFD v1/v2 system. All APIs that depend on these versions will also be migrated to v3 simultaneously. This coordinated approach ensures consistency across the ecosystem and prevents orphaned dependencies that could cause integration issues.
 
 ## Field Mappings and Data Element Changes from v2 to v3
 The BFD team created a comprehensive data dictionary for individual data elements. These include the element name, description, FHIRPath expressions, and other information such as which Code Systems are applicable (for CMS-specific terminology).
