@@ -1,3 +1,4 @@
+# Index
 - [What is BFD version 3 (v3)?](#what-is-bfd-version-3-v3)
    * [v1 and v2: two upstream data sources](#v1-and-v2-two-upstream-data-sources)
    * [v3: a single Integrated Data Repository](#v3-a-single-integrated-data-repository)
