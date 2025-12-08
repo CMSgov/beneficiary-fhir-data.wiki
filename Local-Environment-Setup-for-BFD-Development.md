@@ -364,7 +364,7 @@ This is a simple wrapper around the AWS CLI that will route requests to localsta
 
 ### OpenTofu
 
-OpenTofu (often referred to as "Terraform" by the team since OpenTofu is a more permissive fork) is used to automate the creation of cloud resources like provisioning infrastructure. This is used in many of our deployment flows and automates the creation of many permissions and AWS resources so they are easily recreated if needed.
+OpenTofu (often referred to as "Terraform" since OpenTofu is a more permissive fork of Terraform) is used to automate the creation of cloud resources, e.g. AWS infrastructure. This is used in many of our deployment flows and automates the creation of many permissions and AWS resources so they are easily recreated if needed.
 
 While we can install `opentofu` directly, contributors should use [`tenv`](https://github.com/tofuutils/tenv) to manage their OpenTofu installation and ensure that the correct version of OpenTofu is _always_ being used. Install it using Brew:
 
