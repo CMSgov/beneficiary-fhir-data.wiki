@@ -21,6 +21,8 @@ Homebrew allows very easy installation of things with simple commands like `brew
 
 BFD is deployed on [Amazon Corretto](https://aws.amazon.com/corretto/).
 While corretto is _just_ another distribution of the OpenJDK, it makes sense that contributors also use the same OpenJDK distribution in their local as BFD does in production.
+
+#### Installation
 There are a number of ways to install this on your machine.
 Here are two options:
 
@@ -29,7 +31,7 @@ Here are two options:
 
 #### Setting JAVA_HOME
 
-After installing Java 25, set your JAVA_HOME environment variable in the terminal:
+With Java 25 installed, set your `JAVA_HOME` environment variable in the terminal:
 
 ```sh
 # If Amazon Corretto 25 is installed via the macOS JDK installer
