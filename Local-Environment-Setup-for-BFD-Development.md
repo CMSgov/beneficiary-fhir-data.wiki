@@ -2,9 +2,10 @@
 
 In order to develop and run BFD locally, there are a number of required pieces of software that will need to be installed. This guide intends to walk through the installation steps for that software in order to quickly get you up to speed on contributing to BFD.
 
-## Mac Instructions
+## macOS Instructions
 
-Most developers who contribute to BFD are using Mac, so this setup guide will be focused on Mac-centric setup steps. If you need windows-specific help contributing to BFD, please contact the BFD team for support.
+Contributors to BFD primarily use macOS.
+Naturally, this document focuses on configuration for the macOS platform, darwin/arm64.
 
 ### Homebrew
 
