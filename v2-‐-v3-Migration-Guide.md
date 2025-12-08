@@ -30,7 +30,7 @@
 ---
 ## What is BFD?
 
-Created by Centers for Medicare & Medicaid Services (CMS), Beneficiary FHIR Data server (BFD) helps a variety of healthcare organizations better serve the health and health information needs of Medicare beneficiaries. BFD powers CMS’ [Blue Button 2.0](https://bluebutton.cms.gov/), [Claims Data to Part D Sponsors API](https://ab2d.cms.gov/), [Beneficiary Claims Data API](https://bcda.cms.gov/), and [Data at the Point of Care](https://dpc.cms.gov/) APIs, which share healthcare data with app developers, insurers, healthcare providers, and provider groups. BFD uses [Fast Healthcare Interoperability Resources (FHIR)](https://hl7.org/fhir/?utm_referrer=https%3A%2F%2Fwww.hl7.org%2F) to make sure beneficiary data is shared securely in standard formats accessible to a wide range of systems.
+Created by Centers for Medicare & Medicaid Services (CMS), Beneficiary FHIR Data server (BFD) helps a variety of healthcare organizations better serve the health and health information needs of Medicare beneficiaries. BFD powers CMS [Blue Button 2.0](https://bluebutton.cms.gov/), [Claims Data to Part D Sponsors API](https://ab2d.cms.gov/), [Beneficiary Claims Data API](https://bcda.cms.gov/), and [Data at the Point of Care](https://dpc.cms.gov/) APIs, which share healthcare data with app developers, insurers, healthcare providers, and provider groups. BFD uses [Fast Healthcare Interoperability Resources (FHIR)](https://hl7.org/fhir/?utm_referrer=https%3A%2F%2Fwww.hl7.org%2F) to make sure beneficiary data is shared securely in standard formats accessible to a wide range of systems.
 
 ## What is BFD version 3 (v3)?
 BFD was created in 2020. In v3, BFD has made improvements including:
@@ -48,7 +48,7 @@ Initially BFD leveraged the Chronic Conditions Warehouse (CCW) and Replicated Da
 
 ### v3: a single Integrated Data Repository
 
- v3 is the next iteration of BFD, a FHIR R4 server powered by CMS’s Integrated Data Repository (IDR). BFD versions 1 and 2 will be supported through at least December 31, 2026. 
+v3 is the next iteration of BFD, a FHIR R4 server powered by CMS Integrated Data Repository (IDR). BFD versions 1 and 2 will be supported through at least December 31, 2026.
 
 ### Data for Medicare Advantage Beneficiaries
 
@@ -173,7 +173,7 @@ BFD v3 enables more widespread availability of partially adjudicated claim eleme
 Partially adjudicated claims are limited to certain APIs. For questions about their availability for a given CMS API, please contact that API team via their Google Group.
 
 **Notes on partially adjudicated claims**
-* They have lower data quality than  adjudicated claims in their early phases. This is especially true for those with a claim type code of 1XXX.
+* They have lower data quality than adjudicated claims in their early phases. This is especially true for those with a claim type code of 1XXX.
 * The Meta.tag key can be used to determine if a claim is considered adjudicated or partially adjudicated.
 * Not all fields are available in partially adjudicated claims. Most of these relate to benefit balance information that isn’t available until a claim has been fully adjudicated.
 
