@@ -180,15 +180,6 @@ Once added to the organization, navigate to the team link above and click the â€
 
 Once you have the organization added to your account, are included in the above group, and have github set up with the appropriate keys, you should be able to push to the main repo.
 
-### KION Programmatic & AWS Access (Vault-Alternative and mandatory for greenfield)
-
-#### Programmatic Access
-> **Note**: Your cloud access role must have access to generate API keys. This is granted by the KION Support team and you can request this via Jira ticket using similar steps found later in this document. 
-
-[CMS Kion Documentation](https://cloud.cms.gov/kion-api-cli-and-programmatic-access) - Programmatic Access Setup
-
-Programmatic access for KION has a few distinct steps. In order for programmatic access to work, you must already have a Cloud access role, the process for receiving one of these is found above. 
-
 ## Install kion-cli
 
 ```sh
