@@ -19,28 +19,13 @@ Homebrew allows very easy installation of things with simple commands like `brew
 
 ### Java
 
-> **⚠️ Important Update:** BFD has been upgraded from Java 21 to **Java 25** (Amazon Corretto).
+BFD is deployed on [Amazon Corretto](https://aws.amazon.com/corretto/).
+While corretto is _just_ another distribution of the OpenJDK, it makes sense that contributors also use the same OpenJDK distribution in their local as BFD does in production.
+There are a number of ways to install this on your machine.
+Here are two options:
 
-BFD is currently using **Amazon Corretto JDK 25**. There are several ways to install the SDK on your machine.
-
-#### Option 1: Amazon Corretto 25 (Recommended)
-
-Download and install Amazon Corretto 25 from the official Amazon website:
-<https://docs.aws.amazon.com/corretto/latest/corretto-25-ug/downloads-list.html>
-
-#### Option 2: Homebrew Installation
-
-You can also install Java 25 using Homebrew:
-
-```sh
-brew install openjdk@25
-```
-
-Or use Amazon Corretto via Homebrew Cask:
-
-```sh
-brew install --cask corretto25
-```
+- [Install from the official user guide](https://docs.aws.amazon.com/corretto/latest/corretto-25-ug/macos-install.html#macos-install-instruct)
+- Use [the `corretto` homebrew cask](https://formulae.brew.sh/cask/corretto): `brew install --cask corretto`
 
 #### Setting JAVA_HOME
 
