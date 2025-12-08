@@ -125,7 +125,9 @@ BFD will continually update the "notes" column for each field to address questio
 * [Addition of claim control numbers to track prior versions of a claim](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#deduplicating-claims-and-identifying-duplicates)
 
 ## New feature: Patient Merge
-This feature addresses situations where either duplicate patient records exist or patient information requires consolidation. Blue Button 2.0 and the CMS Bulk APIs can search for patients using any Medicare Beneficiary Identifier (MBI), regardless of whether it's a previous or current identifier. The system will always return the active patient record, ensuring consistent access to patient information. The Patient.link element captures the relationship between merged records, showing the directional flow of the merge (whether a record "replaces" another or was "replaced-by" another).
+This feature addresses situations where either duplicate patient records exist or patient information requires consolidation.
+Blue Button 2.0 and the CMS Bulk APIs can search for patients using any Medicare Beneficiary Identifier (MBI), regardless of whether it's a previous or current identifier.
+The system will always return the active patient record, ensuring consistent access to patient information. The Patient.link element captures the relationship between merged records, showing the directional flow of the merge (whether a record "replaces" another or was "replaced-by" another).
 
 ## v3 FHIR Conformance
 BFD v3 resources conform with CARIN for Blue Button version 2.1.0, which itself builds upon US Core 6.1.0. BFD v3 supports FHIR R4.
