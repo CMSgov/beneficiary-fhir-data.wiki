@@ -82,7 +82,7 @@ BFD v1 and v2 will remain operational and be supported through at least December
 The BFD team created a comprehensive data dictionary for individual data elements. These include the element name, description, FHIRPath expressions, and other information such as which Code Systems are applicable (for CMS-specific terminology).
 
 ## BFD Data Dictionary
-The BFD Data Dictionary is the authoritative source for mappings between the IDR and BFD's representation of them using FHIR. The data dictionary also contains mappings from CCLF to FHIR, as well as the CCW column (from the BFD v1/v2 data dictionary) to the FHIR element in v3. Not all of the elements are an exact match, and have been consolidated where possible. 
+The BFD Data Dictionary is the authoritative source for mappings between the IDR and BFD's representation of them using FHIR. The data dictionary also contains mappings from Claim Line Control Feed (CCLF) to FHIR, as well as the CCW column (from the BFD v1/v2 data dictionary) to the FHIR element in v3. Not all of the elements are an exact match, and have been consolidated where possible. 
 ### Data Dictionary improvements in BFD v3
 Some improvements include:
 
@@ -109,7 +109,7 @@ BFD will continually update the "notes" column for each field to address questio
 * Additional Coverage resource for Dual Medicare-Medicaid eligibility status
 * Reference year + reference month concepts deprecated in favor of start and end dates for individual Coverage resources
 
-### ExplanationOfBenefit resource
+#### ExplanationOfBenefit resource
 * All extensions replaced with FHIR-conformant extensions + proper code systems
 * Claims are mapped to conform with C4BB 2.1.0
 * DME claims now correctly use the Professional profile
