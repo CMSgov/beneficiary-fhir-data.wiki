@@ -58,8 +58,7 @@ Like BFD v2, v3 surfaces claims for beneficiaries covered by a Medicare Advantag
 
 #### v3 additions to available data
 
- v3 makes data from information-only inpatient available to organizations. If a beneficiary enrolled in a Medicare Advantage plan has an inpatient stay at a facility using the [Inpatient Prospective Payment System (IPPS)](https://www.cms.gov/cms-guide-medical-technology-companies-and-other-interested-parties/payment/ipps), 
-), the facility will submit claims to:
+ v3 makes data from information-only inpatient available to organizations. If a beneficiary enrolled in a Medicare Advantage plan has an inpatient stay at a facility using the [Inpatient Prospective Payment System (IPPS)](https://www.cms.gov/cms-guide-medical-technology-companies-and-other-interested-parties/payment/ipps), the facility will submit claims to:
 
 * The Medicare Advantage plan
 * As a copy to the [Medicare Administrative Contractor (MAC)](https://www.cms.gov/medicare/coding-billing/medicare-administrative-contractors-macs/whats-mac) marked as "no bill." 
@@ -67,13 +66,13 @@ Like BFD v2, v3 surfaces claims for beneficiaries covered by a Medicare Advantag
 These claims have a CLM_RLT_COND_CD value of 04 (indicating information only.) They also have claim type codes of 61, 62, 63, or 64.
 
 ## v3 development process
-BFD v3 is currently under active development and subject to change. appings can change at any time. 
+BFD v3 is currently under active development and subject to change. mappings can change at any time. 
 
 * All mappings align with the BFD v3 data dictionary
 * Users should expect frequent updates and modifications until BFD v3 is stable
 * CMS will announce when BFD v3 transitions from active development to a stable release
 
-Watch for official announcements r before implementing v3 in production environments
+Watch for official announcements before implementing v3 in production environments
 
 ## Transitioning from BFD v1/v2 to BFD v3
 BFD v1 and v2 will remain operational and be supported through at least December 31, 2026. This transition to v3 won’t just affect the core BFD v1/v2 system. All APIs that depend on these versions will also be migrated to v3 simultaneously. This coordinated approach ensures consistency across the ecosystem and prevents orphaned dependencies that could cause integration issues.
@@ -152,13 +151,13 @@ The following table shows the frequency of updates for data ingested into BFD in
 **Resource** | **v1/v2** | **v3**
 -- | -- | --
 Patient | Weekly, on Friday | 6x/week Sunday to Friday
-Coverage | Weekly, on Friday | 6x/week, on Sunday toFriday
-ExplanationOfBenefit - Part A/B (Adjudicated) | Weekly, on Friday. Data is loaded the Friday after it is loaded into the source system. 1 to2 weeks from “adjudication”  (BFD ingestion) | Weekly, on Tuesday.Data is loaded the Tuesday after it is loaded into source system. 0-7 days from “adjudication”  (BFD ingestion)
+Coverage | Weekly, on Friday | 6x/week, on Sunday to Friday
+ExplanationOfBenefit - Part A/B (Adjudicated) | Weekly, on Friday. Data is loaded the Friday after it is loaded into the source system. 1 to2 weeks from “adjudication”  (BFD ingestion) | Weekly, on Tuesday. Data is loaded the Tuesday after it is loaded into source system. 0-7 days from “adjudication”  (BFD ingestion)
 ExplanationOfBenefit - Part D | Weekly, on Friday (1 week lag, same as Part A/B above) | 5x/week on Sunday to Thursday
 ExplanationOfBenefit - Part A/B (Partially-Adjudicated) | 4x/week on Tuesday to Thursday and Sunday (BCDA-only) | 4x/week on Tuesday to Thursday and Sunday
 
 ## v3 synthetic data
-In BFD v2 Synthetic data was generated using [Synthea](https://synthetichealth.github.io/synthea/#home) () to approximate the mathematical and statistical properties of real data. 
+In BFD v2 Synthetic data was generated using [Synthea](https://synthetichealth.github.io/synthea/#home) to approximate the mathematical and statistical properties of real data. 
 
 In v3, synthetic data represents the way individual fields may populate. It does not necessarily represent a longitudinal progression of an individual’s life. There are future plans to regenerate synthetic data using Synthea. The timeline for this change is TBD. If you find issues with the synthetic data in v3, please reach out to the API that you received a given resource from. We love talking to customers!
 
