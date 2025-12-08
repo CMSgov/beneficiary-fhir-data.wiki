@@ -362,38 +362,25 @@ podman run --rm --name localstack_main -p 4566:4566 -p 4571:4571 \
 If you want to easily use the AWS CLI with localstack, you may want to install [awslocal](https://formulae.brew.sh/formula/awscli-local).
 This is a simple wrapper around the AWS CLI that will route requests to localstack. Instead of `aws <command>`, just run `awslocal <command>`.
 
-### Ansible
+### OpenTofu
 
-This tool is used for encrypting/decrypting sensitive files. First let’s install it.
+OpenTofu (often referred to as "Terraform" by the team since OpenTofu is a more permissive fork) is used to automate the creation of cloud resources like provisioning infrastructure. This is used in many of our deployment flows and automates the creation of many permissions and AWS resources so they are easily recreated if needed.
 
-`brew install ansible`
+While we can install `opentofu` directly, contributors should use [`tenv`](https://github.com/tofuutils/tenv) to manage their OpenTofu installation and ensure that the correct version of OpenTofu is _always_ being used. Install it using Brew:
 
-Once installed, you can use ansible to decrypt files as such:
-`ansible-vault decrypt --ask-vault-pass ~/path/to/file/to/decrypt.ex`
+```sh
+brew install tenv
+```
 
-And encrypt files similarly:
+Once this is installed, you can install the correct version of OpenTofu whilst `cd`'d into any folder within the BFD repository:
 
-`ansible-vault encrypt --ask-vault-pass ~/path/to/file/to/encrypt.ex`
+```
+tenv install opentofu
+```
 
-Running these commands will ask for a password to use. This password can be found in Box and is rotated on a schedule. This password should be used when encrypting and decrypting files.
+This will setup aliases for `tf`, `tofu`, and `terraform` that are managed by `tenv`, so commands like `tf apply` in a Terraservice will use the appropriate OpenTofu binary.
 
-### Terraform
-
-Terraform is used to automate the creation of cloud resources like provisioning infrastructure. This is used in many of our deployment flows and automates the creation of many permissions and AWS resources so they are easily recreated if needed.
-
-While we can install terraform directly, there is a helpful tool `tfenv` to help with using various versions of terraform, which may be needed.
-
-`brew install tfenv`
-
-Once this is installed, you can install the latest terraform with
-
-`tfenv install latest`
-
-or if you need a specific version:
-
-`tfenv install <version>`
-
-Further information can be found at the tfenv docs: <https://spacelift.io/blog/tfenv>
+Refer to the [`tenv` README](https://github.com/tofuutils/tenv?tab=readme-ov-file#usage) for more information.
 
 ### SSH Access
 
