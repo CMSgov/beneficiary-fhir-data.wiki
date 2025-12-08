@@ -148,13 +148,16 @@ In BFD v1/v2, there can be several months' delay between creation of an enrollee
 
 The following table shows the frequency of updates for data ingested into BFD in each version of BFD.
 
-**Resource** | **v1/v2** | **v3**
--- | -- | --
-Patient | Weekly, on Friday | 6x/week Sunday to Friday
-Coverage | Weekly, on Friday | 6x/week, on Sunday to Friday
-ExplanationOfBenefit - Part A/B (Adjudicated) | Weekly, on Friday. Data is loaded the Friday after it is loaded into the source system. 1 to2 weeks from “adjudication”  (BFD ingestion) | Weekly, on Tuesday. Data is loaded the Tuesday after it is loaded into source system. 0-7 days from “adjudication”  (BFD ingestion)
-ExplanationOfBenefit - Part D | Weekly, on Friday (1 week lag, same as Part A/B above) | 5x/week on Sunday to Thursday
-ExplanationOfBenefit - Part A/B (Partially-Adjudicated) | 4x/week on Tuesday to Thursday and Sunday (BCDA-only) | 4x/week on Tuesday to Thursday and Sunday
+| **Resource**                                            | **v1/v2**                                             | **v3**                                          |
+|---------------------------------------------------------|-------------------------------------------------------|-------------------------------------------------|
+| Patient                                                 | Weekly, on Friday                                     | 6x/week, Sunday to Friday                       |
+| Coverage                                                | Weekly, on Friday                                     | 6x/week, Sunday to Friday                       |
+| ExplanationOfBenefit - Part A/B (Adjudicated)           | Weekly, on Friday<sup>[1](#14-day-delay)</sup>        | Weekly, on Tuesday<sup>[2](#7-day-delay)</sup>. |
+| ExplanationOfBenefit - Part D                           | Weekly, on Friday<sup>[1](#14-day-delay)</sup>        | 5x/week on Sunday to Thursday                   |
+| ExplanationOfBenefit - Part A/B (Partially-Adjudicated) | 4x/week on Sunday and Tuesday to Thursday (BCDA-only) | 4x/week on Sunday, Tuesday to Thursday         |
+
+* <sup><a id="14-day-delay"></a>1</sup> Data is loaded the Friday after it is loaded into the source system. 1 to 2 weeks from "adjudication" (BFD ingestion)
+* <sup><a id="7-day-delay"></a>2</sup> Data is loaded the Tuesday after it is loaded into source system. 0-7 days from "adjudication" (BFD ingestion)
 
 ## v3 synthetic data
 In BFD v2 Synthetic data was generated using [Synthea](https://synthetichealth.github.io/synthea/#home) to approximate the mathematical and statistical properties of real data. 
