@@ -114,12 +114,12 @@ BFD will continually update the "notes" column for each field to address questio
 * DME claims now correctly use the Professional profile
 * Partially-adjudicated claims are represented using the ExplanationOfBenefit resource. These claims may not be available in all APIs
 * Notice of hospice election is available in BFD v3, with claim types 1900 and 2900. These claims do not receive an adjudicated version, but are almost always followed up with a submitted hospice claim several weeks after the notice of election is available
-* A new metadata field, 'tag', indicates whether an ExplanationOfBenefit is partially or or fully adjudicated
 * A new metadata field, `source`, has been added to identify the CMS system the information originated from:
   * `NCH` = National Claims History (All adjudicated claims)
   * `FISS` = Fiscal Intermediary Shared System (Partially-Adjudicated Institutional Claims)
   * `MCS` = Multi-Carrier System (Partially-Adjudicated Professional Claims)
   * `VMS` = Viable Information Processing Systems (ViPS) Medicare Shared System (Partially-Adjudicated DME claims)
+* A new metadata field, `tag`, indicates whether an ExplanationOfBenefit is partially or or fully adjudicated
 * Includes metadata security labels. BFD will return the security tag `42CFRPart2` if an item is determined to be sensitive under an inter-agency agreement with SAMHSA. Partially and fully adjudicated data will have tags to that effect
 * Cost information unrelated to an actual "benefit" beyond payment has been moved from ExplanationOfBenefit.benefitBalance to ExplanationOfBenefit.total. Other fields remain unchanged. For example, "lifetime reserve days" remain under benefitBalance
 * [Addition of claim control numbers to track prior versions of a claim](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#deduplicating-claims-and-identifying-duplicates)
