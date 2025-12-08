@@ -302,9 +302,33 @@ We recommend installing from homebrew as that will ensure the package will be ke
 
 #### Setup
 
+##### `podman` Runtime
+There is no docker-compatible native container runtime for macOS as of this writing.
+Instead, users must host a container runtime in a virtual machine, which `podman machine` handles on your behalf.
+
 By default, Podman will run in rootless mode. Unfortunately, this doesn't seem to be compatible with our setup.
 
 Disable rootless mode by running `podman machine set --rootful`.
+A more complete, example setup follows:
+
+```sh
+# The default size should be plenty, but your mileage may vary
+podman machine init --cpus 4 --memory 5120 --rootful --now
+
+# Explicitly Set Time Zone
+podman machine ssh -- 'timedatectl set-timezone UTC'
+
+# Enable the cloudflare ntp pool to help avoid drift between your host and VM
+podman machine ssh -- sed -i 's/^pool.*/server time.cloudflare.com iburst/' /etc/chrony.conf
+
+# Enable systemd-timesyncd
+podman machine ssh -- 'systemctl enable systemd-timesyncd'
+
+# Restart your podman machine
+podman machine stop && podman machine start
+```
+
+##### Docker Compatibility
 
 You will also need to enable Docker compatibility mode. Install [`podman-mac-helper`](https://podman-desktop.io/docs/migrating-from-docker/using-podman-mac-helper) and follow the instructions listed.
 
