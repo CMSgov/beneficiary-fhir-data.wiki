@@ -48,7 +48,7 @@ Initially BFD leveraged the Chronic Conditions Warehouse (CCW) and Replicated Da
 
 ### v3: a single Integrated Data Repository
 
-v3 is the next iteration of BFD, a FHIR R4 server powered by CMS Integrated Data Repository (IDR). BFD versions 1 and 2 will be supported through at least December 31, 2026.
+v3 is the next iteration of BFD, a FHIR R4 server powered by CMS Integrated Data Repository (IDR).
 
 ### Data for Medicare Advantage Beneficiaries
 
