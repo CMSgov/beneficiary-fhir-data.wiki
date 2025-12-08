@@ -90,11 +90,13 @@ You'll need to configure your maven toolchain to point to your recently installe
 
 ### Python
 
-Python is a programming language used in ancillary BFD scripting and tool installations.
+Python is utilized extensively across the BFD repository. We have standardized on [uv](https://docs.astral.sh/uv/) as our Python package and project manager for all of the Python within the repository.
 
-Your mac may come installed with python 3, but if not we will need the ability to run with python 3. Another easy brew install:
+Install uv using Brew:
 
-`brew install python`
+```sh
+brew install uv
+```
 
 ## 🔧 Git/Github
 
