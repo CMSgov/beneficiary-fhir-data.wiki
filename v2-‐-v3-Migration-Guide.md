@@ -30,7 +30,7 @@
 ---
 # What is BFD?
 
-Created by Centers for Medicare & Medicaid Services (CMS), Beneficiary FHIR Data server (BFD) helps a variety of healthcare organizations better serve the health and health information needs of Medicare beneficiaries. BFD powers CMS [Blue Button 2.0](https://bluebutton.cms.gov/), [Claims Data to Part D Sponsors API](https://ab2d.cms.gov/), [Beneficiary Claims Data API](https://bcda.cms.gov/), and [Data at the Point of Care](https://dpc.cms.gov/) APIs, which share healthcare data with app developers, insurers, healthcare providers, and provider groups. BFD uses [Fast Healthcare Interoperability Resources (FHIR)](https://hl7.org/fhir/?utm_referrer=https%3A%2F%2Fwww.hl7.org%2F) to make sure beneficiary data is shared securely in standard formats accessible to a wide range of systems.
+Created by Centers for Medicare & Medicaid Services (CMS), Beneficiary FHIR Data server (BFD) helps a variety of healthcare organizations better serve the health and health information needs of Medicare beneficiaries. BFD powers CMS [Blue Button API](https://bluebutton.cms.gov/), [Claims Data to Part D Sponsors API](https://ab2d.cms.gov/), [Beneficiary Claims Data API](https://bcda.cms.gov/), and [Data at the Point of Care](https://dpc.cms.gov/) APIs, which share healthcare data with app developers, insurers, healthcare providers, and provider groups. BFD uses [Fast Healthcare Interoperability Resources (FHIR)](https://hl7.org/fhir/?utm_referrer=https%3A%2F%2Fwww.hl7.org%2F) to make sure beneficiary data is shared securely in standard formats accessible to a wide range of systems.
 
 # What is BFD version 3 (v3)?
 BFD was created in 2020. In v3, BFD has made improvements including:
@@ -126,7 +126,7 @@ BFD will continually update the "notes" column for each field to address questio
 
 # New feature: Patient Merge
 This feature addresses situations where either duplicate patient records exist or patient information requires consolidation.
-Blue Button 2.0 and the CMS Bulk APIs can search for patients using any Medicare Beneficiary Identifier (MBI), regardless of whether it's a previous or current identifier.
+Blue Button API and the CMS Bulk APIs can search for patients using any Medicare Beneficiary Identifier (MBI), regardless of whether it's a previous or current identifier.
 The system will always return the active patient record, ensuring consistent access to patient information. The Patient.link element captures the relationship between merged records, showing the directional flow of the merge (whether a record "replaces" another or was "replaced-by" another).
 
 # v3 FHIR Conformance
