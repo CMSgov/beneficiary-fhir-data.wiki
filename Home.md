@@ -1,6 +1,6 @@
 # Welcome to the Beneficiary FHIR Data server (BFD) wiki
 
-The BFD Server is an internal backend system used at CMS to serve Medicare beneficiaries' demographic, enrollment, and claims data using the HL7® FHIR® Standard](https://www.hl7.org/fhir/overview.html) format.
+The BFD Server is an internal backend system used at CMS to serve Medicare beneficiaries' demographic, enrollment, and claims data using the [HL7® FHIR® Standard](https://www.hl7.org/fhir/overview.html) format.
 This wiki seeks to provide resources to help both BFD users and contributors.
 
 ## Resources for BFD Users
