@@ -19,7 +19,6 @@
 * [[SonarQube Setup and Upload Results]]
 * [[Environments]]
 * [[Runbooks]]
-* [[Working with ansible‐vault and Git]]
 * [[SSM Naming Convention]]
 * [[BFD OpenAPI Docs]]
 
