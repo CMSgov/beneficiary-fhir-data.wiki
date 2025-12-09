@@ -382,16 +382,6 @@ This will setup aliases for `tf`, `tofu`, and `terraform` that are managed by `t
 
 Refer to the [`tenv` README](https://github.com/tofuutils/tenv?tab=readme-ov-file#usage) for more information.
 
-### SSH Access
-
-You will need to generate an SSH key to SSH into running server instances. These keys are stored in AWS
-
-First, generate a new RSA key locally (we'll need this later):
-
-`ssh-keygen -t rsa -b 4096 -C <emailaddress> -f ~/.ssh/bfd_aws_id_rsa`
-
-Follow the steps in [How To Setup User SSH Key](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Add-or-Remove-User-SSH-Access) to add your SSH key to the appropriate location. (If you don't have permissions/access, ask for help on this step.)
-
 ### SonarQube
 
 SonarQube is our static analysis tool for the bfd project. See [SonarQube Setup](https://github.com/CMSgov/beneficiary-fhir-data/wiki/SonarQube-Setup-and-Upload-Results) wiki page for setup instructions.

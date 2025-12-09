@@ -16,7 +16,6 @@ Table of Contents
 * [How to Perform a BFD Deployment](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-do-a-Deployment)
 * [How to Manage the SonarQube Service Account](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Manage-the-Sonarqube-Service-Account)
 * [How to Load Cloudwatch Historical Data](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Load-Cloudwatch-Historical-Data)
-* [How to Add or Remove Users' SSH Access](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Add-or-Remove-User-SSH-Access)
 * [Recreating server-regression QuickSight Dashboards](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Create-Server-Regression-Dashboards)
 * [How to Perform Manual Updates to Locust Test Dependencies](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Perform-Manual-Updates-to-Locust-Test-Dependencies)
 * [How to Resolve EC2 Failing Instances Alerts](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Resolve-%22EC2-Failing-Instances%22-Alerts)
