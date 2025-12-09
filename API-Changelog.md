@@ -1,4 +1,4 @@
-# 👉 **[Access the BFD BFD Changelog Here](https://github.com/CMSgov/beneficiary-fhir-data/releases/latest)** 👈 
+# 👉 **[Access the BFD Changelog Here](https://github.com/CMSgov/beneficiary-fhir-data/releases/latest)** 👈
 
 ### Notes
 - BFD adopted [GitHub Releases](https://github.com/CMSgov/beneficiary-fhir-data/releases) as of 2023-04-27 with the attached Release Notes serving as the changelog for all changes.
