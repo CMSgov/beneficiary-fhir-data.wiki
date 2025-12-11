@@ -132,8 +132,16 @@ mvn clean install -DskipITs -DskipTests=true -Dmaven.build.cache.enabled=false
 > **Note:** if you ever delete and re-clone the repo, this step will need to be run again, as these hooks are dropped in the repo as a local file.
 
 * Change to the `apps/` directory and `mvn clean install` to run all the tests and ensure your docker environment is set up correctly and everything is good from maven. 
-    * If tests fail (particularly E2E tests) ensure you have docker open and no running containers. The tests will create their own containers when needed, and clean them up after. Having running containers can create port conflicts sometimes. Not having docker open will cause the test to fail as we use containers to run the servers in the end-to-end tests.
-
+    * If tests fail (particularly E2E tests) ensure you have docker/podman open and no running containers. The tests will create their own containers when needed, and clean them up after. Having running containers can create port conflicts sometimes. Not having docker open will cause the test to fail as we use containers to run the servers in the end-to-end tests.
+    * `grpc`-related tests may also fail if you are using Apple Silicon, due to `grpc` not having a native build for it. If this happens, you may want to instead use this command:
+```
+mvn clean install \
+  --threads 1C \
+  --no-transfer-progress \
+  -Dmaven.javadoc.skip=true \
+  -Dapidocgen.skip=true \
+  -Dmaven.build.cache.enabled=false
+```
 * It may also be wise to run an E2E test in your IDE and ensure that everything works from within the IDE too
 
 Although rarely needed, you may wish to test that you can start up a local server/db; see [[Testing Your Local Environment Setup]] for instructions on how to do so.
