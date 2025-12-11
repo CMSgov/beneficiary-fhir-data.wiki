@@ -107,6 +107,7 @@ BFD will continually update the "notes" column for each field to address questio
 * Rx elements from Part D plans are included in the Part D Coverage resource
 * Additional Coverage resource for Dual Medicare-Medicaid eligibility status
 * Reference year + reference month concepts deprecated in favor of start and end dates for individual Coverage resources
+* Last Updated times are shared between Parts A + B and C + D. If it is important to determine which coverage changed, we recommend parsing the resource as if it would be signed using static canonicalization (https://build.fhir.org/signatures.html#variants)
 
 ### ExplanationOfBenefit resource
 * All extensions replaced with FHIR-conformant extensions + proper code systems
