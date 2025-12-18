@@ -179,7 +179,7 @@ BFD recommends using FHIRPath expressions to extract discrete data elements. FHI
 To resolve references to contained resources, make sure your FHIRPath implementation is context-aware. The BFD Data Dictionary itself populates examples using [fhirpath.js](https://github.com/hl7/fhirpath.js/), but additional implementations are listed at [the FHIRpath implementations page on Confluence](https://confluence.hl7.org/spaces/FHIRI/pages/161060129/FHIRPath+Implementations).
 FHIRPath expressions can be conveniently used to create ViewDefinitions for use with SQL on FHIR (https://build.fhir.org/ig/FHIR/sql-on-fhir-v2/). 
 
-# Partially Adjudicated Claims Data in BFD v3
+# Partially adjudicated claims data in BFD v3
 BFD v3 enables more widespread availability of partially adjudicated claim elements and more consistency with adjudicated claims than in v2. They are represented with the ExplanationOfBenefit resource, and are profiled to CARIN for Blue Button 2.1.0 profiles.
 
 Partially adjudicated claims are limited to certain APIs. For questions about their availability for a given CMS API, please contact that API team via their Google Group.
