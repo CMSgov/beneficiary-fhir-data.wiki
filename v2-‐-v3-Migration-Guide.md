@@ -23,7 +23,7 @@
 - [v3 synthetic data](#v3-synthetic-data)
 - [Extracting Data Elements from BFD data](#extracting-data-elements-from-bfd-data)
 - [Partially Adjudicated Claims Data in BFD v3](#partially-adjudicated-claims-data-in-bfd-v3)
-- [Deduplicating Claims and Identifying Duplicates](#deduplicating-claims-and-identifying-duplicates)
+- [Deduplicating claims and identifying duplicates](#deduplicating-claims-and-identifying-duplicates)
   - [Institutional claims](#institutional-claims)
   - [Professional claims](#professional-claims)
   - [Part D claims](#part-d-claims)
@@ -115,13 +115,13 @@ BFD will continually update the "notes" column for each field to address questio
 * All extensions replaced with FHIR-conformant extensions + proper code systems
 * Claims are mapped to conform with C4BB 2.1.0
 * DME claims now correctly use the Professional profile
-* Partially-adjudicated claims are represented using the ExplanationOfBenefit resource. These claims may not be available in all APIs
+* Partially adjudicated claims are represented using the ExplanationOfBenefit resource. These claims may not be available in all APIs
 * Notice of hospice election is available in BFD v3, with claim types 1900 and 2900. These claims do not receive an adjudicated version, but are almost always followed up with a submitted hospice claim several weeks after the notice of election is available
 * A new metadata field, `source`, has been added to identify the CMS system the information originated from:
   * `NCH` = National Claims History (All adjudicated claims)
-  * `FISS` = Fiscal Intermediary Shared System (Partially-Adjudicated Institutional Claims)
-  * `MCS` = Multi-Carrier System (Partially-Adjudicated Professional Claims)
-  * `VMS` = Viable Information Processing Systems (ViPS) Medicare Shared System (Partially-Adjudicated DME claims)
+  * `FISS` = Fiscal Intermediary Shared System (Partially Adjudicated Institutional Claims)
+  * `MCS` = Multi-Carrier System (Partially Adjudicated Professional Claims)
+  * `VMS` = Viable Information Processing Systems (ViPS) Medicare Shared System (Partially Adjudicated DME claims)
 * A new metadata field, `tag`, indicates whether an ExplanationOfBenefit is partially or fully adjudicated
 * Includes metadata security labels. BFD will return the security tag `42CFRPart2` if an item is determined to be sensitive under an inter-agency agreement with SAMHSA. Partially and fully adjudicated data will have tags to that effect
 * Cost information unrelated to an actual "benefit" beyond payment has been moved from ExplanationOfBenefit.benefitBalance to ExplanationOfBenefit.total. Other fields remain unchanged. For example, "lifetime reserve days" remain under benefitBalance
@@ -179,7 +179,7 @@ BFD recommends using FHIRPath expressions to extract discrete data elements. FHI
 To resolve references to contained resources, make sure your FHIRPath implementation is context-aware. The BFD Data Dictionary itself populates examples using [fhirpath.js](https://github.com/hl7/fhirpath.js/), but additional implementations are listed at [the FHIRpath implementations page on Confluence](https://confluence.hl7.org/spaces/FHIRI/pages/161060129/FHIRPath+Implementations).
 FHIRPath expressions can be conveniently used to create ViewDefinitions for use with SQL on FHIR (https://build.fhir.org/ig/FHIR/sql-on-fhir-v2/). 
 
-# Partially-Adjudicated Claims Data in BFD v3
+# Partially Adjudicated Claims Data in BFD v3
 BFD v3 enables more widespread availability of partially adjudicated claim elements and more consistency with adjudicated claims than in v2. They are represented with the ExplanationOfBenefit resource, and are profiled to CARIN for Blue Button 2.1.0 profiles.
 
 Partially adjudicated claims are limited to certain APIs. For questions about their availability for a given CMS API, please contact that API team via their Google Group.
@@ -189,7 +189,7 @@ Partially adjudicated claims are limited to certain APIs. For questions about th
 * The Meta.tag key can be used to determine if a claim is considered adjudicated or partially adjudicated.
 * Not all fields are available in partially adjudicated claims. Most of these relate to benefit balance information that isn't available until a claim has been fully adjudicated.
 
-# Deduplicating Claims and Identifying Duplicates
+# Deduplicating claims and identifying duplicates
 In most cases BFD automatically handles claims deduplication from the same source. It will only surface the latest version of a claim as indicated by its upstream source. BFD does not de-duplicate between sources of claims information (e.g., there may be both an adjudicated and a partially adjudicated version of a claim present. See the following for methods that enable de-duplication between partially and fully adjudicated claims.) Since it is inefficient to perform full pulls for each patient each time and enable comparison to other formats such as CCLF, we've tested ways of de-duplicating claims.
 
 To de-duplicate an individual's claims, the `CLM-CNTL-NUM` identifier `ExplanationOfBenefit.identifier.where('system'='https://bluebutton.cms.gov/fhir/CodeSystem/CLM-CNTL-NUM')` can be used to identify which claims are the same within a claim type. 
