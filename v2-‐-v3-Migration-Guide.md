@@ -83,7 +83,7 @@ BFD v1 and v2 will remain operational and be supported through at least December
 The BFD team created a comprehensive Data Dictionary for individual data elements. These include the element name, description, FHIRPath expressions, and other information such as which Code Systems are applicable (for CMS-specific terminology).
 
 # BFD Data Dictionary
-The BFD Data Dictionary is the authoritative source for mappings between the IDR and BFD's representation of them using FHIR. The Data Dictionary also contains mappings from Claim Line Control Feed (CCLF) to FHIR, as well as the CCW column (from the BFD v1/v2 Data Dictionary) to the FHIR element in v3. Not all of the elements are an exact match, and have been consolidated where possible. 
+The BFD Data Dictionary is the authoritative source for mappings between the IDR and BFD's representation of them using FHIR. The Data Dictionary also contains mappings from Claim and Claim Line Feed (CCLF) to FHIR, as well as the CCW column (from the BFD v1/v2 Data Dictionary) to the FHIR element in v3. Not all of the elements are an exact match, and have been consolidated where possible. 
 ## Data Dictionary improvements in BFD v3
 Some improvements include:
 
@@ -125,7 +125,7 @@ BFD will continually update the "notes" column for each field to address questio
 * A new metadata field, `tag`, indicates whether an ExplanationOfBenefit is partially or fully adjudicated
 * Includes metadata security labels. BFD will return the security tag `42CFRPart2` if an item is determined to be sensitive under an inter-agency agreement with SAMHSA. Partially and fully adjudicated data will have tags to that effect
 * Cost information unrelated to an actual "benefit" beyond payment has been moved from ExplanationOfBenefit.benefitBalance to ExplanationOfBenefit.total. Other fields remain unchanged. For example, "lifetime reserve days" remain under benefitBalance
-* [Addition of claim control numbers to track prior versions of a claim](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#deduplicating-claims-and-identifying-duplicates)
+* [Addition of claim control numbers to track prior versions of a claim](#deduplicating-claims-and-identifying-duplicates)
 
 # New feature: Patient merge
 This feature addresses situations where either duplicate patient records exist or patient information requires consolidation.
