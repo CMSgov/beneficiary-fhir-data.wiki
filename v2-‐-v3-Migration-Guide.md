@@ -16,7 +16,7 @@
     - [Coverage resource](#coverage-resource)
     - [ExplanationOfBenefit resource](#explanationofbenefit-resource)
 - [New feature: Patient merge](#new-feature-patient-merge)
-- [v3 FHIR Conformance](#v3-fhir-conformance)
+- [v3 FHIR conformance](#v3-fhir-conformance)
   - [\Extension/Terminology changes to CodeSystem/StructureDefinition resources ](#extensionterminology-changes-to-codesystemstructuredefinition-resources)
     - [Example](#example)
 - [Data ingestion frequency in BFD v3](#data-ingestion-frequency-in-bfd-v3)
@@ -38,7 +38,7 @@ BFD was created in 2020. In v3, BFD has made improvements including:
 * [Utilizing a consistent source between partially and fully adjudicated claims](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#partially-adjudicated-claims-data-in-bfd-v3)
 * [Reduced/elimination of instances of missing enrollees](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#patient)
 * [Additional information for Part D](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#coverage)
-* [Improved FHIR Conformance](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#fhir-conformance)
+* [Improved FHIR conformance](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#fhir-conformance)
 * [Addition of StructureDefinition and CodeSystem resources](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#extensionterminology-changes-codesystemstructuredefinition-resources-sub-header-of-conformance)
 * [Verified FHIRPath for each data element to ease extraction of data](https://github.com/CMSgov/beneficiary-fhir-data/wiki/V2-%E2%80%90-V3-Migration-Guide-%28Draft%29#extracting-data-elements-from-bfd-data)
 
@@ -132,7 +132,7 @@ This feature addresses situations where either duplicate patient records exist o
 Blue Button API and the CMS Bulk APIs can search for patients using any Medicare Beneficiary Identifier (MBI), regardless of whether it's a previous or current identifier.
 The system will always return the active patient record, ensuring consistent access to patient information. The Patient.link element captures the relationship between merged records, showing the directional flow of the merge (whether a record "replaces" another or was "replaced-by" another).
 
-# v3 FHIR Conformance
+# v3 FHIR conformance
 BFD v3 resources conform with CARIN for Blue Button version 2.1.0, which itself builds upon US Core 6.1.0. BFD v3 supports FHIR R4.
 ## \Extension/Terminology changes to CodeSystem/StructureDefinition resources 
 BFD v3 retires the usage of http://bluebutton.cms.gov/resources/ to represent extensions and CodeSystems. Instead, these are properly represented in v3 using StructureDefinition and CodeSystem resources.
