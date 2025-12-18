@@ -60,7 +60,7 @@ Like BFD v2, v3 surfaces claims for beneficiaries covered by a Medicare Advantag
 
 ### v3 additions to available data
 
- v3 makes data from information-only inpatient available to organizations. If a beneficiary enrolled in a Medicare Advantage plan has an inpatient stay at a facility using the [Inpatient Prospective Payment System (IPPS)](https://www.cms.gov/cms-guide-medical-technology-companies-and-other-interested-parties/payment/ipps), the facility will submit claims to:
+ v3 makes information-only inpatient data available to organizations. If a beneficiary enrolled in a Medicare Advantage plan has an inpatient stay at a facility using the [Inpatient Prospective Payment System (IPPS)](https://www.cms.gov/cms-guide-medical-technology-companies-and-other-interested-parties/payment/ipps), the facility will submit claims to:
 
 * The Medicare Advantage plan
 * As a copy to the [Medicare Administrative Contractor (MAC)](https://www.cms.gov/medicare/coding-billing/medicare-administrative-contractors-macs/whats-mac) marked as "no bill." 
