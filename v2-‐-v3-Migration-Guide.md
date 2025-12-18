@@ -22,7 +22,7 @@
 - [Data Ingestion Frequency in BFD v3](#data-ingestion-frequency-in-bfd-v3)
 - [v3 synthetic data](#v3-synthetic-data)
 - [Extracting Data Elements from BFD data](#extracting-data-elements-from-bfd-data)
-- [Partially-Adjudicated Claims Data in BFD v3](#partially-adjudicated-claims-data-in-bfd-v3)
+- [Partially Adjudicated Claims Data in BFD v3](#partially-adjudicated-claims-data-in-bfd-v3)
 - [Deduplicating Claims and Identifying Duplicates](#deduplicating-claims-and-identifying-duplicates)
   - [Institutional claims](#institutional-claims)
   - [Professional claims](#professional-claims)
