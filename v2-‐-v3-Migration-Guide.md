@@ -63,7 +63,7 @@ Like BFD v2, v3 surfaces claims for beneficiaries covered by a Medicare Advantag
  v3 makes information-only inpatient data available to organizations. If a beneficiary enrolled in a Medicare Advantage plan has an inpatient stay at a facility using the [Inpatient Prospective Payment System (IPPS)](https://www.cms.gov/cms-guide-medical-technology-companies-and-other-interested-parties/payment/ipps), the facility will submit claims to:
 
 * The Medicare Advantage plan
-* As a copy to the [Medicare Administrative Contractor (MAC)](https://www.cms.gov/medicare/coding-billing/medicare-administrative-contractors-macs/whats-mac) marked as "no bill." 
+* As a copy to the [Medicare Administrative Contractor (MAC)](https://www.cms.gov/medicare/coding-billing/medicare-administrative-contractors-macs/whats-mac) marked as "no bill" 
 
 These claims have a `CLM_RLT_COND_CD` value of `04` (indicating information only). They also have claim type codes of `61`, `62`, `63`, or `64`.
 
