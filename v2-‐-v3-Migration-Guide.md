@@ -44,7 +44,7 @@ BFD was created in 2020. In v3, BFD has made improvements including:
 
 ## v1 and v2: two upstream data sources
 
-Initially BFD leveraged the Chronic Conditions Warehouse (CCW) and Replicated Data Access API (RDA). CCW was created in 2003 with a research focus targeted on chronic conditions, health policy analysis, and other CMS initiatives. RDA supplies data from partially adjudicated claims*. With v3 it offers a single source of helpful data like partially and fully adjudicated claims.
+Initially BFD leveraged the Chronic Conditions Warehouse (CCW) and Replicated Data Access API (RDA). CCW was created in 2003 with a research focus targeted on chronic conditions, health policy analysis, and other CMS initiatives. RDA supplies data from the CMS Shared Systems (specifically, the Multi-Carrier System and Fiscal Intermediary Shared System) that process claims, supplying claims at all stages of their lifecycle*. With v3 it offers a single source of helpful data, including both partially and fully-adjudicated claims.
 
 *Claims that have been submitted to Medicare but are not fully processed or paid. 
 
@@ -122,7 +122,7 @@ BFD will continually update the "notes" column for each field to address questio
   * `FISS` = Fiscal Intermediary Shared System (Partially Adjudicated Institutional Claims)
   * `MCS` = Multi-Carrier System (Partially Adjudicated Professional Claims)
   * `VMS` = Viable Information Processing Systems (ViPS) Medicare Shared System (Partially Adjudicated DME claims)
-* A new metadata field, `tag`, indicates whether an ExplanationOfBenefit is partially or fully adjudicated
+* A new metadata field, `tag`, indicates whether an ExplanationOfBenefit 
 * Includes metadata security labels. BFD will return the security tag `42CFRPart2` if an item is determined to be sensitive under an inter-agency agreement with SAMHSA. Partially and fully adjudicated data will have tags to that effect
 * Cost information unrelated to an actual "benefit" beyond payment has been moved from ExplanationOfBenefit.benefitBalance to ExplanationOfBenefit.total. Other fields remain unchanged. For example, "lifetime reserve days" remain under benefitBalance
 * [Addition of claim control numbers to track prior versions of a claim](#deduplicating-claims-and-identifying-duplicates)
@@ -150,7 +150,7 @@ https://bluebutton.cms.gov/fhir/CodeSystem/CLM-NRLN-RIC-CD.
 
 In the BFD data dictionary, fields populated by a CMS code system have a link to the CodeSystem URL in the referenceTable column.. FHIRPath expressions for extracting these fields also reference the extension urls to target extraction of individual resources.
 
-There is one instance where BFD deliberately breaks the C4BB specification: The published C4BB 2.1.0 Inpatient Institutional profile disallows Practitioner resources for rendering providers. In CMS data, the overwhelming majority of inpatient institutional claims have an individual as a rendering provider.
+There are a few instances where BFD deliberately breaks the C4BB specification: The published C4BB 2.1.0 Institutional profiles disallow Practitioner resources for rendering providers. In CMS data, the overwhelming majority of institutional claims have an individual as a rendering provider. When C4BB 2.2.0 is released, BFD will conform.
 
 # Data ingestion frequency in BFD v3
 In BFD v1/v2, there can be several months' delay between creation of an enrollee's information and when it is received by BFD. Following internal testing we eliminated this lag time. An enrollee's information will often be present in BFD several months before Medicare coverage starts.
@@ -163,7 +163,7 @@ The following table shows the frequency of updates for data ingested into BFD in
 | Coverage                                                | Weekly, on Friday                                     | 6x/week, Sunday to Friday                       |
 | ExplanationOfBenefit - Part A/B (Adjudicated)           | Weekly, on Friday<sup>[1](#14-day-delay)</sup>        | Weekly, on Tuesday<sup>[2](#7-day-delay)</sup>. |
 | ExplanationOfBenefit - Part D                           | Weekly, on Friday<sup>[1](#14-day-delay)</sup>        | 5x/week, Sunday to Thursday                   |
-| ExplanationOfBenefit - Part A/B (Partially-Adjudicated) | 4x/week on Sunday and Tuesday to Thursday (BCDA-only) | 4x/week, Sunday and Tuesday to Thursday         |
+| ExplanationOfBenefit - Part A/B (Shared Systems) | 4x/week on Sunday and Tuesday to Thursday (BCDA-only) | 4x/week, Sunday and Tuesday to Thursday         |
 
 * <sup><a id="14-day-delay"></a>1</sup> Data is loaded the Friday after it is loaded into the source system. 1 to 2 weeks from "adjudication" (BFD ingestion)
 * <sup><a id="7-day-delay"></a>2</sup> Data is loaded the Tuesday after it is loaded into the source system. 0-7 days from "adjudication" (BFD ingestion)
