@@ -16,7 +16,6 @@
 * [[BFD Code Style Guide]]
 * [[Git Guide]]
 * [[CARIN Conformance]]
-* [[SonarQube Setup and Upload Results]]
 * [[Environments]]
 * [[Runbooks]]
 * [[SSM Naming Convention]]
