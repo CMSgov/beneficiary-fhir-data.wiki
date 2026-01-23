@@ -288,9 +288,9 @@ kion console --account 111122223333 --car Admin
 
 ### Postgres
 
-Postgres is a database tool used for creating/managing the database flavor we use in BFD. We can easily install this with homebrew:
+Postgres is a database tool used for creating/managing the database flavor we use in BFD. We can easily install the client with homebrew:
 
-`brew install postgresql`
+`brew install libpq`
 
 ### Podman
 
