@@ -294,7 +294,7 @@ Postgres is a database tool used for creating/managing the database flavor we us
 
 ### Podman
 
-**IMPORTANT: If you're switching from Docker Desktop, make sure to follow the proper [uninstallation procedure](https://docs.docker.com/desktop/uninstall/) first. Otherwise Docker and Podman can conflict with each other.
+**IMPORTANT: If you're switching from Docker Desktop, make sure to follow the proper [uninstallation procedure](https://docs.docker.com/desktop/uninstall/) first. Otherwise Docker and Podman can conflict with each other.**
 
 Podman is used to create containers that run applications in sandboxes. This can be used initially to run your code locally by emulating some of the AWS pieces, and is used by the end-to-end tests to spin up mock servers.
 
