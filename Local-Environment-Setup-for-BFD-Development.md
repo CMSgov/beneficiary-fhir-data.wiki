@@ -330,8 +330,10 @@ A more complete, example setup follows:
 # The default size should be plenty, but your mileage may vary
 podman machine init --cpus 4 --memory 5120 --rootful --now
 
-# Explicitly Set Time Zone
+# Run these commands in the Podman VM
 podman machine ssh
+
+# Explicitly Set Time Zone
 timedatectl set-timezone UTC
 
 # Enable the cloudflare ntp pool to help avoid drift between your host and VM
