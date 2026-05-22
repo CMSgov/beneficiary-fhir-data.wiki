@@ -331,13 +331,17 @@ A more complete, example setup follows:
 podman machine init --cpus 4 --memory 5120 --rootful --now
 
 # Explicitly Set Time Zone
-podman machine ssh -- 'timedatectl set-timezone UTC'
+podman machine ssh
+timedatectl set-timezone UTC
 
 # Enable the cloudflare ntp pool to help avoid drift between your host and VM
-podman machine ssh -- sed -i 's/^pool.*/server time.cloudflare.com iburst/' /etc/chrony.conf
+sed -i 's/^pool.*/server time.cloudflare.com iburst/' /etc/chrony.conf
 
 # Enable systemd-timesyncd
-podman machine ssh -- 'systemctl enable systemd-timesyncd'
+systemctl enable systemd-timesyncd
+
+# Exit the VM
+exit
 
 # Restart your podman machine
 podman machine stop && podman machine start
