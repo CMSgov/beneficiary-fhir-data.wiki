@@ -292,10 +292,13 @@ Postgres is a database tool used for creating/managing the database flavor we us
 
 `brew install libpq`
 
+> [!CAUTION]
+> Make sure you don't have the non-containerized Postgresql server running locally as well since the port will conflict with the container.
+
 ### Podman
 
 > [!CAUTION]
-> **IMPORTANT: If you're switching from Docker Desktop, make sure to follow the proper [uninstallation procedure](https://docs.docker.com/desktop/uninstall/) first. Otherwise Docker and Podman can conflict with each other.**
+> If you're switching from Docker Desktop, make sure to follow the proper [uninstallation procedure](https://docs.docker.com/desktop/uninstall/) first. Otherwise Docker and Podman can conflict with each other.
 
 Podman is used to create containers that run applications in sandboxes. This can be used initially to run your code locally by emulating some of the AWS pieces, and is used by the end-to-end tests to spin up mock servers.
 
@@ -306,7 +309,7 @@ You can alternatively use some other container runtime if you'd prefer. But **do
 [Install Podman](https://podman-desktop.io/docs/installation/macos-install) using the instructions provided.
 
 > [!CAUTION]
-> **IMPORTANT: Don't mix and match podman setups. i.e. don't install Podman Desktop from the GUI installer and Podman CLI from homebrew since they will not have compatible setups.**
+> Don't mix and match Podman setups. i.e. don't install Podman Desktop from the GUI installer and Podman CLI from homebrew since they will not have compatible setups.
 
 Installing Podman Desktop is optional if you prefer to use GUI tools.
 
