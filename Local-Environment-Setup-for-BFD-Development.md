@@ -304,7 +304,11 @@ You can alternatively use some other container runtime if you'd prefer. But **do
 #### Installation
 
 [Install Podman](https://podman-desktop.io/docs/installation/macos-install) using the instructions provided.
-We recommend installing from homebrew as that will ensure the package will be kept up-to-date. Installing Podman Desktop is optional if you prefer to use GUI tools.
+
+> [!CAUTION]
+> **IMPORTANT: Don't mix and match podman setups. i.e. don't install Podman Desktop from the GUI installer and Podman CLI from homebrew since they will not have compatible setups.**
+
+Installing Podman Desktop is optional if you prefer to use GUI tools.
 
 #### Setup
 
