@@ -410,8 +410,8 @@ Here are some other links/resources you can check out that will help understand 
 
 FHIR Specification - FHIR is an industry standard format for medical data that is used as the return format of the data from BFD. The return is in JSON and the spec of which can be found here:
 
-* V4 (newer revision which the newer BFD API uses): <https://www.hl7.org/fhir/explanationofbenefit.html>
-* STU3 (older revision which the order BFD API uses):
+* V4 (newer revision which the v2 and v3 BFD APIs use): <https://www.hl7.org/fhir/explanationofbenefit.html>
+* STU3 (older revision which the v1 BFD API uses):
 <http://hl7.org/fhir/stu3/explanationofbenefit.html>
 
 Note that only some fields in the spec are used in BFD, as many are optional and/or conditional.
