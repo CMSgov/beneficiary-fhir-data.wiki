@@ -183,6 +183,8 @@ Hit return/enter to accept default values. When prompted for an email, **use the
 
 ### 🔐 Accesses
 
+(this will likely be handled by the program manager, not individual devs)
+
 To get access to push to the CMS GitHub repo:
 * Open a JIRA ticket to be added to the CMS GitHub organization.
     - Example ticket: [WHSD-39857](<https://jira.cms.gov/browse/WHSD-39857>)
@@ -343,9 +345,9 @@ podman machine stop && podman machine start
 
 ##### Docker Compatibility
 
-You will also need to enable Docker compatibility mode. Install [`podman-mac-helper`](https://podman-desktop.io/docs/migrating-from-docker/using-podman-mac-helper) and follow the instructions listed.
+You may also need to enable Docker compatibility mode. Install [`podman-mac-helper`](https://podman-desktop.io/docs/migrating-from-docker/using-podman-mac-helper) and follow the instructions listed.
 
-You also need to create a script so that `docker` commands will be correctly routed to `podman`. Create a script called `docker` with the following contents and make sure it's on your `PATH`:
+You also need to create a script so that `docker` commands will be correctly routed to `podman`. Create a script called `docker` with the following contents and make sure it's on your `PATH` (alternatively, you could create a symlink):
 
 ```bash
 #!/usr/bin/env bash
@@ -353,15 +355,11 @@ You also need to create a script so that `docker` commands will be correctly rou
 podman "$@"
 ```
 
-Let's setup the docker database container which will be helpful in local development.
-
-Postgres is the database variety used in BFD.
-
-We can set up a Postgres database with the create-bfd-db script located in the bfd repo under apps/utils/scripts to create the db. Apply the latest schema to the db with the run-db-migrator script afterwards. This is not needed to run tests or do local development, only if you need to set up a local server for specific manual testing. Our end-to-end tests will automatically create their own DB container when they run.
-
 ### localstack
 
-You will need to have [localstack](https://www.localstack.cloud) running if you wish to run the application completely locally with no connections into AWS. See [installation instructions](https://docs.localstack.cloud/getting-started/installation).
+You can use [localstack](https://www.localstack.cloud) running if you wish to run the application completely locally with no connections into AWS. See [installation instructions](https://docs.localstack.cloud/getting-started/installation).
+
+Localstack is not required for anything, but can be useful for certain testing scenarios.
 
 If you're using Podman, the normal `localstack start` command won't quite work properly. Create a script with the following contents and save it somewhere on your `PATH`
 
