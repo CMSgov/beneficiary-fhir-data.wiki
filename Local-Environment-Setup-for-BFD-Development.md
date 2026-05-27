@@ -362,6 +362,12 @@ podman "$@"
 
 ### localstack
 
+> [!WARNING]
+> Localstack recently changed their pricing model to require a license.
+> It's recommended to not set up localstack unless you need it to test something specific.
+> We've updated the instructions to use the older `community-archive` tag for now until we switch to an alternative.
+
+
 You can use [localstack](https://www.localstack.cloud) running if you wish to run the application completely locally with no connections into AWS. See [installation instructions](https://docs.localstack.cloud/getting-started/installation).
 
 Localstack is not required for anything, but can be useful for certain testing scenarios.
@@ -377,7 +383,7 @@ podman run --rm --name localstack_main -p 4566:4566 -p 4571:4571 \
         -e DOCKER_HOST=unix:///var/run/docker.sock \
         -v /var/run/docker.sock:/var/run/docker.sock \
         --privileged \
-        localstack/localstack
+        localstack/localstack:community-archive
 ```
 
 If you want to easily use the AWS CLI with localstack, you may want to install [awslocal](https://formulae.brew.sh/formula/awscli-local).
