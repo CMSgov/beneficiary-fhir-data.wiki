@@ -40,7 +40,6 @@ export PATH="$JAVA_HOME/bin:$PATH"
 
 # Verify the installation
 java -version
-mvn -v
 ```
 
 If you installed Corretto using a package that created a JVM under `/Library/Java/JavaVirtualMachines/`, you can set `JAVA_HOME` directly:
