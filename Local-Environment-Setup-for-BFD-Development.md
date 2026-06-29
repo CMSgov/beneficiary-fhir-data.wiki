@@ -362,7 +362,7 @@ podman "$@"
 
 ### MiniStack
 
-You can use [MiniStack](https://ministack.org/ if you wish to run the application completely locally with no connections into AWS.
+You can use [MiniStack](https://ministack.org/) if you wish to run the application completely locally with no connections into AWS.
 
 MiniStack is not required for anything, but can be useful for certain testing scenarios.
 
