@@ -360,34 +360,11 @@ You also need to create a script so that `docker` commands will be correctly rou
 podman "$@"
 ```
 
-### localstack
+### MiniStack
 
-> [!WARNING]
-> Localstack recently changed their pricing model to require a license.
-> It's recommended to not set up localstack unless you need it to test something specific.
-> We've updated the instructions to use the older `community-archive` tag for now until we switch to an alternative.
+You can use [MiniStack](https://ministack.org/ if you wish to run the application completely locally with no connections into AWS.
 
-
-You can use [localstack](https://www.localstack.cloud) running if you wish to run the application completely locally with no connections into AWS. See [installation instructions](https://docs.localstack.cloud/getting-started/installation).
-
-Localstack is not required for anything, but can be useful for certain testing scenarios.
-
-If you're using Podman, the normal `localstack start` command won't quite work properly. Create a script with the following contents and save it somewhere on your `PATH`
-
-```sh
-#!/usr/bin/env bash
-
-podman run --rm --name localstack_main -p 4566:4566 -p 4571:4571 \
-        -e DEBUG=1 \
-        -e TEST_AWS_ACCOUNT_ID=000000000000 \
-        -e DOCKER_HOST=unix:///var/run/docker.sock \
-        -v /var/run/docker.sock:/var/run/docker.sock \
-        --privileged \
-        localstack/localstack:community-archive
-```
-
-If you want to easily use the AWS CLI with localstack, you may want to install [awslocal](https://formulae.brew.sh/formula/awscli-local).
-This is a simple wrapper around the AWS CLI that will route requests to localstack. Instead of `aws <command>`, just run `awslocal <command>`.
+MiniStack is not required for anything, but can be useful for certain testing scenarios.
 
 ### OpenTofu
 
