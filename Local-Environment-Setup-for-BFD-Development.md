@@ -227,6 +227,12 @@ favorites:
     browser: firefox # Use firefox
 ```
 
+Some of our scripts reference `CMS_EUA_ID`. Add this to your `~/.zshrc`:
+
+```sh
+export CMS_EUA_ID=<your EUA>
+```
+
 Once this is in place, try running `kion s` (or `kion stak`) and you will be prompted for your EUA password.
 After authenticating, follow the tui/cli prompts to select your Kion Project, Account, and the Cloud Access Role.
 
