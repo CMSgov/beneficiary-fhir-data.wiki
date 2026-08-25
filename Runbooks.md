@@ -18,8 +18,6 @@ Table of Contents
 * [How to Load Cloudwatch Historical Data](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Load-Cloudwatch-Historical-Data)
 * [Recreating server-regression QuickSight Dashboards](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Create-Server-Regression-Dashboards)
 * [How to Perform Manual Updates to Locust Test Dependencies](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Perform-Manual-Updates-to-Locust-Test-Dependencies)
-* [How to Resolve EC2 Failing Instances Alerts](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Resolve-%22EC2-Failing-Instances%22-Alerts)
-* [How to Evaluate EC2 Startup Failure Alerts](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Evaluate-%22EC2-Startup-Failure%22-Alerts)
 * [How to Evaluate Statistics for Slack-posted Lambda Error Alerts](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Evaluate-statistics-for-generic-%22Lambda-Error%22-Alerts-posted-to-Slack)
 * [How to Rotate Credentials for BFD Database](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Rotate-Credentials-for-BFD-Database)
 * [How to Manage Static Database Credentials](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Manage-Static-Database-Credentials)
