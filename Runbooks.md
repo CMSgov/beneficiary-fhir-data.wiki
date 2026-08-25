@@ -25,3 +25,4 @@ Table of Contents
 * [How to Clean-up and Reload Test Data from a CCW Pipeline Load (**Ephemeral environments ONLY**)](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-clean%E2%80%90up-and-reload-test-data-from-a-CCW-pipeline-load)
 * [How to populate the Golden Beneficiary with PAC data using the RDA Bridge](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-populate-the-Golden-Beneficiary-with-PAC-data-using-the-RDA-Bridge)
 * [How to turn BFD off](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-turn-BFD-off)
+* [How to Add a New EUA User to the BFD DB](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Add-a-New-EUA-User-to-the-BFD-DB)
