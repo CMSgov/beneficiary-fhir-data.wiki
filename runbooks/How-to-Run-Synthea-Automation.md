@@ -1,5 +1,7 @@
 # How to Run Synthea Automation
 
+**NOTE: Jenkins no longer exists, we will need to do this a different way if we run this again**
+
 1. Go to the [Synthea Automation Jenkins Job](https://jenkins-east.cloud.cms.gov/bfd/job/bfd-run-synthea-generation/)
 2. Click "Build with Parameters" on the left side
 3. The parameters here control how the Synthea automation will generate and load data:
