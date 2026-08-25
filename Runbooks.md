@@ -22,7 +22,6 @@ Table of Contents
 * [How to Evaluate EC2 Startup Failure Alerts](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Evaluate-%22EC2-Startup-Failure%22-Alerts)
 * [How to Evaluate Statistics for Slack-posted Lambda Error Alerts](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Evaluate-statistics-for-generic-%22Lambda-Error%22-Alerts-posted-to-Slack)
 * [How to Rotate Credentials for BFD Database](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Rotate-Credentials-for-BFD-Database)
-* [How to Rotate Jenkins IAM Credentials](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-To-Rotate-Jenkins-IAM-Credentials)
 * [How to Manage Static Database Credentials](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Manage-Static-Database-Credentials)
 * [How to Add or Remove Users and User Groups in AWS Quicksight](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Add-or-Remove-Users-and-User-Groups-in-AWS-Quicksight)
 * [How to Clean-up and Reload Test Data from a CCW Pipeline Load (**Ephemeral environments ONLY**)](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-clean%E2%80%90up-and-reload-test-data-from-a-CCW-pipeline-load)
