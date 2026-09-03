@@ -1,3 +1,4 @@
+
 <!-- markdownlint-disable-file MD013 -->
 
 # Running ECS Tasks for Long-Running Database Tasks
@@ -11,6 +12,7 @@
     - [ECS Exec'ing onto the Task](#ecs-execing-onto-the-task)
     - [Install Utilities using `dnf`](#install-utilities-using-dnf)
     - [Run `psql` Interactively in `screen` Sessions](#run-psql-interactively-in-screen-sessions)
+  - [Cleaning Up](#cleaning-up)
 <!--toc:end-->
 
 > [!WARNING]
@@ -59,6 +61,9 @@ Now that the `migrator-ng` Tofuservice is prepared, we want to start the `manual
     ```
 
 Ensure the `null_resource.start_migrator` Resource is `apply`'d and it logs that the `manual-db-ops` Task is started.
+
+> [!IMPORTANT]
+> The Tofu will continue trying to `apply` until the hour `apply` timeout or the `manual-db-ops` Task is stopped. It is **safe** to simply `CTRL+c` the running `apply` at this point, just make sure you only hit `CTRL+c` **once** so that Tofu is able to release the lock. This will not stop the running Task.
 
 ### ECS Exec'ing onto the Task
 
@@ -158,3 +163,19 @@ Repeat the above steps for each operation you want to run in parallel.
 > 2. Run `screen -r <id>` to return to the target `screen` session
 >
 > If you just have one `screen` running, you can just use `screen -r` to return to it directly.
+
+## Cleaning Up
+
+> [!WARNING]
+> Be careful doing anything you are not _100%_ clear about in our AWS Accounts. While we can largely reconstitute the BFD infrastructure from our Tofu infrastructure-as-code, there are some resources where we would **lose data** if they were deleted or modified in unexpected ways. Do not deviate from the instructions below, and if you are not entirely comfortable about doing this: **just don't**.
+
+The easiest way to clean up the Task is to use the AWS Console to stop it:
+
+1. Run `kwn` or `kwp` depending on the environment the Task is running in. This will open your browser to the Console
+1. In the search box, type "ECS" and click on `Elastic Container Service`. Your browser should navigate to the `Clusters` view within ECS.
+1. Click on the Cluster corresponding to the environment the Task is running in, e.g. if the Task is running in `prod` then `bfd-prod-cluster`. This will load a new page showing information about Tasks running within the Cluster, defaulting to the `Services` view
+1. Click on the `Tasks` view in the tab strip. This will load a list of all running Tasks.
+1. Look for a Task with its `Group` column value being `manual-db-ops`. You can also search for this.
+1. Select the checkbox to the leftmost side of the `manual-db-ops` Task's row.
+1. Click `Stop` on the top right, then `Stop selected` in the dropdown. **Do not click `Stop all`**. A modal dialog should pop-up, confirm that the right Task is selected to be stopped
+1. Click the `Stop` button to stop the Task and clean up
