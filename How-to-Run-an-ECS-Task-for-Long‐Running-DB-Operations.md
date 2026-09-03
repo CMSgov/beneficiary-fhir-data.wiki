@@ -62,7 +62,7 @@ Ensure the `null_resource.start_migrator` Resource is `apply`'d and it logs that
 
 ### ECS Exec'ing onto the Task
 
-You will need to actually connect to the Task in an interactive shell (again, think "SSH onto the Task"). This is done via ECS Exec. You will need the ARN of the `manual-db-ops` Task from the previous step.
+You will need to actually connect to the Task in an interactive shell (again, think "SSH onto the Task"). This is done via ECS Exec.
 
 1. Open a Terminal (ideally, something other than the default like iTerm, Kitty, etc.)
 1. Run `kp` if the Task is on `prod` or `sandbox` or `kn` if the Task is on `test`
