@@ -26,3 +26,4 @@ Table of Contents
 * [How to populate the Golden Beneficiary with PAC data using the RDA Bridge](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-populate-the-Golden-Beneficiary-with-PAC-data-using-the-RDA-Bridge)
 * [How to turn BFD off](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-turn-BFD-off)
 * [How to Add a New EUA User to the BFD DB](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Add-a-New-EUA-User-to-the-BFD-DB)
+* [How to Run ECS Tasks for Long-Running Database Tasks](https://github.com/CMSgov/beneficiary-fhir-data/wiki/How-to-Run-an-ECS-Task-for-Long%E2%80%90Running-DB-Operations)
