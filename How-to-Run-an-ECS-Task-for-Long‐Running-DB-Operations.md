@@ -18,6 +18,9 @@
 > [!WARNING]
 > Be aware that this is a _temporary hack_ and we should not rely on this process for very long. We have no better alternatives at the moment.
 
+> [!CRITICAL]
+> This process is meant specifically for _long-running_, _unattended_ database operations. Think concurrent index creation, initial data pruning, etc. Do not follow these steps if you intend on running queries manually. Instead, follow setup instructions in `ops/LOCAL_SETUP.md` for database access.
+
 This guide documents how to run a temporary, single Task utilizing the `migrator-ng` Tofuservice as a bespoke ECS Task runner with appropriate IAM privileges to run database operations.
 
 ## Prerequisites
