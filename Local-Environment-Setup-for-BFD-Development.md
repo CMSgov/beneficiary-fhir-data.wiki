@@ -207,7 +207,6 @@ Configure `kion` in the file located in your home directory, `~/.kion.yml` as be
 ---
 kion:
   url: https://cloudtamer.cms.gov
-  username: ABCD # <- Your EUA
   idms_id: 5
   saml_metadata_file: https://idm.cms.gov/app/exk10wd8mvjHwLRKa298/sso/saml/metadata
   saml_sp_issuer: https://cloudtamer.cms.gov/api/v1/saml/auth
